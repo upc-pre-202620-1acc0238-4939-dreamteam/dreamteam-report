@@ -767,14 +767,14 @@ El Product Backlog ordena las historias por valor para el servicio y utiliza Sto
 | # Orden | User Story Id | Título | Story Points | Sprint |
 |---|---|---|---|:---:|
 | 1 | US04 | Trigger an Immediate Driver Emergency Alert | 5 | Sprint 2 |
-| 2 | US08 | Submit a Passenger Panic Request with Message and Photo | 8 | Sprint 2 |
-| 3 | US10 | Approve Passenger Emergencies and Prioritize Driver Alerts | 8 | Sprint 3 |
+| 2 | US08 | Submit a Passenger Panic Request with Message and Photo | 8 | Sprint 4 |
+| 3 | US10 | Approve Passenger Emergencies and Prioritize Driver Alerts | 8 | Sprint 4 |
 | 4 | US23 | Register a Passenger Account with DNI and Face Photo | 5 | Sprint 2 |
 | 5 | US01 | Validate an Assigned Shift with a Driver QR Credential | 3 | Sprint 1 |
 | 6 | US06 | Verify a Bus and Start a Passenger Journey | 3 | Sprint 2 |
-| 7 | US07 | Consult the Alerts Reported on My Bus | 3 | Sprint 3 |
-| 8 | US24 | Automatically End a Journey When Moving Away from the Bus | 5 | Sprint 3 |
-| 9 | US11 | Monitor Fleet Location and Occupancy | 5 | Sprint 3 |
+| 7 | US07 | Consult the Alerts Reported on My Bus | 3 | Sprint 4 |
+| 8 | US24 | Automatically End a Journey When Moving Away from the Bus | 5 | Sprint 4 |
+| 9 | US11 | Monitor Fleet Location and Occupancy | 5 | Sprint 4 |
 | 10 | US03 | Share Bus Location During an Active Shift | 5 | Sprint 2 |
 | 11 | US14 | Consult SafeBus Service Information | 2 | Sprint 1 |
 | 12 | US15 | Submit a Company Contact Request | 2 | Sprint 1 |
@@ -784,12 +784,12 @@ El Product Backlog ordena las historias por valor para el servicio y utiliza Sto
 | 16 | US02 | Consult Assigned Route and Shift Details | 2 | Sprint 1 |
 | 17 | US21 | Spike Background GPS for Driver Tracking and Passenger Exit | 5 | Sprint 1 |
 | 18 | US22 | Spike Ordered Passenger-Count Event Ingestion | 5 | Sprint 1 |
-| 19 | US19 | Provide a RESTful Passenger-Count Service | 5 | Sprint 3 |
+| 19 | US19 | Provide a RESTful Passenger-Count Service | 5 | Sprint 4 |
 | 20 | US18 | Provide Bus Location for Monitoring and Journey Completion | 3 | Sprint 2 |
 | 21 | US20 | Deliver Driver Emergencies and Passenger Review Notifications | 5 | Sprint 2 |
-| 22 | US12 | Maintain the Recorded Capacity of a Bus | 2 | Sprint 3 |
-| 23 | US05 | Close a Driver Shift | 3 | Sprint 3 |
-| 24 | US09 | Consult the Status of My Passenger Panic Requests | 3 | Sprint 3 |
+| 22 | US12 | Maintain the Recorded Capacity of a Bus | 2 | Sprint 4 |
+| 23 | US05 | Close a Driver Shift | 3 | Sprint 4 |
+| 24 | US09 | Consult the Status of My Passenger Panic Requests | 3 | Sprint 4 |
 
 ---
 

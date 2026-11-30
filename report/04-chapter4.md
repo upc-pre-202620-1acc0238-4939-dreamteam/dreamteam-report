@@ -1063,7 +1063,7 @@ Durante el transcurso del Sprint 2, el equipo DreamTeam consolidó su disciplina
 
 El Sprint 4 completa el circuito de seguridad del pasajero en los Web Services y lo lleva a las dos aplicaciones móviles. En los Web Services, sobre la base de identidad, viaje, turno y emergencias del conductor construida en los Sprints anteriores, se implementan la solicitud de pánico con mensaje y foto (US08), la consulta de su estado y de las alertas del bus (US09 y US07), la revisión y aprobación por el supervisor (US10), el fin automático del viaje (US24), el aforo de cada bus (US19 y US11) y la entrega de notificaciones en vivo (US20). En las aplicaciones móviles, la aplicación Android de Supervisor y Conductor (Kotlin y Jetpack Compose) se conecta a esos servicios, y la aplicación Flutter del Pasajero cubre su recorrido completo: registro, viaje por QR, solicitud de pánico, alertas del bus, consulta de sus solicitudes y fin automático del viaje.
 
-El periodo del Sprint va del 28/10/2026 al 29/11/2026. Se planificó inicialmente hasta el 10/11/2026 para los Web Services y se extendió hasta el 29/11/2026 para integrar las aplicaciones móviles, la Landing Page y la distribución con Firebase App Distribution dentro del mismo Sprint. Las historias US08 y US20 estaban asignadas al Sprint 2 en la sección 2.4.3 y se trasladan a este Sprint; US10 y US11 se completan en este Sprint porque sus primeras partes ya estaban integradas en `develop`; US05 y US12, asignadas al Sprint 3 en el Product Backlog, se completan con la aplicación Android, porque sus Web Services se integraron el 05/10/2026. Las evidencias de 4.4.3.4 a 4.4.3.9 documentan los cuatro repositorios de producto: Web Services (`safebus-api`), aplicación Android (`safebus-mobile`), aplicación Flutter (`safebus-mobile-flutter`) y Landing Page (`safebus-landing`).
+El periodo del Sprint va del 28/10/2026 al 29/11/2026. Se planificó inicialmente hasta el 10/11/2026 para los Web Services y se extendió hasta el 29/11/2026 para integrar las aplicaciones móviles, la Landing Page y la distribución con Firebase App Distribution dentro del mismo Sprint. Las historias US08 y US20 se planificaron inicialmente para el Sprint 2 y se trasladaron a este Sprint; US10 y US11 se completan en este Sprint porque sus primeras partes ya estaban integradas en `develop`; US05 y US12 se completan con la aplicación Android, porque sus Web Services ya se habían integrado el 05/10/2026. Las evidencias de 4.4.3.4 a 4.4.3.9 documentan los cuatro repositorios de producto: Web Services (`safebus-api`), aplicación Android (`safebus-mobile`), aplicación Flutter (`safebus-mobile-flutter`) y Landing Page (`safebus-landing`).
 
 #### 4.4.3.1. Sprint Planning 4
 
@@ -1139,93 +1139,93 @@ El Sprint Backlog descompone el trabajo del Sprint en tareas y se lleva en un ta
 
 | Sprint | US Id | US Title | Work-Item Id | Task Title | Assigned To | Status |
 |--------|-------|----------|--------------|------------|-------------|--------|
-| 3 | US08 | Submit a Passenger Panic Request with Message and Photo | TSK-08-01 | Passenger Request Group & Request Aggregates | Fernández Linares, Alvaro | Done |
-| 3 | US08 | Submit a Passenger Panic Request with Message and Photo | TSK-08-02 | Locking Repositories & Unique Constraints | Fernández Linares, Alvaro | Done |
-| 3 | US08 | Submit a Passenger Panic Request with Message and Photo | TSK-08-03 | Register Request: Threshold, Late Request & Idempotency | Fernández Linares, Alvaro | Done |
-| 3 | US08 | Submit a Passenger Panic Request with Message and Photo | TSK-08-04 | Scheduled Expiration of Stale Groups | Fernández Linares, Alvaro | Done |
-| 3 | US08 | Submit a Passenger Panic Request with Message and Photo | TSK-08-05 | Multipart POST /passenger-requests Endpoint | Fernández Linares, Alvaro | Done |
-| 3 | US08 | Submit a Passenger Panic Request with Message and Photo | TSK-08-06 | Concurrency Tests: Identical Retries & 5 Simultaneous Passengers | Fernández Linares, Alvaro | Done |
-| 3 | US10 | Approve Passenger Emergencies and Prioritize Driver Alerts | TSK-10-01 | Group Transitions: Approve, Decline, Close | Fernández Linares, Alvaro | Done |
-| 3 | US10 | Approve Passenger Emergencies and Prioritize Driver Alerts | TSK-10-02 | HIGH Emergency from Group with Unique Link | Fernández Linares, Alvaro | Done |
-| 3 | US10 | Approve Passenger Emergencies and Prioritize Driver Alerts | TSK-10-03 | Approve & Decline Endpoints | Fernández Linares, Alvaro | Done |
-| 3 | US10 | Approve Passenger Emergencies and Prioritize Driver Alerts | TSK-10-04 | Prioritized Review Queue | Fernández Linares, Alvaro | Done |
-| 3 | US10 | Approve Passenger Emergencies and Prioritize Driver Alerts | TSK-10-05 | Evidence Photo for Same-Company Supervisor | Fernández Linares, Alvaro | Done |
-| 3 | US10 | Approve Passenger Emergencies and Prioritize Driver Alerts | TSK-10-06 | Close Group on Emergency Close | Fernández Linares, Alvaro | Done |
-| 3 | US10 | Approve Passenger Emergencies and Prioritize Driver Alerts | TSK-10-07 | Concurrency Tests: Approve vs Decline | Fernández Linares, Alvaro | Done |
-| 3 | US09 | Consult the Status of My Passenger Panic Requests | TSK-09-01 | My Requests List & Detail with Status Mapping | Fernández Linares, Alvaro | Done |
-| 3 | US09 | Consult the Status of My Passenger Panic Requests | TSK-09-02 | Evidence Photo for Owner | Fernández Linares, Alvaro | Done |
-| 3 | US07 | Consult the Alerts Reported on My Bus | TSK-07-01 | Groups in Bus Safety History with Public Reference | Fernández Linares, Alvaro | Done |
-| 3 | US24 | Automatically End a Journey When Moving Away from the Bus | TSK-24-01 | Automatic Separation Summary & Reason | Fernández Linares, Alvaro | Done |
-| 3 | US24 | Automatically End a Journey When Moving Away from the Bus | TSK-24-02 | Journey End Concurrency Tests | Fernández Linares, Alvaro | Done |
-| 3 | US11 | Monitor Fleet Location and Occupancy | TSK-11-01 | Occupancy & Groups in Fleet Overview | Fernández Linares, Alvaro | Done |
-| 3 | US19 | Provide a RESTful Passenger-Count Service | TSK-19-01 | Counting Source with Hashed Key & DEVICE Auth | Fernández Linares, Alvaro | Done |
-| 3 | US19 | Provide a RESTful Passenger-Count Service | TSK-19-02 | Occupancy Aggregate: Sequence, Gap & Inconsistency | Fernández Linares, Alvaro | Done |
-| 3 | US19 | Provide a RESTful Passenger-Count Service | TSK-19-03 | Device Endpoints: Init, Events & Heartbeat | Fernández Linares, Alvaro | Done |
-| 3 | US19 | Provide a RESTful Passenger-Count Service | TSK-19-04 | Supervisor Occupancy Read with Freshness | Fernández Linares, Alvaro | Done |
-| 3 | US19 | Provide a RESTful Passenger-Count Service | TSK-19-05 | Counting Event Concurrency Tests | Fernández Linares, Alvaro | Done |
-| 3 | US20 | Deliver Driver Emergencies and Passenger Review Notifications | TSK-20-01 | Subscription Registry & Bounded Delivery | Fernández Linares, Alvaro | Done |
-| 3 | US20 | Deliver Driver Emergencies and Passenger Review Notifications | TSK-20-02 | SSE Stream with JWT, Caps & Foreign Company Rejection | Fernández Linares, Alvaro | Done |
-| 3 | US20 | Deliver Driver Emergencies and Passenger Review Notifications | TSK-20-03 | After-Commit Publishing from safetycase | Fernández Linares, Alvaro | Done |
-| 3 | US20 | Deliver Driver Emergencies and Passenger Review Notifications | TSK-20-04 | Delivery Timing & Recovery Tests | Fernández Linares, Alvaro | Done |
-| 3 | - | - | TSK-GEN-01 | MySQL 8 Schema Validation per Phase | Fernández Linares, Alvaro | Done |
-| 3 | - | - | TSK-GEN-02 | OpenAPI Documentation & Swagger Walkthrough | Fernández Linares, Alvaro | Done |
-| 3 | - | - | TSK-FE-01 | API Client & JWT Session Handling | Delgado Arriola, Leonardo | Done |
-| 3 | - | - | TSK-FE-02 | Login & Supervisor Route Guards | Delgado Arriola, Leonardo | Done |
-| 3 | - | - | TSK-FE-03 | Fleet Overview Connected to API | Delgado Arriola, Leonardo | Done |
-| 3 | - | - | TSK-FE-04 | Passenger Request Review Queue Screen | Delgado Arriola, Leonardo | Done |
-| 3 | - | - | TSK-FE-05 | Approve & Decline Actions with Evidence Photo | Delgado Arriola, Leonardo | Done |
-| 3 | - | - | TSK-FE-06 | Bus Occupancy & Safety History Panels | Delgado Arriola, Leonardo | Done |
-| 3 | - | - | TSK-FE-07 | Live Notifications (SSE) Client | Delgado Arriola, Leonardo | Done |
-| 3 | - | - | TSK-FE-08 | Error Handling & Empty States | Delgado Arriola, Leonardo | Done |
-| 3 | - | - | TSK-LP-01 | About-The-Team Section Layout | Delgado Arriola, Leonardo | Done |
-| 3 | - | - | TSK-LP-02 | Team Member Cards & Photos | Delgado Arriola, Leonardo | Done |
-| 3 | - | - | TSK-LP-03 | Responsive Check & Landing Publish | Delgado Arriola, Leonardo | Done |
-| 3 | - | - | TSK-VD-01 | About-The-Team Script & Storyboard | Arechaga Saavedra, Mathias | Done |
-| 3 | - | - | TSK-VD-02 | About-The-Team Video: First Version | Arechaga Saavedra, Mathias | Done |
-| 3 | - | - | TSK-VD-03 | About-The-Product Script & Demo Flow | Arechaga Saavedra, Mathias | Done |
-| 3 | - | - | TSK-GEN-03 | Railway Redeploy of Latest develop | Fernández Linares, Alvaro | Done |
-| 3 | - | - | TSK-VD-04 | About-The-Product Video: First Version | Arechaga Saavedra, Mathias | Done |
-| 3 | - | - | TSK-VAL-01 | Segment 1 Interview Script | Espinoza Orrego, Valentino | Done |
-| 3 | - | - | TSK-VAL-02 | Segment 1 Interviews Conducted | Espinoza Orrego, Valentino | Done |
-| 3 | - | - | TSK-VAL-03 | Segment 1 Findings Summary | Espinoza Orrego, Valentino | Done |
-| 3 | - | - | TSK-VAL-04 | Segment 2 Interview Script | Delgado Arriola, Leonardo | Done |
-| 3 | - | - | TSK-VAL-05 | Segment 2 Interviews Conducted | Delgado Arriola, Leonardo | Done |
-| 3 | - | - | TSK-VAL-06 | Segment 2 Findings Summary | Delgado Arriola, Leonardo | Done |
-| 3 | - | - | TSK-VAL-07 | Segment 3 Interview Script | Acuache Lucas, Mathias J. | Done |
-| 3 | - | - | TSK-VAL-08 | Segment 3 Interviews Conducted | Acuache Lucas, Mathias J. | Done |
-| 3 | - | - | TSK-VAL-09 | Segment 3 Findings Summary | Acuache Lucas, Mathias J. | Done |
-| 3 | US07 | Consult the Alerts Reported on My Bus | TSK-07-02 | busId & shiftId in Start-Journey Response | Fernández Linares, Alvaro | Done |
-| 3 | - | - | TSK-GEN-04 | MEDIUMBLOB Image Column & Duplicate DNI Response | Fernández Linares, Alvaro | Done |
-| 3 | US19 | Provide a RESTful Passenger-Count Service | TSK-AND-01 | Counting Sources Administration & Manual Counter | Delgado Arriola, Leonardo | Done |
-| 3 | US05 | Close a Driver Shift | TSK-AND-02 | Driver Shift Close Connected to API | Delgado Arriola, Leonardo | Done |
-| 3 | US12 | Maintain the Recorded Capacity of a Bus | TSK-AND-03 | Bus Capacity Form Connected to API | Delgado Arriola, Leonardo | Done |
-| 3 | US04 | Trigger an Immediate Driver Emergency Alert | TSK-AND-04 | Driver Emergency with Position & Encrypted Retry | Delgado Arriola, Leonardo | Done |
-| 3 | US13 | Assign a Driver and Bus to a Route Shift | TSK-AND-05 | Assignment Dates with Calendar & Clock | Delgado Arriola, Leonardo | Done |
-| 3 | US17 | Protect Role Access, Passenger Identity and Evidence | TSK-AND-06 | Staff-Only Android Sessions | Delgado Arriola, Leonardo | Done |
-| 3 | US15 | Submit a Company Contact Request | TSK-AND-07 | Contact Form & Service Availability | Delgado Arriola, Leonardo | Done |
-| 3 | - | - | TSK-AND-08 | Report-Aligned UI & EN/ES Resources | Delgado Arriola, Leonardo | Done |
-| 3 | - | - | TSK-AND-09 | Connected Tests against Local & Railway Backend | Delgado Arriola, Leonardo | Done |
-| 3 | - | - | TSK-AND-10 | Account Diagnostics Card | Espinoza Orrego, Valentino | Done |
-| 3 | - | - | TSK-AND-11 | Release Signing for Firebase App Distribution | Fernández Linares, Alvaro | Done |
-| 3 | - | - | TSK-AND-12 | Adaptive & Themed Launcher Icon | Arechaga Saavedra, Mathias | Done |
-| 3 | - | - | TSK-FL-01 | Flutter Project Base & Driver Role | Arechaga Saavedra, Mathias | Done |
-| 3 | - | - | TSK-FL-02 | Driver Shift Screen & Shift/Emergency Models | Espinoza Orrego, Valentino | Done |
-| 3 | - | - | TSK-FL-03 | QA & Visual Polish with Widget Tests | Acuache Lucas, Mathias J. | Done |
-| 3 | US23 | Register a Passenger Account with DNI and Face Photo | TSK-FL-04 | API Client, Passenger Registration & Session | Fernández Linares, Alvaro | Done |
-| 3 | US06 | Verify a Bus and Start a Passenger Journey | TSK-FL-05 | Journey by QR or Manual Code | Fernández Linares, Alvaro | Done |
-| 3 | US08 | Submit a Passenger Panic Request with Message and Photo | TSK-FL-06 | Panic Request with Offline Queue | Fernández Linares, Alvaro | Done |
-| 3 | US24 | Automatically End a Journey When Moving Away from the Bus | TSK-FL-07 | Separation Detector & Automatic Journey End | Fernández Linares, Alvaro | Done |
-| 3 | US17 | Protect Role Access, Passenger Identity and Evidence | TSK-FL-08 | Per-Account Offline Queue & Journey Ownership | Fernández Linares, Alvaro | Done |
-| 3 | US07 | Consult the Alerts Reported on My Bus | TSK-FL-09 | Bus Alerts Tab | Arechaga Saavedra, Mathias | Done |
-| 3 | US09 | Consult the Status of My Passenger Panic Requests | TSK-FL-10 | My Requests List, Detail & Evidence Photo | Arechaga Saavedra, Mathias | Done |
-| 3 | - | - | TSK-FL-11 | Prototype-Faithful UI Components & App Icon | Arechaga Saavedra, Mathias | Done |
-| 3 | - | - | TSK-FL-12 | Lazy Tab Loading & Shell Tests | Fernández Linares, Alvaro | Done |
-| 3 | - | - | TSK-FL-13 | Release 1.0.0+2 for Firebase App Distribution | Fernández Linares, Alvaro | Done |
-| 3 | - | - | TSK-LP-04 | About-The-Product Video Section | Arechaga Saavedra, Mathias | Done |
-| 3 | - | - | TSK-LP-05 | Smooth Scroll, Back-to-Top & Environment Template | Espinoza Orrego, Valentino | Done |
-| 3 | - | - | TSK-LP-06 | Healthcheck Endpoint | Espinoza Orrego, Valentino | Done |
-| 3 | - | - | TSK-LP-07 | Visual Polish & Accessible Motion | Delgado Arriola, Leonardo | Done |
-| 3 | - | - | TSK-VD-05 | About-The-Team Video: Final Version with Testimonies | Arechaga Saavedra, Mathias | done |
+| 4 | US08 | Submit a Passenger Panic Request with Message and Photo | TSK-08-01 | Passenger Request Group & Request Aggregates | Fernández Linares, Alvaro | Done |
+| 4 | US08 | Submit a Passenger Panic Request with Message and Photo | TSK-08-02 | Locking Repositories & Unique Constraints | Fernández Linares, Alvaro | Done |
+| 4 | US08 | Submit a Passenger Panic Request with Message and Photo | TSK-08-03 | Register Request: Threshold, Late Request & Idempotency | Fernández Linares, Alvaro | Done |
+| 4 | US08 | Submit a Passenger Panic Request with Message and Photo | TSK-08-04 | Scheduled Expiration of Stale Groups | Fernández Linares, Alvaro | Done |
+| 4 | US08 | Submit a Passenger Panic Request with Message and Photo | TSK-08-05 | Multipart POST /passenger-requests Endpoint | Fernández Linares, Alvaro | Done |
+| 4 | US08 | Submit a Passenger Panic Request with Message and Photo | TSK-08-06 | Concurrency Tests: Identical Retries & 5 Simultaneous Passengers | Fernández Linares, Alvaro | Done |
+| 4 | US10 | Approve Passenger Emergencies and Prioritize Driver Alerts | TSK-10-01 | Group Transitions: Approve, Decline, Close | Fernández Linares, Alvaro | Done |
+| 4 | US10 | Approve Passenger Emergencies and Prioritize Driver Alerts | TSK-10-02 | HIGH Emergency from Group with Unique Link | Fernández Linares, Alvaro | Done |
+| 4 | US10 | Approve Passenger Emergencies and Prioritize Driver Alerts | TSK-10-03 | Approve & Decline Endpoints | Fernández Linares, Alvaro | Done |
+| 4 | US10 | Approve Passenger Emergencies and Prioritize Driver Alerts | TSK-10-04 | Prioritized Review Queue | Fernández Linares, Alvaro | Done |
+| 4 | US10 | Approve Passenger Emergencies and Prioritize Driver Alerts | TSK-10-05 | Evidence Photo for Same-Company Supervisor | Fernández Linares, Alvaro | Done |
+| 4 | US10 | Approve Passenger Emergencies and Prioritize Driver Alerts | TSK-10-06 | Close Group on Emergency Close | Fernández Linares, Alvaro | Done |
+| 4 | US10 | Approve Passenger Emergencies and Prioritize Driver Alerts | TSK-10-07 | Concurrency Tests: Approve vs Decline | Fernández Linares, Alvaro | Done |
+| 4 | US09 | Consult the Status of My Passenger Panic Requests | TSK-09-01 | My Requests List & Detail with Status Mapping | Fernández Linares, Alvaro | Done |
+| 4 | US09 | Consult the Status of My Passenger Panic Requests | TSK-09-02 | Evidence Photo for Owner | Fernández Linares, Alvaro | Done |
+| 4 | US07 | Consult the Alerts Reported on My Bus | TSK-07-01 | Groups in Bus Safety History with Public Reference | Fernández Linares, Alvaro | Done |
+| 4 | US24 | Automatically End a Journey When Moving Away from the Bus | TSK-24-01 | Automatic Separation Summary & Reason | Fernández Linares, Alvaro | Done |
+| 4 | US24 | Automatically End a Journey When Moving Away from the Bus | TSK-24-02 | Journey End Concurrency Tests | Fernández Linares, Alvaro | Done |
+| 4 | US11 | Monitor Fleet Location and Occupancy | TSK-11-01 | Occupancy & Groups in Fleet Overview | Fernández Linares, Alvaro | Done |
+| 4 | US19 | Provide a RESTful Passenger-Count Service | TSK-19-01 | Counting Source with Hashed Key & DEVICE Auth | Fernández Linares, Alvaro | Done |
+| 4 | US19 | Provide a RESTful Passenger-Count Service | TSK-19-02 | Occupancy Aggregate: Sequence, Gap & Inconsistency | Fernández Linares, Alvaro | Done |
+| 4 | US19 | Provide a RESTful Passenger-Count Service | TSK-19-03 | Device Endpoints: Init, Events & Heartbeat | Fernández Linares, Alvaro | Done |
+| 4 | US19 | Provide a RESTful Passenger-Count Service | TSK-19-04 | Supervisor Occupancy Read with Freshness | Fernández Linares, Alvaro | Done |
+| 4 | US19 | Provide a RESTful Passenger-Count Service | TSK-19-05 | Counting Event Concurrency Tests | Fernández Linares, Alvaro | Done |
+| 4 | US20 | Deliver Driver Emergencies and Passenger Review Notifications | TSK-20-01 | Subscription Registry & Bounded Delivery | Fernández Linares, Alvaro | Done |
+| 4 | US20 | Deliver Driver Emergencies and Passenger Review Notifications | TSK-20-02 | SSE Stream with JWT, Caps & Foreign Company Rejection | Fernández Linares, Alvaro | Done |
+| 4 | US20 | Deliver Driver Emergencies and Passenger Review Notifications | TSK-20-03 | After-Commit Publishing from safetycase | Fernández Linares, Alvaro | Done |
+| 4 | US20 | Deliver Driver Emergencies and Passenger Review Notifications | TSK-20-04 | Delivery Timing & Recovery Tests | Fernández Linares, Alvaro | Done |
+| 4 | - | - | TSK-GEN-01 | MySQL 8 Schema Validation per Phase | Fernández Linares, Alvaro | Done |
+| 4 | - | - | TSK-GEN-02 | OpenAPI Documentation & Swagger Walkthrough | Fernández Linares, Alvaro | Done |
+| 4 | - | - | TSK-FE-01 | API Client & JWT Session Handling | Delgado Arriola, Leonardo | Done |
+| 4 | - | - | TSK-FE-02 | Login & Supervisor Route Guards | Delgado Arriola, Leonardo | Done |
+| 4 | - | - | TSK-FE-03 | Fleet Overview Connected to API | Delgado Arriola, Leonardo | Done |
+| 4 | - | - | TSK-FE-04 | Passenger Request Review Queue Screen | Delgado Arriola, Leonardo | Done |
+| 4 | - | - | TSK-FE-05 | Approve & Decline Actions with Evidence Photo | Delgado Arriola, Leonardo | Done |
+| 4 | - | - | TSK-FE-06 | Bus Occupancy & Safety History Panels | Delgado Arriola, Leonardo | Done |
+| 4 | - | - | TSK-FE-07 | Live Notifications (SSE) Client | Delgado Arriola, Leonardo | Done |
+| 4 | - | - | TSK-FE-08 | Error Handling & Empty States | Delgado Arriola, Leonardo | Done |
+| 4 | - | - | TSK-LP-01 | About-The-Team Section Layout | Delgado Arriola, Leonardo | Done |
+| 4 | - | - | TSK-LP-02 | Team Member Cards & Photos | Delgado Arriola, Leonardo | Done |
+| 4 | - | - | TSK-LP-03 | Responsive Check & Landing Publish | Delgado Arriola, Leonardo | Done |
+| 4 | - | - | TSK-VD-01 | About-The-Team Script & Storyboard | Arechaga Saavedra, Mathias | Done |
+| 4 | - | - | TSK-VD-02 | About-The-Team Video: First Version | Arechaga Saavedra, Mathias | Done |
+| 4 | - | - | TSK-VD-03 | About-The-Product Script & Demo Flow | Arechaga Saavedra, Mathias | Done |
+| 4 | - | - | TSK-GEN-03 | Railway Redeploy of Latest develop | Fernández Linares, Alvaro | Done |
+| 4 | - | - | TSK-VD-04 | About-The-Product Video: First Version | Arechaga Saavedra, Mathias | Done |
+| 4 | - | - | TSK-VAL-01 | Segment 1 Interview Script | Espinoza Orrego, Valentino | Done |
+| 4 | - | - | TSK-VAL-02 | Segment 1 Interviews Conducted | Espinoza Orrego, Valentino | Done |
+| 4 | - | - | TSK-VAL-03 | Segment 1 Findings Summary | Espinoza Orrego, Valentino | Done |
+| 4 | - | - | TSK-VAL-04 | Segment 2 Interview Script | Delgado Arriola, Leonardo | Done |
+| 4 | - | - | TSK-VAL-05 | Segment 2 Interviews Conducted | Delgado Arriola, Leonardo | Done |
+| 4 | - | - | TSK-VAL-06 | Segment 2 Findings Summary | Delgado Arriola, Leonardo | Done |
+| 4 | - | - | TSK-VAL-07 | Segment 3 Interview Script | Acuache Lucas, Mathias J. | Done |
+| 4 | - | - | TSK-VAL-08 | Segment 3 Interviews Conducted | Acuache Lucas, Mathias J. | Done |
+| 4 | - | - | TSK-VAL-09 | Segment 3 Findings Summary | Acuache Lucas, Mathias J. | Done |
+| 4 | US07 | Consult the Alerts Reported on My Bus | TSK-07-02 | busId & shiftId in Start-Journey Response | Fernández Linares, Alvaro | Done |
+| 4 | - | - | TSK-GEN-04 | MEDIUMBLOB Image Column & Duplicate DNI Response | Fernández Linares, Alvaro | Done |
+| 4 | US19 | Provide a RESTful Passenger-Count Service | TSK-AND-01 | Counting Sources Administration & Manual Counter | Delgado Arriola, Leonardo | Done |
+| 4 | US05 | Close a Driver Shift | TSK-AND-02 | Driver Shift Close Connected to API | Delgado Arriola, Leonardo | Done |
+| 4 | US12 | Maintain the Recorded Capacity of a Bus | TSK-AND-03 | Bus Capacity Form Connected to API | Delgado Arriola, Leonardo | Done |
+| 4 | US04 | Trigger an Immediate Driver Emergency Alert | TSK-AND-04 | Driver Emergency with Position & Encrypted Retry | Delgado Arriola, Leonardo | Done |
+| 4 | US13 | Assign a Driver and Bus to a Route Shift | TSK-AND-05 | Assignment Dates with Calendar & Clock | Delgado Arriola, Leonardo | Done |
+| 4 | US17 | Protect Role Access, Passenger Identity and Evidence | TSK-AND-06 | Staff-Only Android Sessions | Delgado Arriola, Leonardo | Done |
+| 4 | US15 | Submit a Company Contact Request | TSK-AND-07 | Contact Form & Service Availability | Delgado Arriola, Leonardo | Done |
+| 4 | - | - | TSK-AND-08 | Report-Aligned UI & EN/ES Resources | Delgado Arriola, Leonardo | Done |
+| 4 | - | - | TSK-AND-09 | Connected Tests against Local & Railway Backend | Delgado Arriola, Leonardo | Done |
+| 4 | - | - | TSK-AND-10 | Account Diagnostics Card | Espinoza Orrego, Valentino | Done |
+| 4 | - | - | TSK-AND-11 | Release Signing for Firebase App Distribution | Fernández Linares, Alvaro | Done |
+| 4 | - | - | TSK-AND-12 | Adaptive & Themed Launcher Icon | Arechaga Saavedra, Mathias | Done |
+| 4 | - | - | TSK-FL-01 | Flutter Project Base & Driver Role | Arechaga Saavedra, Mathias | Done |
+| 4 | - | - | TSK-FL-02 | Driver Shift Screen & Shift/Emergency Models | Espinoza Orrego, Valentino | Done |
+| 4 | - | - | TSK-FL-03 | QA & Visual Polish with Widget Tests | Acuache Lucas, Mathias J. | Done |
+| 4 | US23 | Register a Passenger Account with DNI and Face Photo | TSK-FL-04 | API Client, Passenger Registration & Session | Fernández Linares, Alvaro | Done |
+| 4 | US06 | Verify a Bus and Start a Passenger Journey | TSK-FL-05 | Journey by QR or Manual Code | Fernández Linares, Alvaro | Done |
+| 4 | US08 | Submit a Passenger Panic Request with Message and Photo | TSK-FL-06 | Panic Request with Offline Queue | Fernández Linares, Alvaro | Done |
+| 4 | US24 | Automatically End a Journey When Moving Away from the Bus | TSK-FL-07 | Separation Detector & Automatic Journey End | Fernández Linares, Alvaro | Done |
+| 4 | US17 | Protect Role Access, Passenger Identity and Evidence | TSK-FL-08 | Per-Account Offline Queue & Journey Ownership | Fernández Linares, Alvaro | Done |
+| 4 | US07 | Consult the Alerts Reported on My Bus | TSK-FL-09 | Bus Alerts Tab | Arechaga Saavedra, Mathias | Done |
+| 4 | US09 | Consult the Status of My Passenger Panic Requests | TSK-FL-10 | My Requests List, Detail & Evidence Photo | Arechaga Saavedra, Mathias | Done |
+| 4 | - | - | TSK-FL-11 | Prototype-Faithful UI Components & App Icon | Arechaga Saavedra, Mathias | Done |
+| 4 | - | - | TSK-FL-12 | Lazy Tab Loading & Shell Tests | Fernández Linares, Alvaro | Done |
+| 4 | - | - | TSK-FL-13 | Release 1.0.0+2 for Firebase App Distribution | Fernández Linares, Alvaro | Done |
+| 4 | - | - | TSK-LP-04 | About-The-Product Video Section | Arechaga Saavedra, Mathias | Done |
+| 4 | - | - | TSK-LP-05 | Smooth Scroll, Back-to-Top & Environment Template | Espinoza Orrego, Valentino | Done |
+| 4 | - | - | TSK-LP-06 | Healthcheck Endpoint | Espinoza Orrego, Valentino | Done |
+| 4 | - | - | TSK-LP-07 | Visual Polish & Accessible Motion | Delgado Arriola, Leonardo | Done |
+| 4 | - | - | TSK-VD-05 | About-The-Team Video: Final Version with Testimonies | Arechaga Saavedra, Mathias | done |
 
 #### 4.4.3.4. Development Evidence for Sprint Review
 
