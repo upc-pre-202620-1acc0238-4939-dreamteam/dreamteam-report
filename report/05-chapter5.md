@@ -31,10 +31,10 @@ La validación de la problemática realizada en el TB1 de una manera profunda y 
 
 # Video About-the-Product
 
-- Screenshot: ![Pantalla de revisión de solicitudes de SafeBus](assets/07-supervisor-revision-3de3.png)
-- URL OneDrive: https://1drv.ms/v/c/73fbe521365b1fff/IQAuIpXOy-mmQY-Zi2c3vzoHATXdnDJE8v4ZMC5mtYoT0Qs?e=qdcoiT
-- URL YouTube: https://youtu.be/0qolV7gV23E
-- Duración: 00:00:33
+- Screenshot: ![Pantalla de revisión de solicitudes de SafeBus](assets/sc-abp.png)
+- URL OneDrive: https://1drv.ms/v/c/4ccbfea3dd84941e/IQB0CHFXqxYISIFu322g8kNdAQJ9yvG8B2zpcmwtbKYQnU4?e=J0Y2mZ
+- URL YouTube: https://youtu.be/CmgAapos8QI
+- Duración: 00:00:36
 
 El video About-the-Product presenta SafeBus, la solución móvil de la startup DreamTeam orientada a la seguridad durante la ruta en el transporte público. Está dirigido a los visitantes del Landing Page, interesados en conocer el modelo de negocio y las características principales del producto, y a los usuarios de las aplicaciones, que realizan las tareas de seguridad soportadas por la solución. El tono es promocional y consistente con el adoptado para la marca, enfatizando la protección del conductor y del pasajero mediante un sistema integrado al vehículo.
 
@@ -50,9 +50,10 @@ El video recorre el producto a través de sus tres roles complementarios, constr
 
 # Video About-The-Team
 
-- **Screenshot:** [completar]
-- **URL Microsoft Stream:** [completar]
-- **URL YouTube:** [completar]
+- **Screenshot:** ![Screenshot de Introduccion](assets/sc-abt.png)
+- **URL OneDrive:** https://upcedupe-my.sharepoint.com/:v:/g/personal/u202320699_upc_edu_pe/IQDXRy9ktl1fRquoH1HdP_n4AUzi5EMRpRNn6OEb-hN48mg?e=EyNlQG&nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJTdHJlYW1XZWJBcHAiLCJyZWZlcnJhbFZpZXciOiJTaGFyZURpYWxvZy1MaW5rIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXcifX0%3D
+
+- **URL YouTube:** https://youtu.be/UYOXSxXtMzw
 
 El video **About-The-Team** resume el proceso de trabajo realizado por el equipo DreamTeam durante el desarrollo de SafeBus. Incluye escenas con imágenes o grabaciones de sesiones de trabajo real del equipo, complementadas con narración en voz en off, e incorpora el testimonio ante cámara de cada integrante, quien describe las actividades realizadas, el logro del student outcome correspondiente y el desarrollo de las competencias alcanzadas. El tono es reflexivo y cierra con la retrospectiva grupal del proyecto.
 
@@ -60,14 +61,14 @@ El video **About-The-Team** resume el proceso de trabajo realizado por el equipo
 
 | Timing (hh:mm:ss) | Sección |
 |---|---|
-| 00:00:00 | Introducción: presentación del equipo DreamTeam y del proyecto SafeBus. |
-| 00:00:[ss] | Resumen del proceso de trabajo: sesiones reales del equipo con narración en voz en off. |
-| 00:0[m]:[ss] | Retrospectiva de grupo: logros, dificultades y aprendizajes (considerar ~5 minutos). |
-| 00:0[m]:[ss] | Testimonio – [Integrante 1]: actividades, outcome y competencias (~1 minuto). |
-| 00:0[m]:[ss] | Testimonio – [Integrante 2]: actividades, outcome y competencias (~1 minuto). |
-| 00:0[m]:[ss] | Testimonio – [Integrante 3]: actividades, outcome y competencias (~1 minuto). |
-| 00:0[m]:[ss] | Testimonio – [Integrante 4]: actividades, outcome y competencias (~1 minuto). |
-| 00:0[m]:[ss] | Cierre: conclusión y despedida del equipo. |
+| 00:00| Introducción: presentación del equipo DreamTeam y del proyecto SafeBus. |
+| 00:17| Resumen del proceso de trabajo: sesiones reales del equipo con narración en voz en off. |
+| 01:02 | Testimonio – Mathias Joaquin Acuache Lucas: actividades, outcome y competencias (~1 minuto). |
+| 02:31| Testimonio – Leonardo Sebastian Delgado Arriola: actividades, outcome y competencias (~1 minuto). |
+| 03:31| Testimonio – Mathias Augusto Arechaga Saavedra: actividades, outcome y competencias (~1 minuto). |
+| 04:53| Testimonio – Alvaro Sebastian Fernandez Linarez: actividades, outcome y competencias (~1 minuto). |
+| 06:32| Testimonio – Valentino Andre Espinoza Orrego: actividades, outcome y competencias (~1 minuto). |
+
 
 
 **Evidencias visuales para el video About-The-Team**
@@ -83,10 +84,6 @@ A continuación se muestran capturas reales del prototipo SafeBus que evidencian
 ![Solicitud de pánico del pasajero con mensaje y evidencia](assets/05-pasajero-solicitud-panico.png)
 
 ![Pantalla de revisión de solicitudes de SafeBus](assets/07-supervisor-revision-3de3.png)
-
-
-
-
 
 
 ---
