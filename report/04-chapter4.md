@@ -2177,4 +2177,39 @@ Estos son criterios de la sesión de validación; sus resultados se registran al
 | **Link** | [Entrevista [N°] Segmento 3](https://upcedupe-my.sharepoint.com/:v:/g/personal/u202314898_upc_edu_pe/IQB4ywRrjYAqRKxEaCHaV3lwAXIuJMJYvBcwoNCLI9Wl2y0?nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJPbmVEcml2ZUZvckJ1c2luZXNzIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXciLCJyZWZlcnJhbFZpZXciOiJNeUZpbGVzTGlua0NvcHkifX0&e=e4xwv4) |
 | **Resumen** | El entrevistado utiliza el transporte público de manera habitual y validó el flujo del rol pasajero en SafeBus con una cuenta de prueba. Indicó que el registro con DNI y fotografía de rostro resulta directo, y que escanear el código QR de la unidad en **Mi viaje** (o ingresar el código manualmente ante reflejos o movimiento) le permite confirmar con claridad la placa, empresa, ruta y conductor asignado. Asimismo, distinguió correctamente entre la foto de identidad del registro y la foto de evidencia solicitada en **Solicitar ayuda**, y comprendió que una solicitud individual no activa de inmediato una emergencia general, sino que se agrupa con otros reportes de la misma unidad hasta alcanzar el umbral antes de escalar. En **Alertas del bus** y **Mis solicitudes** identificó con facilidad la progresión de estados (*Agrupándose*, *En revisión*, *Emergencia activa*, *En atención* y *Cerrada*), y reconoció que el viaje finaliza automáticamente mediante GPS al alejarse del bus o manualmente con el botón **Finalizar viaje**. Como oportunidad de mejora, señaló que en situaciones de riesgo real dentro de una unidad llena redactar una descripción o tomar una foto puede ser poco discreto, por lo que valoraría opciones de reporte aún más ágiles. *(Nota: en la grabación audiovisual se registró únicamente la pista de audio del entrevistador; las respuestas fueron documentadas inmediatamente al finalizar la sesión).* |
 
+
+
+### Entrevista 2: Carlos Garcia
+
+| Campo | Detalle |
+| :--- | :--- |
+| **Entrevistado** | Carlos Garcia |
+| **Imagen** | ![Evidencia Entrevista 1 Carlos Garcia](../assets/CarIosG.png) |
+| **Edad** | 45 |
+| **Ocupación** | Conductor de transporte público |
+| **Link** | [Entrevista 1 Segmento 1](https://upcedupe-my.sharepoint.com/:v:/g/personal/u202410344_upc_edu_pe/IQBaEJgzHxbfRJH80Xyoaf39AXGQMfcEXHYby_HoqNwW6-0?e=455WMM&nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJTdHJlYW1XZWJBcHAiLCJyZWZlcnJhbFZpZXciOiJTaGFyZURpYWxvZy1MaW5rIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXcifX0%3D) |
+| **Resumen** | El entrevistado labora como conductor de transporte público en jornadas extensas (desde las 4:00 a. m. hasta la noche) y validó el flujo completo del rol conductor en SafeBus con credenciales de prueba. Indicó que el inicio de sesión es directo y que en **Mi turno** la tarjeta **Unidad asignada** permite identificar con claridad la placa, ruta, origen, destino y horario antes de salir. Completó sin dificultades el flujo de **Abrir lector QR** y **Validar QR e iniciar turno**, comprendiendo cómo esta verificación protege su responsabilidad frente a choferes no autorizados. Asimismo, valoró positivamente el panel **Ubicación durante el recorrido** como respaldo en zonas rojas y paraderos finales. Al probar el botón rojo **Emergencia**, destacó su accesibilidad con el pulgar, la activación en un solo toque sin formularios ni fotos, su respuesta completamente silenciosa ante agresores y el guardado local ante falta de señal. En **Mis alertas** identificó los filtros **En curso** y **Finalizadas**, verificó que **Cerrar turno** detiene el rastreo de ubicación y aprobó el soporte de Modo Oscuro para conducción nocturna. Como oportunidad de mejora, señaló que etiquetas de estado como `ACTIVE` o `CRITICAL` deberían mostrarse íntegramente en español y sugirió evaluar un botón físico Bluetooth en el timón para emergencias en movimiento. |
+
+### Entrevista 3: Miguel Torres
+
+| Campo | Detalle |
+| :--- | :--- |
+| **Entrevistado** | Miguel Torres |
+| **Imagen** | ![Evidencia Entrevista 2 Miguel Torres](../assets/MigueIT.png) |
+| **Edad** | 42 |
+| **Ocupación** | Conductor de transporte público |
+| **Link** | [Entrevista 2 Segmento 1](https://upcedupe-my.sharepoint.com/:v:/g/personal/u202410344_upc_edu_pe/IQC9FCvjAeQ1RZ8q5zTOY0kYAV6r-v6TR54tpsqDX0SajP4?nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJTdHJlYW1XZWJBcHAiLCJyZWZlcnJhbFZpZXciOiJTaGFyZURpYWxvZy1MaW5rIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXcifX0%3D&e=m4Csyo) |
+| **Resumen** | El entrevistado cuenta con diez años de experiencia en transporte público y evaluó el flujo del conductor destacando la rapidez del acceso corporativo y la limpieza visual de **Mi turno**. Identificó de inmediato los datos de **Unidad asignada**, completó la validación mediante **Abrir lector QR** y **Validar QR e iniciar turno**, y confirmó que vincular la credencial QR evita confusiones de responsabilidad sobre el bus. En **Ubicación durante el recorrido** revisó el aviso de seguimiento activo junto con la hora de la última captura, valorando no depender de llamadas ni mensajes para reportar su posición. Al presionar **Emergencia**, confirmó que la prioridad directa hacia la central, la ausencia de formularios, el funcionamiento silencioso en asaltos nocturnos y la retención sin conexión le transmiten seguridad real en ruta. En **Mis alertas** comprendió el seguimiento entre **En curso** y **Finalizadas**, y resaltó especialmente el diálogo de **Cerrar turno** por confirmar de forma explícita que se detiene el envío de ubicación al terminar la jornada, condición clave para su privacidad. Como oportunidad de mejora, propuso incorporar un interruptor manual dentro de la propia aplicación para activar el Modo Oscuro sin depender de la configuración del teléfono. |
+
+### Entrevista 4: Jorge Mendoza
+
+| Campo | Detalle |
+| :--- | :--- |
+| **Entrevistado** | Jorge Mendoza |
+| **Imagen** | ![Evidencia Entrevista 3 Jorge Mendoza](../assets/JorgeM.jpg) |
+| **Edad** | 38 |
+| **Ocupación** | Conductor de transporte público |
+| **Link** | [Entrevista 3 Segmento 1](https://upcedupe-my.sharepoint.com/:v:/g/personal/u202410344_upc_edu_pe/IQCJ7QGQFwHHS6czQP1QifvmAcNbuQJvgnRZ3tG5wtZ9dgM?nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJTdHJlYW1XZWJBcHAiLCJyZWZlcnJhbFZpZXciOiJTaGFyZURpYWxvZy1MaW5rIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXcifX0%3D&e=h6NBLh) |
+| **Resumen** | El entrevistado se desempeña como conductor urbano y validó la aplicación señalando que la pantalla inicial de **Mi turno** y la tarjeta **Unidad asignada** comunican de forma directa el vehículo, la ruta y el horario programado. Ejecutó el paso a paso de **Abrir lector QR** hasta **Validar QR e iniciar turno**, habilitó los permisos desde **Permitir ubicación** y comprobó el estado de seguimiento activo en pantalla. Evaluó el botón rojo **Emergencia**, destacando la rapidez de activación en un solo toque, la discreción al no emitir sonidos ni vibraciones que lo delaten y la visibilidad del aviso de envío pendiente cuando se pierde conexión a internet. Asimismo, recorrió sin inconvenientes la pestaña **Mis alertas** con sus filtros **En curso** y **Finalizadas**, validó el cierre ordenado mediante **Cerrar turno** y consideró adecuados el tamaño amplio de los botones y el contraste visual para manejar al amanecer y al anochecer. Como oportunidad de mejora, sugirió traducir al español todas las etiquetas de estado de los casos y añadir un breve tutorial introductorio la primera vez que el conductor inicia sesión. |
+
 ### 4.3.3. Evaluaciones según heurísticas
