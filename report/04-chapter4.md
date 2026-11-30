@@ -2115,6 +2115,17 @@ Correspondencia de identidades de Git: `ORION-tech-c` es Fernández Linares, Alv
 16. De todo lo que probó hoy (validación de turno con código QR, botón de emergencia silencioso en un toque, telemetría automática de ubicación y envío guardado sin conexión), ¿cuál herramienta considera que tendría el impacto más rápido para reducir los riesgos y situaciones de peligro en su ruta diaria?
 17. Si su empresa de transporte o consorcio implementara SafeBus de forma permanente en todas las unidades de su flota, ¿estaría dispuesto a utilizar la aplicación en cada una de sus jornadas diarias? ¿Qué cambio o mejora le sugeriría a SafeBus para que le brinde mayor ayuda y seguridad al conducir en su ruta?
 
+### Segmento 2: Supervisores
+
+1. ¿Cómo consultas actualmente qué conductores, buses y rutas están asignados?
+2. ¿Qué parte te resultó más sencilla y cuál más difícil?
+3. ¿Hubo algún término, campo o botón que no entendiste?
+4. ¿Cómo supiste que el turno quedó guardado?
+5. ¿Qué información te faltó para supervisar la operación?
+6. Del 1 al 5, ¿qué tan fácil fue completar las tareas? ¿Por qué?
+
+Durante la prueba, deje que intente resolver cada tarea antes de orientarlo. Registre si la completó sin ayuda, con ayuda o no pudo completarla, junto con sus comentarios. No necesita ingresar como Conductor ni activar un turno: esas acciones pertenecen al otro segmento.
+
 ### Segmento 3: Pasajeros del Transporte Público
 
 1. ¿Qué tan claro y sencillo le resultó el proceso de registro con su DNI y fotografía de rostro en la pantalla de **Registro**, y qué fue lo primero que llamó su atención al ingresar a la pestaña principal de **Mi viaje**?
@@ -2170,20 +2181,9 @@ Estos son criterios de la sesión de validación; sus resultados se registran al
 
 ### 4.3.2. Registro de Entrevistas
 
-## Entrevista [N°]: [Nombre y Apellido del Entrevistado]
+#### Segmento 1: Operadores y Conductores de Transporte Público
 
-| Campo | Detalle |
-| :--- | :--- |
-| **Entrevistado** | Bruno Elescano |
-| **Imagen** | ![Evidencia Entrevista [N°]](../assets/interview-validation-seg3.png) |
-| **Edad** | 20 |
-| **Ocupación** | Estudiante y  Trabajo mall |
-| **Link** | [Entrevista [N°] Segmento 3](https://upcedupe-my.sharepoint.com/:v:/g/personal/u202314898_upc_edu_pe/IQB4ywRrjYAqRKxEaCHaV3lwAXIuJMJYvBcwoNCLI9Wl2y0?nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJPbmVEcml2ZUZvckJ1c2luZXNzIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXciLCJyZWZlcnJhbFZpZXciOiJNeUZpbGVzTGlua0NvcHkifX0&e=e4xwv4) |
-| **Resumen** | El entrevistado utiliza el transporte público de manera habitual y validó el flujo del rol pasajero en SafeBus con una cuenta de prueba. Indicó que el registro con DNI y fotografía de rostro resulta directo, y que escanear el código QR de la unidad en **Mi viaje** (o ingresar el código manualmente ante reflejos o movimiento) le permite confirmar con claridad la placa, empresa, ruta y conductor asignado. Asimismo, distinguió correctamente entre la foto de identidad del registro y la foto de evidencia solicitada en **Solicitar ayuda**, y comprendió que una solicitud individual no activa de inmediato una emergencia general, sino que se agrupa con otros reportes de la misma unidad hasta alcanzar el umbral antes de escalar. En **Alertas del bus** y **Mis solicitudes** identificó con facilidad la progresión de estados (*Agrupándose*, *En revisión*, *Emergencia activa*, *En atención* y *Cerrada*), y reconoció que el viaje finaliza automáticamente mediante GPS al alejarse del bus o manualmente con el botón **Finalizar viaje**. Como oportunidad de mejora, señaló que en situaciones de riesgo real dentro de una unidad llena redactar una descripción o tomar una foto puede ser poco discreto, por lo que valoraría opciones de reporte aún más ágiles. *(Nota: en la grabación audiovisual se registró únicamente la pista de audio del entrevistador; las respuestas fueron documentadas inmediatamente al finalizar la sesión).* |
-
-
-
-### Entrevista 2: Carlos Garcia
+##### Entrevista 1: Carlos Garcia
 
 | Campo | Detalle |
 | :--- | :--- |
@@ -2194,7 +2194,7 @@ Estos son criterios de la sesión de validación; sus resultados se registran al
 | **Link** | [Entrevista 1 Segmento 1](https://upcedupe-my.sharepoint.com/:v:/g/personal/u202410344_upc_edu_pe/IQBaEJgzHxbfRJH80Xyoaf39AXGQMfcEXHYby_HoqNwW6-0?e=455WMM&nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJTdHJlYW1XZWJBcHAiLCJyZWZlcnJhbFZpZXciOiJTaGFyZURpYWxvZy1MaW5rIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXcifX0%3D) |
 | **Resumen** | El entrevistado labora como conductor de transporte público en jornadas extensas (desde las 4:00 a. m. hasta la noche) y validó el flujo completo del rol conductor en SafeBus con credenciales de prueba. Indicó que el inicio de sesión es directo y que en **Mi turno** la tarjeta **Unidad asignada** permite identificar con claridad la placa, ruta, origen, destino y horario antes de salir. Completó sin dificultades el flujo de **Abrir lector QR** y **Validar QR e iniciar turno**, comprendiendo cómo esta verificación protege su responsabilidad frente a choferes no autorizados. Asimismo, valoró positivamente el panel **Ubicación durante el recorrido** como respaldo en zonas rojas y paraderos finales. Al probar el botón rojo **Emergencia**, destacó su accesibilidad con el pulgar, la activación en un solo toque sin formularios ni fotos, su respuesta completamente silenciosa ante agresores y el guardado local ante falta de señal. En **Mis alertas** identificó los filtros **En curso** y **Finalizadas**, verificó que **Cerrar turno** detiene el rastreo de ubicación y aprobó el soporte de Modo Oscuro para conducción nocturna. Como oportunidad de mejora, señaló que etiquetas de estado como `ACTIVE` o `CRITICAL` deberían mostrarse íntegramente en español y sugirió evaluar un botón físico Bluetooth en el timón para emergencias en movimiento. |
 
-### Entrevista 3: Miguel Torres
+##### Entrevista 2: Miguel Torres
 
 | Campo | Detalle |
 | :--- | :--- |
@@ -2205,7 +2205,7 @@ Estos son criterios de la sesión de validación; sus resultados se registran al
 | **Link** | [Entrevista 2 Segmento 1](https://upcedupe-my.sharepoint.com/:v:/g/personal/u202410344_upc_edu_pe/IQC9FCvjAeQ1RZ8q5zTOY0kYAV6r-v6TR54tpsqDX0SajP4?nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJTdHJlYW1XZWJBcHAiLCJyZWZlcnJhbFZpZXciOiJTaGFyZURpYWxvZy1MaW5rIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXcifX0%3D&e=m4Csyo) |
 | **Resumen** | El entrevistado cuenta con diez años de experiencia en transporte público y evaluó el flujo del conductor destacando la rapidez del acceso corporativo y la limpieza visual de **Mi turno**. Identificó de inmediato los datos de **Unidad asignada**, completó la validación mediante **Abrir lector QR** y **Validar QR e iniciar turno**, y confirmó que vincular la credencial QR evita confusiones de responsabilidad sobre el bus. En **Ubicación durante el recorrido** revisó el aviso de seguimiento activo junto con la hora de la última captura, valorando no depender de llamadas ni mensajes para reportar su posición. Al presionar **Emergencia**, confirmó que la prioridad directa hacia la central, la ausencia de formularios, el funcionamiento silencioso en asaltos nocturnos y la retención sin conexión le transmiten seguridad real en ruta. En **Mis alertas** comprendió el seguimiento entre **En curso** y **Finalizadas**, y resaltó especialmente el diálogo de **Cerrar turno** por confirmar de forma explícita que se detiene el envío de ubicación al terminar la jornada, condición clave para su privacidad. Como oportunidad de mejora, propuso incorporar un interruptor manual dentro de la propia aplicación para activar el Modo Oscuro sin depender de la configuración del teléfono. |
 
-### Entrevista 4: Jorge Mendoza
+##### Entrevista 3: Jorge Mendoza
 
 | Campo | Detalle |
 | :--- | :--- |
@@ -2215,5 +2215,53 @@ Estos son criterios de la sesión de validación; sus resultados se registran al
 | **Ocupación** | Conductor de transporte público |
 | **Link** | [Entrevista 3 Segmento 1](https://upcedupe-my.sharepoint.com/:v:/g/personal/u202410344_upc_edu_pe/IQCJ7QGQFwHHS6czQP1QifvmAcNbuQJvgnRZ3tG5wtZ9dgM?nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJTdHJlYW1XZWJBcHAiLCJyZWZlcnJhbFZpZXciOiJTaGFyZURpYWxvZy1MaW5rIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXcifX0%3D&e=h6NBLh) |
 | **Resumen** | El entrevistado se desempeña como conductor urbano y validó la aplicación señalando que la pantalla inicial de **Mi turno** y la tarjeta **Unidad asignada** comunican de forma directa el vehículo, la ruta y el horario programado. Ejecutó el paso a paso de **Abrir lector QR** hasta **Validar QR e iniciar turno**, habilitó los permisos desde **Permitir ubicación** y comprobó el estado de seguimiento activo en pantalla. Evaluó el botón rojo **Emergencia**, destacando la rapidez de activación en un solo toque, la discreción al no emitir sonidos ni vibraciones que lo delaten y la visibilidad del aviso de envío pendiente cuando se pierde conexión a internet. Asimismo, recorrió sin inconvenientes la pestaña **Mis alertas** con sus filtros **En curso** y **Finalizadas**, validó el cierre ordenado mediante **Cerrar turno** y consideró adecuados el tamaño amplio de los botones y el contraste visual para manejar al amanecer y al anochecer. Como oportunidad de mejora, sugirió traducir al español todas las etiquetas de estado de los casos y añadir un breve tutorial introductorio la primera vez que el conductor inicia sesión. |
+
+#### Segmento 2: Supervisores
+
+##### Entrevista 4: Carlos Blancas
+
+| Campo | Detalle |
+| :--- | :--- |
+| **Entrevistado** | Carlos Blancas |
+| **Imagen** | ![Evidencia Entrevista 1 - Segmento 2 Carlos Blancas](../assets/ValidationCarlosBlancas.png) |
+| **Edad** | 22 |
+| **Ocupación** | Supervisor de empresa de transportes publicos |
+| **Link** | [Entrevista 1 Segmento 2](https://upcedupe-my.sharepoint.com/:v:/g/personal/u202321020_upc_edu_pe/IQBZcF356bhvRaX_wjal_wAhAbLDdB6bfMdN7JUBAe9RgCs?e=XXmZPC&nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJTdHJlYW1XZWJBcHAiLCJyZWZlcnJhbFZpZXciOiJTaGFyZURpYWxvZy1MaW5rIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXcifX0%3D)|
+| **Resumen** | Durante la evaluación de usabilidad de SafeBus desde el rol de Supervisor, la primera entrevista se realizó con Carlos Blancas en un tiempo aproximado de 9 minutos. Al inicio, comentó que el control habitual de conductores, buses y rutas suele llevarse mediante hojas de cálculo en Excel y mensajes por grupos de WhatsApp, lo cual genera desorden cuando ocurren cambios de última hora. A lo largo del recorrido por la aplicación, Carlos completó sin ayuda el inicio de sesión, reconociendo de inmediato su panel de Supervisor, así como la consulta de la flota, donde ubicó el bus de prueba y comprendió los datos de ubicación y aforo, sugiriendo además visualizar el estado de mantenimiento del vehículo. Al momento de asignar un turno, solicitó una breve aclaración para confirmar si el identificador del conductor correspondía a su DNI o a un código interno del sistema, tras lo cual ingresó los tres identificadores, configuró la fecha y hora mediante el calendario y el reloj sin dificultad y verificó el guardado gracias a la notificación del servidor y la aparición inmediata del registro en el listado. Asimismo, comprendió el propósito de las secciones de Revisiones y Emergencias, señalando que para decidir sobre una solicitud necesitaría ver el motivo detallado y evidencia adjunta, mientras que ante una emergencia diferenciaría los casos pendientes, atendidos y cerrados para contactar al conductor y reasignar otro bus si fuese necesario. Finalmente, calificó la facilidad de uso con un 4 sobre 5, destacando que lo más sencillo fue ingresar y revisar la flota, mientras que lo más difícil fue digitar identificadores numéricos en lugar de contar con selectores por nombre o placa y alertas de cruce de horarios.   |
+
+##### Entrevista 5: Eduardo Velasquez
+
+| Campo | Detalle |
+| :--- | :--- |
+| **Entrevistado** | Eduardo Velasquez |
+| **Imagen** | ![Evidencia Entrevista 2 - Segmento 2 Eduardo Velasquez](../assets/ValidationEduardoVelasquez.png) |
+| **Edad** | 23 |
+| **Ocupación** | Supervisor de empresa de transportes publicos |
+| **Link** | [Entrevista 2 Segmento 2](https://upcedupe-my.sharepoint.com/:v:/g/personal/u202321020_upc_edu_pe/IQBZcF356bhvRaX_wjal_wAhAbLDdB6bfMdN7JUBAe9RgCs?e=XXmZPC&nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJTdHJlYW1XZWJBcHAiLCJyZWZlcnJhbFZpZXciOiJTaGFyZURpYWxvZy1MaW5rIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXcifX0%3D) |
+| **Resumen** | La segunda entrevista se llevó a cabo con Eduardo Velasquez durante 10 minutos, quien explicó que en operaciones tradicionales la consulta de asignaciones depende de cronogramas semanales enviados por chat o de llamadas directas al encargado de despacho. Dentro de SafeBus, Eduardo ingresó rápidamente con la cuenta de Supervisor y distinguió sin ayuda los identificadores numéricos de prueba frente a sus credenciales de acceso, aunque mencionó que en la práctica sería poco práctico recordar esos códigos de memoria. Requirió una orientación mínima al inicio para encontrar el buscador de flota fuera de la vista principal y para confirmar el formato horario de 12 o 24 horas y el paso final de guardado al programar el turno, tras lo cual reconoció sin problemas la confirmación en pantalla. Respecto a Revisiones y Emergencias, entendió la finalidad de ambos apartados, indicando que para evaluar solicitudes necesitaría visualizar la hora exacta del reporte junto con el turno asociado al conductor, y que ante una emergencia filtraría primero los casos pendientes para atenderlos por prioridad y actualizar su estado una vez resueltos. Al cierre, otorgó una puntuación de 4 sobre 5, señalando que revisar solicitudes y emergencias fue lo más sencillo, mientras que ubicar inicialmente el buscador de flota y asegurar el formato horario representó mayor dificultad, por lo que recomendó incorporar indicadores visuales de disponibilidad en tiempo real, como etiquetas de "Disponible" o "En ruta", y dar mayor jerarquía visual al botón de confirmación. |
+
+##### Entrevista 6: Elverth Vasquez
+
+| Campo | Detalle |
+| :--- | :--- |
+| **Entrevistado** | Elverth Vasquez |
+| **Imagen** | <img src="../assets/EntrevistaElverthVasquez.png" alt="Entrevista a Elverth Vasquez"  height="250"/> |
+| **Edad** | 25 |
+| **Ocupación** | Supervisor de empresa de transportes publicos |
+| **Link** | [Entrevista 3 Segmento 2](https://upcedupe-my.sharepoint.com/:v:/g/personal/u202321020_upc_edu_pe/IQBZcF356bhvRaX_wjal_wAhAbLDdB6bfMdN7JUBAe9RgCs?e=XXmZPC&nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJTdHJlYW1XZWJBcHAiLCJyZWZlcnJhbFZpZXciOiJTaGFyZURpYWxvZy1MaW5rIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXcifX0%3D) |
+| **Resumen** | La tercera entrevista se realizó con Elverth Vasquez en una sesión de 8 minutos bajo el rol de Supervisor. Al responder la pregunta inicial, explicó que actualmente la asignación de conductores, buses y rutas suele consultarse mediante partes diarios impresos o tablas compartidas en Excel, complementadas con llamadas telefónicas cuando surge algún retraso en la operación. Durante el recorrido por SafeBus, Elverth completó todas las tareas sin necesidad de ayuda, comenzando por el inicio de sesión, donde identificó de inmediato su perfil de Supervisor y los módulos disponibles, y continuando con la consulta de la flota, donde ubicó el bus de prueba y comprendió sin dificultad su ubicación y aforo disponible, aunque comentó que mostrar la ruta asignada directamente en la vista del vehículo agilizaría la revisión. Al momento de asignar un turno, distinguió correctamente los identificadores numéricos del conductor, el bus y la ruta frente a sus credenciales de acceso, y configuró la fecha y hora de inicio y fin utilizando el calendario y el reloj de forma autónoma, verificando la zona horaria antes de guardar y reconociendo el registro exitoso tanto por el mensaje de confirmación del servidor como por la actualización inmediata en la lista de turnos. Posteriormente, ingresó a Revisiones y comprendió que la sección permite evaluar solicitudes operativas, señalando que para tomar una decisión necesitaría visualizar el motivo detallado de la petición, el turno afectado y la disponibilidad de personal de respaldo, mientras que en el apartado de Emergencias diferenció con claridad los casos pendientes, atendidos y cerrados, indicando que ante una alerta pendiente su protocolo sería comunicarse de inmediato con el conductor, gestionar el apoyo necesario y actualizar el estado conforme avance la atención. En las preguntas finales, señaló que lo más sencillo fue iniciar sesión, consultar el aforo de la flota y revisar emergencias, mientras que lo más tedioso fue digitar manualmente los identificadores numéricos al crear el turno, aunque no encontró ningún botón o término incomprensible más allá de sugerir etiquetas más descriptivas en los campos de ID para evitar confusiones con el DNI o la placa; finalmente, indicó que le gustaría contar con alertas automáticas ante cruces de horarios y calificó la facilidad de uso con un 5 sobre 5, destacando que la interfaz es directa, ordenada y fácil de recorrer desde el primer uso. |
+
+#### Segmento 3: Pasajeros del Transporte Público
+
+##### Entrevista 7: Bruno Elescano
+
+| Campo | Detalle |
+| :--- | :--- |
+| **Entrevistado** | Bruno Elescano |
+| **Imagen** | ![Evidencia Entrevista 1 Segmento 3](../assets/interview-validation-seg3.png) |
+| **Edad** | 20 |
+| **Ocupación** | Estudiante y  Trabajo mall |
+| **Link** | [Entrevista 1 Segmento 3](https://upcedupe-my.sharepoint.com/:v:/g/personal/u202314898_upc_edu_pe/IQB4ywRrjYAqRKxEaCHaV3lwAXIuJMJYvBcwoNCLI9Wl2y0?nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJPbmVEcml2ZUZvckJ1c2luZXNzIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXciLCJyZWZlcnJhbFZpZXciOiJNeUZpbGVzTGlua0NvcHkifX0&e=e4xwv4) |
+| **Resumen** | El entrevistado utiliza el transporte público de manera habitual y validó el flujo del rol pasajero en SafeBus con una cuenta de prueba. Indicó que el registro con DNI y fotografía de rostro resulta directo, y que escanear el código QR de la unidad en **Mi viaje** (o ingresar el código manualmente ante reflejos o movimiento) le permite confirmar con claridad la placa, empresa, ruta y conductor asignado. Asimismo, distinguió correctamente entre la foto de identidad del registro y la foto de evidencia solicitada en **Solicitar ayuda**, y comprendió que una solicitud individual no activa de inmediato una emergencia general, sino que se agrupa con otros reportes de la misma unidad hasta alcanzar el umbral antes de escalar. En **Alertas del bus** y **Mis solicitudes** identificó con facilidad la progresión de estados (*Agrupándose*, *En revisión*, *Emergencia activa*, *En atención* y *Cerrada*), y reconoció que el viaje finaliza automáticamente mediante GPS al alejarse del bus o manualmente con el botón **Finalizar viaje**. Como oportunidad de mejora, señaló que en situaciones de riesgo real dentro de una unidad llena redactar una descripción o tomar una foto puede ser poco discreto, por lo que valoraría opciones de reporte aún más ágiles. *(Nota: en la grabación audiovisual se registró únicamente la pista de audio del entrevistador; las respuestas fueron documentadas inmediatamente al finalizar la sesión).* |
 
 ### 4.3.3. Evaluaciones según heurísticas
