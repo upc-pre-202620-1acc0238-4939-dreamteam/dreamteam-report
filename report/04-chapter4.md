@@ -2012,7 +2012,7 @@ Cualquiera de las propiedades nuevas puede sobrescribirse desde el servicio de R
 | Dato | Aplicación Android | Aplicación Flutter |
 |---|---|---|
 | Identificador de la aplicación | `com.dreamteam.safebus` | `com.dreamteam.safebus.flutter` |
-| Versión | `0.1.0` (`versionCode` 1) | `1.0.0+2` (PR #11, `e9a0dbb`) |
+| Versión | `0.1.1` (`versionCode` 1) | `1.0.0+2` (PR #11, `e9a0dbb`) |
 | Firma de release | `keystore.properties` en la raíz, a partir de `keystore.properties.example` (PR #2, `cd9c47c`); la compilación de release falla si falta | `android/keystore.properties`, a partir de `keystore.properties.example`; `flutter build apk --release` falla si falta, y nunca firma con la clave de depuración |
 | Comando de compilación | `./gradlew.bat assembleRelease '-PsafebusApiUrl=https://safebus-api-production-cb4d.up.railway.app'` | `flutter build apk --release --dart-define=SAFEBUS_API_URL=https://safebus-api-production-cb4d.up.railway.app` |
 | Archivo generado | `app/build/outputs/apk/release/app-release.apk` | `build/app/outputs/flutter-apk/app-release.apk` |
@@ -2024,6 +2024,10 @@ Cualquiera de las propiedades nuevas puede sobrescribirse desde el servicio de R
 3. Compilar el APK de release apuntando a la URL de Railway con el comando de la tabla.
 4. En la consola de Firebase, abrir **App Distribution**, elegir la aplicación registrada con su identificador y arrastrar el APK en **Versiones**.
 5. Agregar el grupo de testers, escribir las notas de la versión y pulsar **Distribuir**. Antes de cada nueva subida se incrementa la versión.
+
+<img src="../docs/insights/firebase-android.png" alt="Versión de la aplicación Android en Firebase App Distribution" width="750">
+
+<img src="../docs/insights/firebase-flutter.png" alt="Versión de la aplicación Flutter en Firebase App Distribution" width="750">
 
 **Landing Page.** La Landing Page se publica en Render desde su repositorio (sección 4.1.4). La rama `main` incluye al 28/11/2026 el endpoint de verificación de estado, que permite comprobar que el sitio publicado responde, y las mejoras visuales del Sprint.
 
