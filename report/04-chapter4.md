@@ -1058,16 +1058,16 @@ Durante el transcurso del Sprint 2, el equipo DreamTeam consolidó su disciplina
    * **Revisión por Pares Obligatoria:** Cada Pull Request requirió como condición indispensable la aprobación de al menos un revisor técnico independiente, verificando la adherencia a la Google Java Style Guide, la ausencia de advertencias del linter y la ejecución exitosa de la suite de pruebas automatizadas en JUnit 5.
    * **Pull Requests Fusionados en el Sprint:** Se completaron e integraron 4 Pull Requests principales en `develop`: PR #5 (`feature/trip-shift-activation`), PR #6 (`feature/trip-location`), PR #7 (`feature/safetycase-driver-emergency`) y PR #8 (`feature/passenger-identity-journey`), garantizando la cohesión arquitectónica del sistema antes de la liberación final.
 
+-------------------------------------------------------------------------------------------------------------
+### 4.4.3. Sprint 4
 
-### 4.2.3. Sprint 3
+El Sprint 4 completa el circuito de seguridad del pasajero en los Web Services y lo lleva a las dos aplicaciones móviles. En los Web Services, sobre la base de identidad, viaje, turno y emergencias del conductor construida en los Sprints anteriores, se implementan la solicitud de pánico con mensaje y foto (US08), la consulta de su estado y de las alertas del bus (US09 y US07), la revisión y aprobación por el supervisor (US10), el fin automático del viaje (US24), el aforo de cada bus (US19 y US11) y la entrega de notificaciones en vivo (US20). En las aplicaciones móviles, la aplicación Android de Supervisor y Conductor (Kotlin y Jetpack Compose) se conecta a esos servicios, y la aplicación Flutter del Pasajero cubre su recorrido completo: registro, viaje por QR, solicitud de pánico, alertas del bus, consulta de sus solicitudes y fin automático del viaje.
 
-El Sprint 3 completa el circuito de seguridad del pasajero en los Web Services y lo lleva a las dos aplicaciones móviles. En los Web Services, sobre la base de identidad, viaje, turno y emergencias del conductor construida en los Sprints anteriores, se implementan la solicitud de pánico con mensaje y foto (US08), la consulta de su estado y de las alertas del bus (US09 y US07), la revisión y aprobación por el supervisor (US10), el fin automático del viaje (US24), el aforo de cada bus (US19 y US11) y la entrega de notificaciones en vivo (US20). En las aplicaciones móviles, la aplicación Android de Supervisor y Conductor (Kotlin y Jetpack Compose) se conecta a esos servicios, y la aplicación Flutter del Pasajero cubre su recorrido completo: registro, viaje por QR, solicitud de pánico, alertas del bus, consulta de sus solicitudes y fin automático del viaje.
+El periodo del Sprint va del 28/10/2026 al 29/11/2026. Se planificó inicialmente hasta el 10/11/2026 para los Web Services y se extendió hasta el 29/11/2026 para integrar las aplicaciones móviles, la Landing Page y la distribución con Firebase App Distribution dentro del mismo Sprint. Las historias US08 y US20 estaban asignadas al Sprint 2 en la sección 2.4.3 y se trasladan a este Sprint; US10 y US11 se completan en este Sprint porque sus primeras partes ya estaban integradas en `develop`; US05 y US12, asignadas al Sprint 3 en el Product Backlog, se completan con la aplicación Android, porque sus Web Services se integraron el 05/10/2026. Las evidencias de 4.4.3.4 a 4.4.3.9 documentan los cuatro repositorios de producto: Web Services (`safebus-api`), aplicación Android (`safebus-mobile`), aplicación Flutter (`safebus-mobile-flutter`) y Landing Page (`safebus-landing`).
 
-El periodo del Sprint va del 28/10/2026 al 29/11/2026. Se planificó inicialmente hasta el 10/11/2026 para los Web Services y se extendió hasta el 29/11/2026 para integrar las aplicaciones móviles, la Landing Page y la distribución con Firebase App Distribution dentro del mismo Sprint. Las historias US08 y US20 estaban asignadas al Sprint 2 en la sección 2.4.3 y se trasladan a este Sprint; US10 y US11 se completan en este Sprint porque sus primeras partes ya estaban integradas en `develop`; US05 y US12, asignadas al Sprint 3 en el Product Backlog, se completan con la aplicación Android, porque sus Web Services se integraron el 05/10/2026. Las evidencias de 4.2.3.4 a 4.2.3.9 documentan los cuatro repositorios de producto: Web Services (`safebus-api`), aplicación Android (`safebus-mobile`), aplicación Flutter (`safebus-mobile-flutter`) y Landing Page (`safebus-landing`).
+#### 4.4.3.1. Sprint Planning 4
 
-#### 4.2.3.1. Sprint Planning 3
-
-| Sprint # | Sprint 3 |
+| Sprint # | Sprint 4|
 |----------|----------|
 | **Date** | 28/10/2026 |
 | **Sprint Period** | 28/10/2026 al 29/11/2026 |
@@ -1104,9 +1104,9 @@ La suma de 47 Story Points toma los puntos completos de cada historia del Produc
 | US03 | Share Bus Location During an Active Shift | 2 | Envío de posiciones del turno activo desde la aplicación Android |
 | US14, US15 | Consult SafeBus Service Information / Submit a Company Contact Request | 1 | Disponibilidad del servicio y formulario de contacto en la aplicación Android |
 
-#### 4.2.3.2. Aspect Leaders and Collaborators
+#### 4.4.3.2. Aspect Leaders and Collaborators
 
-Cada aspecto del Sprint tiene un líder (L), responsable de coordinar el trabajo y de integrar los cambios, y colaboradores (C) que aportan en ese aspecto. Una celda con «-» indica que el integrante no participó en ese aspecto según la evidencia disponible: el historial de Git de los repositorios de producto (sección 4.2.3.9) y el reparto de tareas del equipo.
+Cada aspecto del Sprint tiene un líder (L), responsable de coordinar el trabajo y de integrar los cambios, y colaboradores (C) que aportan en ese aspecto. Una celda con «-» indica que el integrante no participó en ese aspecto según la evidencia disponible: el historial de Git de los repositorios de producto (sección 4.4.3.9) y el reparto de tareas del equipo.
 
 | Aspecto | Descripción en este Sprint |
 |---|---|
@@ -1129,13 +1129,13 @@ Cada aspecto del Sprint tiene un líder (L), responsable de coordinar el trabajo
 
 El liderazgo de Fernández Linares, Alvaro Sebastian en Web Services se confirma con la autoría en Git: los 57 commits no-merge de `safebus-api` integrados en `develop` durante el Sprint fueron escritos con la identidad `ORION-tech-c`. En la aplicación Android, Delgado Arriola, Leonardo Sebastian registra 99 de los 112 commits del periodo; colaboran Espinoza Orrego, Valentino Andre (tarjeta de diagnóstico), Fernández Linares, Alvaro Sebastian (firma de release para Firebase) y Arechaga Saavedra, Mathias Augusto (ícono adaptativo y temático). En la aplicación Flutter, el reparto del equipo asignó el liderazgo a Arechaga Saavedra, Mathias Augusto, autor del proyecto base y de las pestañas Alertas del bus y Mis solicitudes; Fernández Linares, Alvaro Sebastian integró los flujos base del pasajero (registro, viaje, solicitud de pánico y fin automático), Espinoza Orrego, Valentino Andre los modelos y pantallas del rol conductor, y Acuache Lucas, Mathias Joaquin el control de calidad visual con pruebas de widgets. En la Landing Page, Delgado Arriola, Leonardo Sebastian lidera y colaboran Espinoza Orrego, Valentino Andre y Arechaga Saavedra, Mathias Augusto. Los aspectos de videos y validación se registran según el reparto de tareas del equipo.
 
-#### 4.2.3.3. Sprint Backlog 3
+#### 4.4.3.3. Sprint Backlog 4
 
-El Sprint Backlog descompone el trabajo del Sprint en tareas y se lleva en un tablero de Trello. La tabla lista las 87 tarjetas del tablero: las 55 planificadas al inicio del Sprint, de `TSK-08-01` a `TSK-VAL-09`, y las 32 añadidas al extenderlo hasta el 29/11/2026, de `TSK-07-02` a `TSK-VD-05`, que corresponden a la ampliación de los Web Services, las aplicaciones Android (`TSK-AND`) y Flutter (`TSK-FL`), la Landing Page y el video final. Las tareas que implementan una historia del Product Backlog indican su historia, incluidas las de Sprints anteriores integradas en las aplicaciones móviles (US04, US06, US13, US15, US17 y US23); las demás tareas (documentación, despliegue, interfaz, Landing Page, videos y entrevistas de validación) no pertenecen a una historia y llevan «-». Las tareas `TSK-FE-01` a `TSK-FE-08` corresponden a la aplicación Android del supervisor. La columna Assigned To sigue el reparto de aspectos de la sección 4.2.3.2.
+El Sprint Backlog descompone el trabajo del Sprint en tareas y se lleva en un tablero de Trello. La tabla lista las 87 tarjetas del tablero: las 55 planificadas al inicio del Sprint, de `TSK-08-01` a `TSK-VAL-09`, y las 32 añadidas al extenderlo hasta el 29/11/2026, de `TSK-07-02` a `TSK-VD-05`, que corresponden a la ampliación de los Web Services, las aplicaciones Android (`TSK-AND`) y Flutter (`TSK-FL`), la Landing Page y el video final. Las tareas que implementan una historia del Product Backlog indican su historia, incluidas las de Sprints anteriores integradas en las aplicaciones móviles (US04, US06, US13, US15, US17 y US23); las demás tareas (documentación, despliegue, interfaz, Landing Page, videos y entrevistas de validación) no pertenecen a una historia y llevan «-». Las tareas `TSK-FE-01` a `TSK-FE-08` corresponden a la aplicación Android del supervisor. La columna Assigned To sigue el reparto de aspectos de la sección 4.4.3.2.
 
 > URL público del Board: https://trello.com/b/QeKdsMFe/sprint-backlog-3
 
-<img src="../docs/insights/sprint3-board-final.png" alt="Board del Sprint 3 de SafeBus" width="750">
+<img src="../docs/insights/sprint3-board-final.png" alt="Board del Sprint 4 de SafeBus" width="750">
 
 | Sprint | US Id | US Title | Work-Item Id | Task Title | Assigned To | Status |
 |--------|-------|----------|--------------|------------|-------------|--------|
@@ -1227,7 +1227,7 @@ El Sprint Backlog descompone el trabajo del Sprint en tareas y se lleva en un ta
 | 3 | - | - | TSK-LP-07 | Visual Polish & Accessible Motion | Delgado Arriola, Leonardo | Done |
 | 3 | - | - | TSK-VD-05 | About-The-Team Video: Final Version with Testimonies | Arechaga Saavedra, Mathias | done |
 
-#### 4.2.3.4. Development Evidence for Sprint Review
+#### 4.4.3.4. Development Evidence for Sprint Review
 
 Durante el Sprint se implementaron en el repositorio de Web Services las solicitudes de pánico del pasajero y su revisión en el Bounded Context `safetycase` (paquetes `domain`, `application`, `infrastructure` e `interfaces`), el fin automático del viaje en `passenger`, la fuente de conteo y el aforo en `trip`, la vista de flota con aforo y grupos en `fleetmonitoring`, y el flujo de eventos para supervisores en el nuevo contexto `notification`. El trabajo se integró en `develop` mediante cinco Pull Requests, cada uno desde una rama `feature/` creada para una parte del circuito.
 
@@ -1307,7 +1307,7 @@ La tabla de commits de los Web Services cubre lo integrado en `develop` entre el
 | safebus-api | `develop` | `e73f3ca` | Merge pull request #17 from upc-pre-202620-1acc0238-4939-dreamteam/feature/occupancy-count | Feature/occupancy count | 03/11/2026 |
 | safebus-api | `develop` | `8e4fe06` | Merge pull request #18 from upc-pre-202620-1acc0238-4939-dreamteam/feature/live-notifications | Feature/live notifications | 04/11/2026 |
 
-Los 54 commits de implementación y pruebas de este Sprint fueron escritos con la identidad de Git `ORION-tech-c`; el detalle de la autoría por semana se presenta en la sección 4.2.3.9.
+Los 54 commits de implementación y pruebas de este Sprint fueron escritos con la identidad de Git `ORION-tech-c`; el detalle de la autoría por semana se presenta en la sección 4.4.3.9.
 
 **Web Services: ampliación del Sprint (safebus-api).** Del 11/11/2026 al 29/11/2026 se integraron en `develop` dos Pull Requests con 3 commits. El primero agrega `busId` y `shiftId` a la respuesta de `POST /api/v1/journeys`, que la aplicación Flutter necesita para consultar la ubicación de la unidad (fin automático del viaje) y el historial de seguridad del bus (Alertas del bus). El segundo corrige dos fallas detectadas al probar el registro desde la aplicación: las fotos de rostro mayores de 64 KB se rechazaban porque la columna de imagen se creaba en MySQL como `BLOB`, y cualquier error de integridad se informaba como DNI ya registrado.
 
@@ -1547,7 +1547,7 @@ En la Landing Page se agregó la sección del video About-The-Product, se refin�
 | safebus-landing | `main` | `50ff2d1` | Merge pull request #2 from upc-pre-202620-1acc0238-4939-dreamteam/feature/landing-healthcheck-api | Feature/landing healthcheck api | 23/11/2026 |
 
 
-#### 4.2.3.5. Testing Suite Evidence for Sprint Review
+#### 4.4.3.5. Testing Suite Evidence for Sprint Review
 
 El Sprint se verificó con pruebas automatizadas en el repositorio de Web Services (`safebus-api`), escritas con JUnit 5 y Spring Boot Test. Las pruebas de capa REST usan `MockMvc` sobre una base H2 y, para el flujo de notificaciones, se levanta un servidor real y se consume el stream por HTTP. La ejecución completa se hizo con `./mvnw -B test` sobre una copia limpia de `develop` en el commit `8e4fe06` (merge del PR #18), según la marca de tiempo del log, el 11/11/2026.
 
@@ -1644,7 +1644,7 @@ Las clases de la tabla suman 69 pruebas JVM y 77 pruebas Android. Comandos de ve
 | `driver` y `models` | `driver_shift_screen_test` (1)<br>`shift_test` (2)<br>`emergency_test` (3) | - | Valentino Espinoza |
 | App | `widget_test` (7) | - | mathias (creado); ampliado por Mathias Acuache |
 
-Las pantallas de Alertas del bus y Mis solicitudes no tienen todavía pruebas propias: su carga se verifica en `passenger_shell_test` y su funcionamiento contra el backend se comprobó en la ejecución de 4.2.3.6. Comandos de verificación, desde la raíz de `safebus-mobile-flutter`:
+Las pantallas de Alertas del bus y Mis solicitudes no tienen todavía pruebas propias: su carga se verifica en `passenger_shell_test` y su funcionamiento contra el backend se comprobó en la ejecución de 4.4.3.6. Comandos de verificación, desde la raíz de `safebus-mobile-flutter`:
 
 ```bash
 flutter analyze
@@ -1670,7 +1670,7 @@ flutter test
 | safebus-landing | `main` | `703fa29` | test(ui): verify hero pause and bilingual animation controls | 28/11/2026 |
 | safebus-landing | `feature/landing-healthcheck-api` | `ed6818a` | test(api): verify healthcheck endpoint response and uptime status | 23/11/2026 |
 
-#### 4.2.3.6. Execution Evidence for Sprint Review
+#### 4.4.3.6. Execution Evidence for Sprint Review
 
 Los Web Services de este Sprint no tienen pantallas: su ejecución se demuestra desde Swagger UI (`/swagger-ui/index.html`), que permite enviar las solicitudes con un token Bearer, y desde el stream de eventos que recibe el supervisor. Al término del Sprint se puede recorrer de extremo a extremo el circuito de seguridad del pasajero: el pasajero envía solicitudes de pánico con evidencia, el sistema las agrupa y avisa a la empresa, el supervisor las revisa y decide, el pasajero consulta el resultado, y el aforo del bus llega desde un dispositivo de conteo hasta la vista de flota.
 
@@ -1680,9 +1680,9 @@ Los Web Services de este Sprint no tienen pantallas: su ejecución se demuestra 
 ./mvnw spring-boot:run -Dspring-boot.run.profiles=dev
 ```
 
-Para preparar esta sección se inició el servicio con ese perfil sobre una copia limpia de `develop` (commit `8e4fe06`): `GET /api/v1/health` respondió `{"status":"UP"}` y `GET /v3/api-docs` entregó la especificación OpenAPI con los endpoints descritos en 4.2.3.7.
+Para preparar esta sección se inició el servicio con ese perfil sobre una copia limpia de `develop` (commit `8e4fe06`): `GET /api/v1/health` respondió `{"status":"UP"}` y `GET /v3/api-docs` entregó la especificación OpenAPI con los endpoints descritos en 4.4.3.7.
 
-**Recorrido de ejecución.** La columna de resultado resume lo que verifican las pruebas automatizadas de 4.2.3.5 para cada paso; no corresponde a una ejecución manual del recorrido.
+**Recorrido de ejecución.** La columna de resultado resume lo que verifican las pruebas automatizadas de 4.4.3.5 para cada paso; no corresponde a una ejecución manual del recorrido.
 
 | # | Paso | Endpoint | Resultado esperado (según las pruebas) | Historia |
 |---|---|---|---|---|
@@ -1735,7 +1735,7 @@ El recorrido de la ejecución, con una cuenta de pasajero y los datos de ejemplo
 
 <img src="../docs/insights/sprint3-mobile/flutter-04-mis-solicitudes.png" alt="Aplicación Flutter: Mis solicitudes con una solicitud agrupándose" width="230"> <img src="../docs/insights/sprint3-mobile/flutter-05-detalle-solicitud.png" alt="Aplicación Flutter: detalle de la solicitud con la foto de evidencia" width="230"> <img src="../docs/insights/sprint3-mobile/flutter-06-alertas-del-bus.png" alt="Aplicación Flutter: Alertas del bus con un backend sin el identificador de la unidad" width="230">
 
-#### 4.2.3.7. Services Documentation Evidence for Sprint Review
+#### 4.4.3.7. Services Documentation Evidence for Sprint Review
 
 La documentación de los Web Services se genera con springdoc-openapi a partir de las anotaciones de los controladores (`@Tag`, `@Operation`, `@ApiResponse`), igual que en el Sprint 1 (4.2.1.7). La tabla siguiente se obtuvo del documento `/v3/api-docs` de la versión del Sprint (commit `8e4fe06` de `develop`), con el servicio iniciado con el perfil `dev` y procesado con el script `openapi_table.py`, que se mantiene fuera de los repositorios. Solo incluye los endpoints añadidos o ampliados en este Sprint; los endpoints de Sprints anteriores se documentan en 4.2.1.7. Las rutas siguen la convención `/api/v1/<recurso-en-plural-kebab-case>` de la sección 4.1.3.
 
@@ -1975,7 +1975,7 @@ URL del repositorio de Web Services: https://github.com/upc-pre-202620-1acc0238-
 
 URL de la documentación desplegada: https://safebus-api-production-cb4d.up.railway.app/swagger-ui/index.html
 
-#### 4.2.3.8. Software Deployment Evidence for Sprint Review
+#### 4.4.3.8. Software Deployment Evidence for Sprint Review
 
 El despliegue del backend sigue el procedimiento de la sección 4.1.4: Railway construye la imagen desde el `Dockerfile` del repositorio de Web Services y la vuelve a desplegar en cada push a la rama enlazada, con una base de datos MySQL administrada. En este Sprint no cambiaron el `Dockerfile`, el `.dockerignore`, el `pom.xml` ni el perfil `prod`: entre el último commit anterior al Sprint (`155baa4`) y el merge del PR #18 (`8e4fe06`) el único archivo de configuración o de empaquetado que se modificó fue `application.properties`, con ocho propiedades nuevas. Todas tienen un valor por defecto en ese archivo, por lo que el servicio de Railway no necesita variables de entorno nuevas respecto de la tabla de 4.1.4.
 
@@ -2031,7 +2031,7 @@ Cualquiera de las propiedades nuevas puede sobrescribirse desde el servicio de R
 
 **Landing Page.** La Landing Page se publica en Render desde su repositorio (sección 4.1.4). La rama `main` incluye al 28/11/2026 el endpoint de verificación de estado, que permite comprobar que el sitio publicado responde, y las mejoras visuales del Sprint.
 
-#### 4.2.3.9. Team Collaboration Insights during Sprint
+#### 4.4.3.9. Team Collaboration Insights during Sprint
 
 Los datos de esta sección se calcularon con Git sobre los repositorios de producto y del informe, para el periodo del Sprint (28/10/2026 a 29/11/2026,): commits sin merge por autor y por semana del Sprint, por fecha de commit, en la rama de integración de cada repositorio (`develop`, o `main` en la Landing Page). Las semanas son: semana 1 del 28/10 al 03/11, semana 2 del 04/11 al 10/11, semana 3 del 11/11 al 17/11, semana 4 del 18/11 al 24/11 y semana 5 del 25/11 al 29/11. Git registra commits, no esfuerzo ni revisiones: la cifra de cada integrante no mide por sí sola su aporte.
 
@@ -2086,14 +2086,14 @@ Correspondencia de identidades de Git: `ORION-tech-c` es Fernández Linares, Alv
 
 ##### Análisis e Interpretación de los Datos de Colaboración
 
-1. **Distribución del trabajo.** Cada repositorio de producto tiene un autor principal que coincide con el líder de su aspecto en 4.2.3.2: `ORION-tech-c` en los Web Services (57 de 57 commits), `leodev77` en la aplicación Android (99 de 112) y en la Landing Page (7 de 13). Las dos aplicaciones móviles reúnen a cuatro autores cada una, y los cinco integrantes tienen commits en las aplicaciones móviles o en la Landing Page durante el Sprint.
+1. **Distribución del trabajo.** Cada repositorio de producto tiene un autor principal que coincide con el líder de su aspecto en 4.4.3.2: `ORION-tech-c` en los Web Services (57 de 57 commits), `leodev77` en la aplicación Android (99 de 112) y en la Landing Page (7 de 13). Las dos aplicaciones móviles reúnen a cuatro autores cada una, y los cinco integrantes tienen commits en las aplicaciones móviles o en la Landing Page durante el Sprint.
 2. **Frecuencia de trabajo.** El trabajo se concentró en pocos días por repositorio: 46 de los 57 commits del backend en la semana 1; 79 de los 112 commits de Android el 10/11/2026; y 13 de los 26 commits de Flutter entre el 28 y el 29/11/2026. La extensión del Sprint permitió que las semanas 4 y 5 concentren el trabajo de las aplicaciones móviles, la Landing Page y la distribución. Como en Sprints anteriores, la fecha de commit refleja cuándo se integró el trabajo y no cuánto tiempo tomó.
 3. **Flujo de trabajo GitFlow.** En los Web Services y en la aplicación Flutter todo el trabajo llegó a `develop` mediante Pull Requests desde ramas `feature/`, `fix/` o `chore/`, salvo la rama `feature/add-bus-alerts`, integrada por avance rápido. En la aplicación Android y en la Landing Page parte del trabajo se integró por avance rápido o directamente en la rama principal, sin Pull Request. Integrar todos los cambios mediante Pull Request dejaría registro de la revisión de cada aporte en los cuatro repositorios.
 4. **Informe.** Los commits del informe del periodo provienen de cinco cuentas y se concentran entre el 09 y el 11/11/2026. Los 23 commits de `ORION-tech-c` del 11/11/2026 corresponden a la redacción inicial de este Sprint 3, centrada en los Web Services; los 8 restantes añaden el diseño de entrevistas, el segmento 3 de entrevistas, la información de los videos y del equipo, y el student outcome. Los commits de la ampliación de esta sección a las aplicaciones móviles se registran al integrarla.
 
-## 4.3. Validation Interviews
+## 4.5. Validation Interviews
 
-### 4.3.1. Diseño de Entrevistas
+### 4.5.1. Diseño de Entrevistas
 
 ### Segmento 1: Operadores y Conductores de Transporte Público
 
@@ -2179,7 +2179,7 @@ Las sesiones contrastan la comprensión y uso de los flujos de seguridad por rol
 
 Estos son criterios de la sesión de validación; sus resultados se registran al ejecutar las pruebas.
 
-### 4.3.2. Registro de Entrevistas
+### 4.5.2. Registro de Entrevistas
 
 #### Segmento 1: Operadores y Conductores de Transporte Público
 
@@ -2264,4 +2264,4 @@ Estos son criterios de la sesión de validación; sus resultados se registran al
 | **Link** | [Entrevista 1 Segmento 3](https://upcedupe-my.sharepoint.com/:v:/g/personal/u202314898_upc_edu_pe/IQB4ywRrjYAqRKxEaCHaV3lwAXIuJMJYvBcwoNCLI9Wl2y0?nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJPbmVEcml2ZUZvckJ1c2luZXNzIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXciLCJyZWZlcnJhbFZpZXciOiJNeUZpbGVzTGlua0NvcHkifX0&e=e4xwv4) |
 | **Resumen** | El entrevistado utiliza el transporte público de manera habitual y validó el flujo del rol pasajero en SafeBus con una cuenta de prueba. Indicó que el registro con DNI y fotografía de rostro resulta directo, y que escanear el código QR de la unidad en **Mi viaje** (o ingresar el código manualmente ante reflejos o movimiento) le permite confirmar con claridad la placa, empresa, ruta y conductor asignado. Asimismo, distinguió correctamente entre la foto de identidad del registro y la foto de evidencia solicitada en **Solicitar ayuda**, y comprendió que una solicitud individual no activa de inmediato una emergencia general, sino que se agrupa con otros reportes de la misma unidad hasta alcanzar el umbral antes de escalar. En **Alertas del bus** y **Mis solicitudes** identificó con facilidad la progresión de estados (*Agrupándose*, *En revisión*, *Emergencia activa*, *En atención* y *Cerrada*), y reconoció que el viaje finaliza automáticamente mediante GPS al alejarse del bus o manualmente con el botón **Finalizar viaje**. Como oportunidad de mejora, señaló que en situaciones de riesgo real dentro de una unidad llena redactar una descripción o tomar una foto puede ser poco discreto, por lo que valoraría opciones de reporte aún más ágiles. *(Nota: en la grabación audiovisual se registró únicamente la pista de audio del entrevistador; las respuestas fueron documentadas inmediatamente al finalizar la sesión).* |
 
-### 4.3.3. Evaluaciones según heurísticas
+### 4.5.3. Evaluaciones según heurísticas
