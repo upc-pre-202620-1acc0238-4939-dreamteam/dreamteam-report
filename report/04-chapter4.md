@@ -1058,133 +1058,182 @@ Durante el transcurso del Sprint 2, el equipo DreamTeam consolidó su disciplina
    * **Revisión por Pares Obligatoria:** Cada Pull Request requirió como condición indispensable la aprobación de al menos un revisor técnico independiente, verificando la adherencia a la Google Java Style Guide, la ausencia de advertencias del linter y la ejecución exitosa de la suite de pruebas automatizadas en JUnit 5.
    * **Pull Requests Fusionados en el Sprint:** Se completaron e integraron 4 Pull Requests principales en `develop`: PR #5 (`feature/trip-shift-activation`), PR #6 (`feature/trip-location`), PR #7 (`feature/safetycase-driver-emergency`) y PR #8 (`feature/passenger-identity-journey`), garantizando la cohesión arquitectónica del sistema antes de la liberación final.
 
+-------------------------------------------------------------------------------------------------------------
+### 4.4.3. Sprint 4
 
-### 4.2.3. Sprint 3
+El Sprint 4 completa el circuito de seguridad del pasajero en los Web Services y lo lleva a las dos aplicaciones móviles. En los Web Services, sobre la base de identidad, viaje, turno y emergencias del conductor construida en los Sprints anteriores, se implementan la solicitud de pánico con mensaje y foto (US08), la consulta de su estado y de las alertas del bus (US09 y US07), la revisión y aprobación por el supervisor (US10), el fin automático del viaje (US24), el aforo de cada bus (US19 y US11) y la entrega de notificaciones en vivo (US20). En las aplicaciones móviles, la aplicación Android de Supervisor y Conductor (Kotlin y Jetpack Compose) se conecta a esos servicios, y la aplicación Flutter del Pasajero cubre su recorrido completo: registro, viaje por QR, solicitud de pánico, alertas del bus, consulta de sus solicitudes y fin automático del viaje.
 
-El Sprint 3 completa en los Web Services el circuito de seguridad del pasajero sobre la base de identidad, viaje, turno y emergencias del conductor construida en los Sprints anteriores: la solicitud de pánico con mensaje y foto (US08), la consulta de su estado y de las alertas del bus (US09 y US07), la revisión y aprobación por el supervisor (US10), el fin automático del viaje (US24), el aforo de cada bus (US19 y US11) y la entrega de notificaciones en vivo (US20). El periodo del Sprint va del 28/10/2026 al 10/11/2026. Las historias US08 y US20 estaban asignadas al Sprint 2 en la sección 2.4.3 y se trasladan a este Sprint; US10 y US11 se completan en este Sprint porque sus primeras partes ya estaban integradas en `develop`. Las evidencias de desarrollo, pruebas, documentación de servicios, despliegue y colaboración (4.2.3.4 a 4.2.3.9) documentan los Web Services (repositorio `safebus-backend`).
+El periodo del Sprint va del 28/10/2026 al 29/11/2026. Se planificó inicialmente hasta el 10/11/2026 para los Web Services y se extendió hasta el 29/11/2026 para integrar las aplicaciones móviles, la Landing Page y la distribución con Firebase App Distribution dentro del mismo Sprint. Las historias US08 y US20 se planificaron inicialmente para el Sprint 2 y se trasladaron a este Sprint; US10 y US11 se completan en este Sprint porque sus primeras partes ya estaban integradas en `develop`; US05 y US12 se completan con la aplicación Android, porque sus Web Services ya se habían integrado el 05/10/2026. Las evidencias de 4.4.3.4 a 4.4.3.9 documentan los cuatro repositorios de producto: Web Services (`safebus-api`), aplicación Android (`safebus-mobile`), aplicación Flutter (`safebus-mobile-flutter`) y Landing Page (`safebus-landing`).
 
-#### 4.2.3.1. Sprint Planning 3
+#### 4.4.3.1. Sprint Planning 4
 
-| Sprint # | Sprint 3 |
+| Sprint # | Sprint 4|
 |----------|----------|
 | **Date** | 28/10/2026 |
-| **Sprint Period** | 28/10/2026 al 10/11/2026 |
-| **Sprint Goal** | Nuestro enfoque está en completar el circuito de seguridad del pasajero en los Web Services: el registro de solicitudes de pánico con mensaje y foto, su agrupación por bus y turno hasta el umbral de tres pasajeros distintos en cinco minutos, la aprobación o el rechazo por el supervisor, la consulta del estado de las solicitudes y de las alertas del bus, el fin automático del viaje, el aforo de cada bus y las notificaciones en vivo. Creemos que esto entrega a los supervisores una cola priorizada de emergencias y solicitudes por aprobar, con el aforo y la ubicación de cada bus, y a los pasajeros la posibilidad de reportar un peligro con evidencia y conocer su estado, sin exponer identidades. Esto se confirmará cuando, con un viaje activo, tres pasajeros distintos envíen solicitudes que dejen el grupo en espera de aprobación, el supervisor lo apruebe y se active una única emergencia de prioridad High, el supervisor reciba por su flujo de eventos `PassengerReviewRequired` y `EmergencyActivated`, y un dispositivo de conteo registrado informe el aforo del bus mediante los Web Services documentados. |
-| **Sum of Story Points** | 42 (US08: 8, US10: 8, US07: 3, US09: 3, US11: 5, US19: 5, US20: 5, US24: 5) |
+| **Sprint Period** | 28/10/2026 al 29/11/2026 |
+| **Sprint Goal** | Nuestro enfoque está en completar el circuito de seguridad del pasajero en los Web Services y llevarlo a las dos aplicaciones móviles: la aplicación Android de Supervisor y Conductor, conectada al backend para revisar y aprobar solicitudes, atender emergencias, monitorear la flota con su aforo, administrar el conteo de pasajeros, cerrar turnos y registrar la capacidad de cada bus; y la aplicación Flutter del Pasajero, que inicia el viaje por QR, envía solicitudes de pánico con mensaje y foto aun sin conexión, consulta el estado de sus solicitudes y las alertas de su bus, y termina el viaje automáticamente al alejarse de la unidad. Creemos que esto entrega a los supervisores una cola priorizada de emergencias y solicitudes por aprobar, con el aforo y la ubicación de cada bus, y a los pasajeros la posibilidad de reportar un peligro con evidencia y conocer su estado desde su propio teléfono, sin exponer identidades. Esto se confirmará cuando, con viajes iniciados desde la aplicación Flutter, tres pasajeros distintos envíen solicitudes que dejen el grupo en espera de aprobación, el supervisor lo apruebe desde la aplicación Android y se active una única emergencia de prioridad High, cada pasajero vea el resultado en Mis solicitudes, y ambas aplicaciones se distribuyan a los testers con Firebase App Distribution. |
+| **Sum of Story Points** | 47 (US08: 8, US10: 8, US07: 3, US09: 3, US11: 5, US19: 5, US20: 5, US24: 5, US05: 3, US12: 2) |
 
 **Historias seleccionadas para el Sprint.** Los Story Points provienen del Product Backlog de la sección 2.4.3.
 
 | User Story Id | Título | Story Points | Sprint en el Product Backlog | Alcance en este Sprint |
 |---|---|---|:---:|---|
-| US08 | Submit a Passenger Panic Request with Message and Photo | 8 | 2 | Web Services |
-| US10 | Approve Passenger Emergencies and Prioritize Driver Alerts | 8 | 3 | Web Services: aprobación y rechazo de grupos y cola de revisión (la atención y el cierre de emergencias del conductor ya estaban integrados) |
-| US09 | Consult the Status of My Passenger Panic Requests | 3 | 3 | Web Services |
-| US07 | Consult the Alerts Reported on My Bus | 3 | 3 | Web Services: grupos de solicitudes en el historial de seguridad del bus (el historial de emergencias del conductor ya estaba integrado) |
-| US24 | Automatically End a Journey When Moving Away from the Bus | 5 | 3 | Web Services: fin del viaje por separación automática (la detección de la separación corresponde a la aplicación móvil) |
-| US11 | Monitor Fleet Location and Occupancy | 5 | 3 | Web Services: aforo y grupos de pasajeros en la vista de flota (ubicación y emergencias ya estaban integradas) |
-| US19 | Provide a RESTful Passenger-Count Service | 5 | 3 | Web Services |
-| US20 | Deliver Driver Emergencies and Passenger Review Notifications | 5 | 2 | Web Services |
+| US08 | Submit a Passenger Panic Request with Message and Photo | 8 | 2 | Web Services y aplicación Flutter: envío con mensaje y foto, revisión previa y cola local cuando no hay conexión |
+| US10 | Approve Passenger Emergencies and Prioritize Driver Alerts | 8 | 3 | Web Services: aprobación y rechazo de grupos y cola de revisión (la atención y el cierre de emergencias del conductor ya estaban integrados). Aplicación Android: cola de revisión, foto de evidencia, aprobación, rechazo, atención y cierre |
+| US09 | Consult the Status of My Passenger Panic Requests | 3 | 3 | Web Services y aplicación Flutter: pestaña Mis solicitudes con su detalle y la foto de evidencia |
+| US07 | Consult the Alerts Reported on My Bus | 3 | 3 | Web Services: grupos de solicitudes en el historial de seguridad del bus (el historial de emergencias del conductor ya estaba integrado) y el identificador del bus en el inicio del viaje. Aplicación Flutter: pestaña Alertas del bus |
+| US24 | Automatically End a Journey When Moving Away from the Bus | 5 | 3 | Web Services: fin del viaje por separación automática. Aplicación Flutter: detección de la separación y envío del fin del viaje |
+| US11 | Monitor Fleet Location and Occupancy | 5 | 3 | Web Services: aforo y grupos de pasajeros en la vista de flota (ubicación y emergencias ya estaban integradas). Aplicación Android: vista de flota del supervisor |
+| US19 | Provide a RESTful Passenger-Count Service | 5 | 3 | Web Services y aplicación Android: administración de fuentes de conteo y contador manual autorizado |
+| US20 | Deliver Driver Emergencies and Passenger Review Notifications | 5 | 2 | Web Services y aplicación Android: suscripción del supervisor al flujo de eventos |
+| US05 | Close a Driver Shift | 3 | 3 | Aplicación Android: cierre del turno por el conductor (Web Services integrados el 05/10/2026) |
+| US12 | Maintain the Recorded Capacity of a Bus | 2 | 3 | Aplicación Android: registro de la capacidad del bus por el supervisor (Web Services integrados el 05/10/2026) |
 
-La suma de 42 Story Points toma los puntos completos de cada historia del Product Backlog, incluidas US10 y US11, cuyas primeras partes se integraron antes del inicio del Sprint.
+La suma de 47 Story Points toma los puntos completos de cada historia del Product Backlog: los 42 de las ocho historias planificadas al inicio del Sprint y los 5 de US05 y US12, que se completan en este Sprint con la aplicación Android.
 
-#### 4.2.3.2. Aspect Leaders and Collaborators
+**Historias de Sprints anteriores integradas en las aplicaciones móviles.** Las aplicaciones móviles también se conectaron a historias cuyos Story Points ya se contabilizaron en Sprints anteriores; no se suman al Sprint.
 
-Cada aspecto del Sprint tiene un líder (L), responsable de coordinar el trabajo y de integrar los cambios, y colaboradores (C) que aportan en ese aspecto. Una celda con «-» indica que el integrante no participó en ese aspecto según la evidencia disponible: el historial de Git del repositorio de Web Services y el reparto de tareas del equipo.
+| User Story Id | Título | Sprint en el Product Backlog | Trabajo en este Sprint |
+|---|---|:---:|---|
+| US23 | Register a Passenger Account with DNI and Face Photo | 2 | Registro del pasajero en la aplicación Flutter |
+| US16 | Sign In and Sign Out by User Role | 1 | Sesión del pasajero en Flutter y sesión del personal en Android |
+| US06 | Verify a Bus and Start a Passenger Journey | 2 | Inicio del viaje por QR o código manual en la aplicación Flutter |
+| US17 | Protect Role Access, Passenger Identity and Evidence | 1 | Acceso de Android exclusivo para el personal de la empresa; cola de solicitudes y viaje activo aislados por cuenta en Flutter |
+| US13 | Assign a Driver and Bus to a Route Shift | 1 | Asignación de turnos con calendario y reloj en la aplicación Android |
+| US04 | Trigger an Immediate Driver Emergency Alert | 2 | Emergencia del conductor con su posición y reintento cifrado en la aplicación Android |
+| US03 | Share Bus Location During an Active Shift | 2 | Envío de posiciones del turno activo desde la aplicación Android |
+| US14, US15 | Consult SafeBus Service Information / Submit a Company Contact Request | 1 | Disponibilidad del servicio y formulario de contacto en la aplicación Android |
+
+#### 4.4.3.2. Aspect Leaders and Collaborators
+
+Cada aspecto del Sprint tiene un líder (L), responsable de coordinar el trabajo y de integrar los cambios, y colaboradores (C) que aportan en ese aspecto. Una celda con «-» indica que el integrante no participó en ese aspecto según la evidencia disponible: el historial de Git de los repositorios de producto (sección 4.4.3.9) y el reparto de tareas del equipo.
 
 | Aspecto | Descripción en este Sprint |
 |---|---|
-| Web Services (backend) | Repositorio `safebus-backend`: contextos `passenger`, `safetycase`, `trip`, `fleetmonitoring` y `notification` (US08, US09, US07, US10, US24, US19, US11 y US20), validación del esquema en MySQL, documentación OpenAPI y redeploy en Railway. |
-| Frontend | Cliente conectado a los Web Services: sesión con JWT, inicio de sesión y rutas protegidas, vista de flota, cola de revisión de solicitudes, aprobación y rechazo con foto de evidencia, paneles de aforo e historial de seguridad, notificaciones en vivo y manejo de errores. |
-| Landing Page | Sección About-The-Team de la Landing Page. |
-| Mobile Application | Aplicación móvil en Flutter. |
+| Web Services (backend) | Repositorio `safebus-api`: contextos `passenger`, `safetycase`, `trip`, `fleetmonitoring` y `notification` (US08, US09, US07, US10, US24, US19, US11 y US20), identificador del bus y del turno en el inicio del viaje, almacenamiento de imágenes en MySQL, validación del esquema, documentación OpenAPI y despliegue en Railway. |
+| Mobile Application – Android | Repositorio `safebus-mobile` (Kotlin y Jetpack Compose), aplicación del Supervisor y del Conductor conectada a los Web Services: sesión con JWT y acceso exclusivo del personal, vista de flota, cola de revisión de solicitudes, aprobación y rechazo con foto de evidencia, atención de emergencias, flujo de eventos del supervisor, fuentes de conteo y contador, turnos, capacidad y asignaciones con calendario, diagnóstico, firma de release e ícono adaptativo. |
+| Mobile Application – Flutter | Repositorio `safebus-mobile-flutter`, aplicación del Pasajero: registro y sesión, viaje por QR, solicitud de pánico con cola sin conexión, fin automático del viaje, alertas del bus, mis solicitudes con detalle y foto, y versión para Firebase App Distribution. |
+| Landing Page | Repositorio `safebus-landing`: sección About-The-Team, sección del video About-The-Product, endpoint de verificación de estado, navegación y mejoras visuales con movimiento accesible. |
 | Videos | Videos About-The-Team y About-The-Product. |
 | Validation Segment 1 | Entrevistas de validación del Segmento 1. |
 | Validation Segment 2 | Entrevistas de validación del Segmento 2. |
 | Validation Segment 3 | Entrevistas de validación del Segmento 3. |
 
-| Team Member (Apellidos, Nombres) | GitHub Username | Web Services | Frontend | Landing Page | Mobile Application | Videos | Validation Segment 1 | Validation Segment 2 | Validation Segment 3 |
+| Team Member (Apellidos, Nombres) | GitHub Username | Web Services | Mobile Application – Android | Mobile Application – Flutter | Landing Page | Videos | Validation Segment 1 | Validation Segment 2 | Validation Segment 3 |
 |---|---|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|
-| Acuache Lucas, Mathias Joaquin | MathiasA25 | - | - | - | - | - | - | - | L |
-| Arechaga Saavedra, Mathias Augusto | MathZell | - | - | - | L | L | - | - | - |
-| Delgado Arriola, Leonardo Sebastian | leodev77 | - | L | L | - | - | - | L | - |
-| Espinoza Orrego, Valentino Andre | valentinoespinoza13 | - | - | - | - | - | L | - | - |
-| Fernández Linares, Alvaro Sebastian | ORION-tech-c | L | - | - | - | - | - | - | - |
+| Acuache Lucas, Mathias Joaquin | MathiasA25 | - | - | C | - | - | - | - | L |
+| Arechaga Saavedra, Mathias Augusto | MathZell | - | C | L | C | L | - | - | - |
+| Delgado Arriola, Leonardo Sebastian | leodev77 | - | L | - | L | - | - | L | - |
+| Espinoza Orrego, Valentino Andre | valentinoespinoza13 | - | C | C | C | - | L | - | - |
+| Fernández Linares, Alvaro Sebastian | ORION-tech-c | L | C | C | - | - | - | - | - |
 
-El liderazgo de Fernández Linares, Alvaro Sebastian en Web Services se confirma con la autoría en Git: en el periodo del Sprint (28/10/2026 al 10/11/2026), los 54 commits no-merge de `safebus-backend` integrados en `develop` fueron escritos con la identidad `ORION-tech-c`, y abarcan los cinco Bounded Contexts del aspecto. Los demás aspectos se registran según el reparto de tareas del equipo; no se registraron colaboradores adicionales.
+El liderazgo de Fernández Linares, Alvaro Sebastian en Web Services se confirma con la autoría en Git: los 57 commits no-merge de `safebus-api` integrados en `develop` durante el Sprint fueron escritos con la identidad `ORION-tech-c`. En la aplicación Android, Delgado Arriola, Leonardo Sebastian registra 99 de los 112 commits del periodo; colaboran Espinoza Orrego, Valentino Andre (tarjeta de diagnóstico), Fernández Linares, Alvaro Sebastian (firma de release para Firebase) y Arechaga Saavedra, Mathias Augusto (ícono adaptativo y temático). En la aplicación Flutter, el reparto del equipo asignó el liderazgo a Arechaga Saavedra, Mathias Augusto, autor del proyecto base y de las pestañas Alertas del bus y Mis solicitudes; Fernández Linares, Alvaro Sebastian integró los flujos base del pasajero (registro, viaje, solicitud de pánico y fin automático), Espinoza Orrego, Valentino Andre los modelos y pantallas del rol conductor, y Acuache Lucas, Mathias Joaquin el control de calidad visual con pruebas de widgets. En la Landing Page, Delgado Arriola, Leonardo Sebastian lidera y colaboran Espinoza Orrego, Valentino Andre y Arechaga Saavedra, Mathias Augusto. Los aspectos de videos y validación se registran según el reparto de tareas del equipo.
 
-#### 4.2.3.3. Sprint Backlog 3
+#### 4.4.3.3. Sprint Backlog 4
 
-El Sprint Backlog descompone el trabajo del Sprint en tareas y se lleva en un tablero de Trello. La tabla lista las 55 tarjetas de la columna Done del tablero, de `TSK-08-01` a `TSK-VAL-09`. Las tareas de las historias de usuario del Product Backlog (US08, US10, US09, US07, US24, US11, US19 y US20) indican su historia; las demás tareas (documentación y despliegue de los Web Services, frontend, Landing Page, videos y entrevistas de validación) no pertenecen a una historia del Product Backlog y llevan «-». La columna Assigned To sigue el reparto de aspectos de la sección 4.2.3.2.
+El Sprint Backlog descompone el trabajo del Sprint en tareas y se lleva en un tablero de Trello. La tabla lista las 87 tarjetas del tablero: las 55 planificadas al inicio del Sprint, de `TSK-08-01` a `TSK-VAL-09`, y las 32 añadidas al extenderlo hasta el 29/11/2026, de `TSK-07-02` a `TSK-VD-05`, que corresponden a la ampliación de los Web Services, las aplicaciones Android (`TSK-AND`) y Flutter (`TSK-FL`), la Landing Page y el video final. Las tareas que implementan una historia del Product Backlog indican su historia, incluidas las de Sprints anteriores integradas en las aplicaciones móviles (US04, US06, US13, US15, US17 y US23); las demás tareas (documentación, despliegue, interfaz, Landing Page, videos y entrevistas de validación) no pertenecen a una historia y llevan «-». Las tareas `TSK-FE-01` a `TSK-FE-08` corresponden a la aplicación Android del supervisor. La columna Assigned To sigue el reparto de aspectos de la sección 4.4.3.2.
 
-> URL público del Board: https://trello.com/b/QeKdsMFe/sprint-backlog-3
+> URL público del Board: https://trello.com/b/xm7y1aeY/sprint-backlog-4
 
-<img src="../docs/insights/sprint3-board.png" alt="Board del Sprint 3 de SafeBus" width="750">
+<img src="../docs/insights/sprint4-board-final.png" alt="Board del Sprint 4 de SafeBus" width="750">
 
 | Sprint | US Id | US Title | Work-Item Id | Task Title | Assigned To | Status |
 |--------|-------|----------|--------------|------------|-------------|--------|
-| 3 | US08 | Submit a Passenger Panic Request with Message and Photo | TSK-08-01 | Passenger Request Group & Request Aggregates | Fernández Linares, Alvaro | Done |
-| 3 | US08 | Submit a Passenger Panic Request with Message and Photo | TSK-08-02 | Locking Repositories & Unique Constraints | Fernández Linares, Alvaro | Done |
-| 3 | US08 | Submit a Passenger Panic Request with Message and Photo | TSK-08-03 | Register Request: Threshold, Late Request & Idempotency | Fernández Linares, Alvaro | Done |
-| 3 | US08 | Submit a Passenger Panic Request with Message and Photo | TSK-08-04 | Scheduled Expiration of Stale Groups | Fernández Linares, Alvaro | Done |
-| 3 | US08 | Submit a Passenger Panic Request with Message and Photo | TSK-08-05 | Multipart POST /passenger-requests Endpoint | Fernández Linares, Alvaro | Done |
-| 3 | US08 | Submit a Passenger Panic Request with Message and Photo | TSK-08-06 | Concurrency Tests: Identical Retries & 5 Simultaneous Passengers | Fernández Linares, Alvaro | Done |
-| 3 | US10 | Approve Passenger Emergencies and Prioritize Driver Alerts | TSK-10-01 | Group Transitions: Approve, Decline, Close | Fernández Linares, Alvaro | Done |
-| 3 | US10 | Approve Passenger Emergencies and Prioritize Driver Alerts | TSK-10-02 | HIGH Emergency from Group with Unique Link | Fernández Linares, Alvaro | Done |
-| 3 | US10 | Approve Passenger Emergencies and Prioritize Driver Alerts | TSK-10-03 | Approve & Decline Endpoints | Fernández Linares, Alvaro | Done |
-| 3 | US10 | Approve Passenger Emergencies and Prioritize Driver Alerts | TSK-10-04 | Prioritized Review Queue | Fernández Linares, Alvaro | Done |
-| 3 | US10 | Approve Passenger Emergencies and Prioritize Driver Alerts | TSK-10-05 | Evidence Photo for Same-Company Supervisor | Fernández Linares, Alvaro | Done |
-| 3 | US10 | Approve Passenger Emergencies and Prioritize Driver Alerts | TSK-10-06 | Close Group on Emergency Close | Fernández Linares, Alvaro | Done |
-| 3 | US10 | Approve Passenger Emergencies and Prioritize Driver Alerts | TSK-10-07 | Concurrency Tests: Approve vs Decline | Fernández Linares, Alvaro | Done |
-| 3 | US09 | Consult the Status of My Passenger Panic Requests | TSK-09-01 | My Requests List & Detail with Status Mapping | Fernández Linares, Alvaro | Done |
-| 3 | US09 | Consult the Status of My Passenger Panic Requests | TSK-09-02 | Evidence Photo for Owner | Fernández Linares, Alvaro | Done |
-| 3 | US07 | Consult the Alerts Reported on My Bus | TSK-07-01 | Groups in Bus Safety History with Public Reference | Fernández Linares, Alvaro | Done |
-| 3 | US24 | Automatically End a Journey When Moving Away from the Bus | TSK-24-01 | Automatic Separation Summary & Reason | Fernández Linares, Alvaro | Done |
-| 3 | US24 | Automatically End a Journey When Moving Away from the Bus | TSK-24-02 | Journey End Concurrency Tests | Fernández Linares, Alvaro | Done |
-| 3 | US11 | Monitor Fleet Location and Occupancy | TSK-11-01 | Occupancy & Groups in Fleet Overview | Fernández Linares, Alvaro | Done |
-| 3 | US19 | Provide a RESTful Passenger-Count Service | TSK-19-01 | Counting Source with Hashed Key & DEVICE Auth | Fernández Linares, Alvaro | Done |
-| 3 | US19 | Provide a RESTful Passenger-Count Service | TSK-19-02 | Occupancy Aggregate: Sequence, Gap & Inconsistency | Fernández Linares, Alvaro | Done |
-| 3 | US19 | Provide a RESTful Passenger-Count Service | TSK-19-03 | Device Endpoints: Init, Events & Heartbeat | Fernández Linares, Alvaro | Done |
-| 3 | US19 | Provide a RESTful Passenger-Count Service | TSK-19-04 | Supervisor Occupancy Read with Freshness | Fernández Linares, Alvaro | Done |
-| 3 | US19 | Provide a RESTful Passenger-Count Service | TSK-19-05 | Counting Event Concurrency Tests | Fernández Linares, Alvaro | Done |
-| 3 | US20 | Deliver Driver Emergencies and Passenger Review Notifications | TSK-20-01 | Subscription Registry & Bounded Delivery | Fernández Linares, Alvaro | Done |
-| 3 | US20 | Deliver Driver Emergencies and Passenger Review Notifications | TSK-20-02 | SSE Stream with JWT, Caps & Foreign Company Rejection | Fernández Linares, Alvaro | Done |
-| 3 | US20 | Deliver Driver Emergencies and Passenger Review Notifications | TSK-20-03 | After-Commit Publishing from safetycase | Fernández Linares, Alvaro | Done |
-| 3 | US20 | Deliver Driver Emergencies and Passenger Review Notifications | TSK-20-04 | Delivery Timing & Recovery Tests | Fernández Linares, Alvaro | Done |
-| 3 | - | - | TSK-GEN-01 | MySQL 8 Schema Validation per Phase | Fernández Linares, Alvaro | Done |
-| 3 | - | - | TSK-GEN-02 | OpenAPI Documentation & Swagger Walkthrough | Fernández Linares, Alvaro | Done |
-| 3 | - | - | TSK-FE-01 | API Client & JWT Session Handling | Delgado Arriola, Leonardo | Done |
-| 3 | - | - | TSK-FE-02 | Login & Supervisor Route Guards | Delgado Arriola, Leonardo | Done |
-| 3 | - | - | TSK-FE-03 | Fleet Overview Connected to API | Delgado Arriola, Leonardo | Done |
-| 3 | - | - | TSK-FE-04 | Passenger Request Review Queue Screen | Delgado Arriola, Leonardo | Done |
-| 3 | - | - | TSK-FE-05 | Approve & Decline Actions with Evidence Photo | Delgado Arriola, Leonardo | Done |
-| 3 | - | - | TSK-FE-06 | Bus Occupancy & Safety History Panels | Delgado Arriola, Leonardo | Done |
-| 3 | - | - | TSK-FE-07 | Live Notifications (SSE) Client | Delgado Arriola, Leonardo | Done |
-| 3 | - | - | TSK-FE-08 | Error Handling & Empty States | Delgado Arriola, Leonardo | Done |
-| 3 | - | - | TSK-LP-01 | About-The-Team Section Layout | Delgado Arriola, Leonardo | Done |
-| 3 | - | - | TSK-LP-02 | Team Member Cards & Photos | Delgado Arriola, Leonardo | Done |
-| 3 | - | - | TSK-LP-03 | Responsive Check & Landing Publish | Delgado Arriola, Leonardo | Done |
-| 3 | - | - | TSK-VD-01 | About-The-Team Script & Storyboard | Arechaga Saavedra, Mathias | Done |
-| 3 | - | - | TSK-VD-02 | About-The-Team Video: First Version | Arechaga Saavedra, Mathias | Done |
-| 3 | - | - | TSK-VD-03 | About-The-Product Script & Demo Flow | Arechaga Saavedra, Mathias | Done |
-| 3 | - | - | TSK-GEN-03 | Railway Redeploy of Latest develop | Fernández Linares, Alvaro | Done |
-| 3 | - | - | TSK-VD-04 | About-The-Product Video: First Version | Arechaga Saavedra, Mathias | Done |
-| 3 | - | - | TSK-VAL-01 | Segment 1 Interview Script | Espinoza Orrego, Valentino | Done |
-| 3 | - | - | TSK-VAL-02 | Segment 1 Interviews Conducted | Espinoza Orrego, Valentino | Done |
-| 3 | - | - | TSK-VAL-03 | Segment 1 Findings Summary | Espinoza Orrego, Valentino | Done |
-| 3 | - | - | TSK-VAL-04 | Segment 2 Interview Script | Delgado Arriola, Leonardo | Done |
-| 3 | - | - | TSK-VAL-05 | Segment 2 Interviews Conducted | Delgado Arriola, Leonardo | Done |
-| 3 | - | - | TSK-VAL-06 | Segment 2 Findings Summary | Delgado Arriola, Leonardo | Done |
-| 3 | - | - | TSK-VAL-07 | Segment 3 Interview Script | Acuache Lucas, Mathias J. | Done |
-| 3 | - | - | TSK-VAL-08 | Segment 3 Interviews Conducted | Acuache Lucas, Mathias J. | Done |
-| 3 | - | - | TSK-VAL-09 | Segment 3 Findings Summary | Acuache Lucas, Mathias J. | Done |
+| 4 | US08 | Submit a Passenger Panic Request with Message and Photo | TSK-08-01 | Passenger Request Group & Request Aggregates | Fernández Linares, Alvaro | Done |
+| 4 | US08 | Submit a Passenger Panic Request with Message and Photo | TSK-08-02 | Locking Repositories & Unique Constraints | Fernández Linares, Alvaro | Done |
+| 4 | US08 | Submit a Passenger Panic Request with Message and Photo | TSK-08-03 | Register Request: Threshold, Late Request & Idempotency | Fernández Linares, Alvaro | Done |
+| 4 | US08 | Submit a Passenger Panic Request with Message and Photo | TSK-08-04 | Scheduled Expiration of Stale Groups | Fernández Linares, Alvaro | Done |
+| 4 | US08 | Submit a Passenger Panic Request with Message and Photo | TSK-08-05 | Multipart POST /passenger-requests Endpoint | Fernández Linares, Alvaro | Done |
+| 4 | US08 | Submit a Passenger Panic Request with Message and Photo | TSK-08-06 | Concurrency Tests: Identical Retries & 5 Simultaneous Passengers | Fernández Linares, Alvaro | Done |
+| 4 | US10 | Approve Passenger Emergencies and Prioritize Driver Alerts | TSK-10-01 | Group Transitions: Approve, Decline, Close | Fernández Linares, Alvaro | Done |
+| 4 | US10 | Approve Passenger Emergencies and Prioritize Driver Alerts | TSK-10-02 | HIGH Emergency from Group with Unique Link | Fernández Linares, Alvaro | Done |
+| 4 | US10 | Approve Passenger Emergencies and Prioritize Driver Alerts | TSK-10-03 | Approve & Decline Endpoints | Fernández Linares, Alvaro | Done |
+| 4 | US10 | Approve Passenger Emergencies and Prioritize Driver Alerts | TSK-10-04 | Prioritized Review Queue | Fernández Linares, Alvaro | Done |
+| 4 | US10 | Approve Passenger Emergencies and Prioritize Driver Alerts | TSK-10-05 | Evidence Photo for Same-Company Supervisor | Fernández Linares, Alvaro | Done |
+| 4 | US10 | Approve Passenger Emergencies and Prioritize Driver Alerts | TSK-10-06 | Close Group on Emergency Close | Fernández Linares, Alvaro | Done |
+| 4 | US10 | Approve Passenger Emergencies and Prioritize Driver Alerts | TSK-10-07 | Concurrency Tests: Approve vs Decline | Fernández Linares, Alvaro | Done |
+| 4 | US09 | Consult the Status of My Passenger Panic Requests | TSK-09-01 | My Requests List & Detail with Status Mapping | Fernández Linares, Alvaro | Done |
+| 4 | US09 | Consult the Status of My Passenger Panic Requests | TSK-09-02 | Evidence Photo for Owner | Fernández Linares, Alvaro | Done |
+| 4 | US07 | Consult the Alerts Reported on My Bus | TSK-07-01 | Groups in Bus Safety History with Public Reference | Fernández Linares, Alvaro | Done |
+| 4 | US24 | Automatically End a Journey When Moving Away from the Bus | TSK-24-01 | Automatic Separation Summary & Reason | Fernández Linares, Alvaro | Done |
+| 4 | US24 | Automatically End a Journey When Moving Away from the Bus | TSK-24-02 | Journey End Concurrency Tests | Fernández Linares, Alvaro | Done |
+| 4 | US11 | Monitor Fleet Location and Occupancy | TSK-11-01 | Occupancy & Groups in Fleet Overview | Fernández Linares, Alvaro | Done |
+| 4 | US19 | Provide a RESTful Passenger-Count Service | TSK-19-01 | Counting Source with Hashed Key & DEVICE Auth | Fernández Linares, Alvaro | Done |
+| 4 | US19 | Provide a RESTful Passenger-Count Service | TSK-19-02 | Occupancy Aggregate: Sequence, Gap & Inconsistency | Fernández Linares, Alvaro | Done |
+| 4 | US19 | Provide a RESTful Passenger-Count Service | TSK-19-03 | Device Endpoints: Init, Events & Heartbeat | Fernández Linares, Alvaro | Done |
+| 4 | US19 | Provide a RESTful Passenger-Count Service | TSK-19-04 | Supervisor Occupancy Read with Freshness | Fernández Linares, Alvaro | Done |
+| 4 | US19 | Provide a RESTful Passenger-Count Service | TSK-19-05 | Counting Event Concurrency Tests | Fernández Linares, Alvaro | Done |
+| 4 | US20 | Deliver Driver Emergencies and Passenger Review Notifications | TSK-20-01 | Subscription Registry & Bounded Delivery | Fernández Linares, Alvaro | Done |
+| 4 | US20 | Deliver Driver Emergencies and Passenger Review Notifications | TSK-20-02 | SSE Stream with JWT, Caps & Foreign Company Rejection | Fernández Linares, Alvaro | Done |
+| 4 | US20 | Deliver Driver Emergencies and Passenger Review Notifications | TSK-20-03 | After-Commit Publishing from safetycase | Fernández Linares, Alvaro | Done |
+| 4 | US20 | Deliver Driver Emergencies and Passenger Review Notifications | TSK-20-04 | Delivery Timing & Recovery Tests | Fernández Linares, Alvaro | Done |
+| 4 | - | - | TSK-GEN-01 | MySQL 8 Schema Validation per Phase | Fernández Linares, Alvaro | Done |
+| 4 | - | - | TSK-GEN-02 | OpenAPI Documentation & Swagger Walkthrough | Fernández Linares, Alvaro | Done |
+| 4 | - | - | TSK-FE-01 | API Client & JWT Session Handling | Delgado Arriola, Leonardo | Done |
+| 4 | - | - | TSK-FE-02 | Login & Supervisor Route Guards | Delgado Arriola, Leonardo | Done |
+| 4 | - | - | TSK-FE-03 | Fleet Overview Connected to API | Delgado Arriola, Leonardo | Done |
+| 4 | - | - | TSK-FE-04 | Passenger Request Review Queue Screen | Delgado Arriola, Leonardo | Done |
+| 4 | - | - | TSK-FE-05 | Approve & Decline Actions with Evidence Photo | Delgado Arriola, Leonardo | Done |
+| 4 | - | - | TSK-FE-06 | Bus Occupancy & Safety History Panels | Delgado Arriola, Leonardo | Done |
+| 4 | - | - | TSK-FE-07 | Live Notifications (SSE) Client | Delgado Arriola, Leonardo | Done |
+| 4 | - | - | TSK-FE-08 | Error Handling & Empty States | Delgado Arriola, Leonardo | Done |
+| 4 | - | - | TSK-LP-01 | About-The-Team Section Layout | Delgado Arriola, Leonardo | Done |
+| 4 | - | - | TSK-LP-02 | Team Member Cards & Photos | Delgado Arriola, Leonardo | Done |
+| 4 | - | - | TSK-LP-03 | Responsive Check & Landing Publish | Delgado Arriola, Leonardo | Done |
+| 4 | - | - | TSK-VD-01 | About-The-Team Script & Storyboard | Arechaga Saavedra, Mathias | Done |
+| 4 | - | - | TSK-VD-02 | About-The-Team Video: First Version | Arechaga Saavedra, Mathias | Done |
+| 4 | - | - | TSK-VD-03 | About-The-Product Script & Demo Flow | Arechaga Saavedra, Mathias | Done |
+| 4 | - | - | TSK-GEN-03 | Railway Redeploy of Latest develop | Fernández Linares, Alvaro | Done |
+| 4 | - | - | TSK-VD-04 | About-The-Product Video: First Version | Arechaga Saavedra, Mathias | Done |
+| 4 | - | - | TSK-VAL-01 | Segment 1 Interview Script | Espinoza Orrego, Valentino | Done |
+| 4 | - | - | TSK-VAL-02 | Segment 1 Interviews Conducted | Espinoza Orrego, Valentino | Done |
+| 4 | - | - | TSK-VAL-03 | Segment 1 Findings Summary | Espinoza Orrego, Valentino | Done |
+| 4 | - | - | TSK-VAL-04 | Segment 2 Interview Script | Delgado Arriola, Leonardo | Done |
+| 4 | - | - | TSK-VAL-05 | Segment 2 Interviews Conducted | Delgado Arriola, Leonardo | Done |
+| 4 | - | - | TSK-VAL-06 | Segment 2 Findings Summary | Delgado Arriola, Leonardo | Done |
+| 4 | - | - | TSK-VAL-07 | Segment 3 Interview Script | Acuache Lucas, Mathias J. | Done |
+| 4 | - | - | TSK-VAL-08 | Segment 3 Interviews Conducted | Acuache Lucas, Mathias J. | Done |
+| 4 | - | - | TSK-VAL-09 | Segment 3 Findings Summary | Acuache Lucas, Mathias J. | Done |
+| 4 | US07 | Consult the Alerts Reported on My Bus | TSK-07-02 | busId & shiftId in Start-Journey Response | Fernández Linares, Alvaro | Done |
+| 4 | - | - | TSK-GEN-04 | MEDIUMBLOB Image Column & Duplicate DNI Response | Fernández Linares, Alvaro | Done |
+| 4 | US19 | Provide a RESTful Passenger-Count Service | TSK-AND-01 | Counting Sources Administration & Manual Counter | Delgado Arriola, Leonardo | Done |
+| 4 | US05 | Close a Driver Shift | TSK-AND-02 | Driver Shift Close Connected to API | Delgado Arriola, Leonardo | Done |
+| 4 | US12 | Maintain the Recorded Capacity of a Bus | TSK-AND-03 | Bus Capacity Form Connected to API | Delgado Arriola, Leonardo | Done |
+| 4 | US04 | Trigger an Immediate Driver Emergency Alert | TSK-AND-04 | Driver Emergency with Position & Encrypted Retry | Delgado Arriola, Leonardo | Done |
+| 4 | US13 | Assign a Driver and Bus to a Route Shift | TSK-AND-05 | Assignment Dates with Calendar & Clock | Delgado Arriola, Leonardo | Done |
+| 4 | US17 | Protect Role Access, Passenger Identity and Evidence | TSK-AND-06 | Staff-Only Android Sessions | Delgado Arriola, Leonardo | Done |
+| 4 | US15 | Submit a Company Contact Request | TSK-AND-07 | Contact Form & Service Availability | Delgado Arriola, Leonardo | Done |
+| 4 | - | - | TSK-AND-08 | Report-Aligned UI & EN/ES Resources | Delgado Arriola, Leonardo | Done |
+| 4 | - | - | TSK-AND-09 | Connected Tests against Local & Railway Backend | Delgado Arriola, Leonardo | Done |
+| 4 | - | - | TSK-AND-10 | Account Diagnostics Card | Espinoza Orrego, Valentino | Done |
+| 4 | - | - | TSK-AND-11 | Release Signing for Firebase App Distribution | Fernández Linares, Alvaro | Done |
+| 4 | - | - | TSK-AND-12 | Adaptive & Themed Launcher Icon | Arechaga Saavedra, Mathias | Done |
+| 4 | - | - | TSK-FL-01 | Flutter Project Base & Driver Role | Arechaga Saavedra, Mathias | Done |
+| 4 | - | - | TSK-FL-02 | Driver Shift Screen & Shift/Emergency Models | Espinoza Orrego, Valentino | Done |
+| 4 | - | - | TSK-FL-03 | QA & Visual Polish with Widget Tests | Acuache Lucas, Mathias J. | Done |
+| 4 | US23 | Register a Passenger Account with DNI and Face Photo | TSK-FL-04 | API Client, Passenger Registration & Session | Fernández Linares, Alvaro | Done |
+| 4 | US06 | Verify a Bus and Start a Passenger Journey | TSK-FL-05 | Journey by QR or Manual Code | Fernández Linares, Alvaro | Done |
+| 4 | US08 | Submit a Passenger Panic Request with Message and Photo | TSK-FL-06 | Panic Request with Offline Queue | Fernández Linares, Alvaro | Done |
+| 4 | US24 | Automatically End a Journey When Moving Away from the Bus | TSK-FL-07 | Separation Detector & Automatic Journey End | Fernández Linares, Alvaro | Done |
+| 4 | US17 | Protect Role Access, Passenger Identity and Evidence | TSK-FL-08 | Per-Account Offline Queue & Journey Ownership | Fernández Linares, Alvaro | Done |
+| 4 | US07 | Consult the Alerts Reported on My Bus | TSK-FL-09 | Bus Alerts Tab | Arechaga Saavedra, Mathias | Done |
+| 4 | US09 | Consult the Status of My Passenger Panic Requests | TSK-FL-10 | My Requests List, Detail & Evidence Photo | Arechaga Saavedra, Mathias | Done |
+| 4 | - | - | TSK-FL-11 | Prototype-Faithful UI Components & App Icon | Arechaga Saavedra, Mathias | Done |
+| 4 | - | - | TSK-FL-12 | Lazy Tab Loading & Shell Tests | Fernández Linares, Alvaro | Done |
+| 4 | - | - | TSK-FL-13 | Release 1.0.0+2 for Firebase App Distribution | Fernández Linares, Alvaro | Done |
+| 4 | - | - | TSK-LP-04 | About-The-Product Video Section | Arechaga Saavedra, Mathias | Done |
+| 4 | - | - | TSK-LP-05 | Smooth Scroll, Back-to-Top & Environment Template | Espinoza Orrego, Valentino | Done |
+| 4 | - | - | TSK-LP-06 | Healthcheck Endpoint | Espinoza Orrego, Valentino | Done |
+| 4 | - | - | TSK-LP-07 | Visual Polish & Accessible Motion | Delgado Arriola, Leonardo | Done |
+| 4 | - | - | TSK-VD-05 | About-The-Team Video: Final Version with Testimonies | Arechaga Saavedra, Mathias | done |
 
-#### 4.2.3.4. Development Evidence for Sprint Review
+#### 4.4.3.4. Development Evidence for Sprint Review
 
 Durante el Sprint se implementaron en el repositorio de Web Services las solicitudes de pánico del pasajero y su revisión en el Bounded Context `safetycase` (paquetes `domain`, `application`, `infrastructure` e `interfaces`), el fin automático del viaje en `passenger`, la fuente de conteo y el aforo en `trip`, la vista de flota con aforo y grupos en `fleetmonitoring`, y el flujo de eventos para supervisores en el nuevo contexto `notification`. El trabajo se integró en `develop` mediante cinco Pull Requests, cada uno desde una rama `feature/` creada para una parte del circuito.
 
-La tabla de commits cubre únicamente lo integrado en `develop` entre el 28/10/2026 y el 10/11/2026: 59 commits, de los cuales 54 son commits de implementación y pruebas y 5 son los commits de merge de los Pull Requests. Los commits anteriores a esa fecha no se incluyen.
+La tabla de commits de los Web Services cubre lo integrado en `develop` entre el 28/10/2026 y el 10/11/2026: 59 commits, de los cuales 54 son commits de implementación y pruebas y 5 son los commits de merge de los Pull Requests. Los commits anteriores a esa fecha no se incluyen. La ampliación del Sprint (del 11/11/2026 al 29/11/2026) se presenta después, por repositorio.
 
-**Pulls integrados en `develop` (safebus-backend).**
+**Pulls integrados en `develop` (safebus-api).**
 
 | PR | Rama de origen | Merge Commit Id | Commits | Contenido | Integrado el |
 |---|---|---|:---:|---|---|
@@ -1194,75 +1243,313 @@ La tabla de commits cubre únicamente lo integrado en `develop` entre el 28/10/2
 | #17 | `feature/occupancy-count` | `e73f3ca` | 13 | Fuentes de conteo, eventos de aforo, lectura del aforo y aforo en la vista de flota (US19, US11) | 03/11/2026 |
 | #18 | `feature/live-notifications` | `8e4fe06` | 8 | Flujo de eventos en vivo y notificaciones de emergencias y de revisión (US20) | 04/11/2026 |
 
-**Commits del Sprint (safebus-backend).** Los commits se agrupan por la rama de la que provienen, en el orden de integración; al final se listan los commits de merge sobre `develop`.
+**Commits del Sprint (safebus-api).** Los commits se agrupan por la rama de la que provienen, en el orden de integración; al final se listan los commits de merge sobre `develop`.
 
 | Repository | Branch | Commit Id | Commit Message | Commit Message Body | Committed on |
 |------------|--------|-----------|----------------|---------------------|--------------|
-| safebus-backend | `feature/safetycase-passenger-requests` | `23271d8` | feat(passenger): expose a passenger's own journey through the facade | — | 02/11/2026 |
-| safebus-backend | `feature/safetycase-passenger-requests` | `3020b52` | feat(safetycase): add the passenger request group aggregate and policy | — | 02/11/2026 |
-| safebus-backend | `feature/safetycase-passenger-requests` | `f429758` | feat(safetycase): add the passenger request group repository | — | 02/11/2026 |
-| safebus-backend | `feature/safetycase-passenger-requests` | `e70cf67` | feat(safetycase): add the passenger request aggregate | — | 02/11/2026 |
-| safebus-backend | `feature/safetycase-passenger-requests` | `48829b7` | feat(safetycase): add the passenger request repository | — | 02/11/2026 |
-| safebus-backend | `feature/safetycase-passenger-requests` | `62d7b2d` | feat(safetycase): record passenger requests with threshold and late handling | — | 02/11/2026 |
-| safebus-backend | `feature/safetycase-passenger-requests` | `624d19d` | feat(safetycase): expire an overdue group lazily before a new request | — | 02/11/2026 |
-| safebus-backend | `feature/safetycase-passenger-requests` | `a5e61ce` | feat(safetycase): add the use case that expires overdue groups | — | 02/11/2026 |
-| safebus-backend | `feature/safetycase-passenger-requests` | `c9cd30b` | feat(safetycase): add scheduled expiry of overdue groups | — | 02/11/2026 |
-| safebus-backend | `feature/safetycase-passenger-requests` | `959e411` | feat(safetycase): add the passenger request endpoint | — | 02/11/2026 |
-| safebus-backend | `feature/safetycase-passenger-requests` | `bb568e5` | test(safetycase): cover window, late and attached requests over REST | — | 02/11/2026 |
-| safebus-backend | `feature/safetycase-passenger-requests` | `ab209be` | test(safetycase): cover concurrent passenger requests on one shift | — | 02/11/2026 |
-| safebus-backend | `feature/safetycase-approval` | `c9fc1fd` | feat(safetycase): add approve, decline and close transitions to the group | — | 03/11/2026 |
-| safebus-backend | `feature/safetycase-approval` | `8f4b0a2` | feat(safetycase): add the passenger emergency activated from a group | — | 03/11/2026 |
-| safebus-backend | `feature/safetycase-approval` | `6fcbab2` | feat(safetycase): add group approval and decline services | — | 03/11/2026 |
-| safebus-backend | `feature/safetycase-approval` | `6d6f4cf` | feat(safetycase): add the group decision endpoints | — | 03/11/2026 |
-| safebus-backend | `feature/safetycase-approval` | `b5fa51d` | feat(safetycase): close the group when its emergency closes | — | 03/11/2026 |
-| safebus-backend | `feature/safetycase-approval` | `f8ab074` | feat(safetycase): add the prioritized review queue | — | 03/11/2026 |
-| safebus-backend | `feature/safetycase-approval` | `c41ec8d` | feat(shared): add image loading to the image storage port | — | 03/11/2026 |
-| safebus-backend | `feature/safetycase-approval` | `1432aec` | feat(safetycase): serve group evidence photos to supervisors | — | 03/11/2026 |
-| safebus-backend | `feature/safetycase-approval` | `7c308e3` | test(safetycase): cover concurrent group decisions | — | 03/11/2026 |
-| safebus-backend | `feature/safetycase-approval` | `ed92c2b` | test(safetycase): cover driver emergencies and closed shifts with open groups | — | 03/11/2026 |
-| safebus-backend | `feature/safetycase-approval` | `5aed849` | test(safetycase): cover collecting and approved groups with driver panic and expiry | — | 03/11/2026 |
-| safebus-backend | `feature/passenger-views-and-exit` | `faccc94` | refactor(shared): add a shared future-skew policy constant | — | 03/11/2026 |
-| safebus-backend | `feature/passenger-views-and-exit` | `af013dc` | feat(passenger): record the automatic separation summary on the journey | — | 03/11/2026 |
-| safebus-backend | `feature/passenger-views-and-exit` | `c53448c` | feat(passenger): accept automatic separation and the original end time | — | 03/11/2026 |
-| safebus-backend | `feature/passenger-views-and-exit` | `dc69879` | test(passenger): cover concurrent journey ends | — | 03/11/2026 |
-| safebus-backend | `feature/passenger-views-and-exit` | `a5db00c` | fix(safetycase): answer a retried request with its original after the journey ends | — | 03/11/2026 |
-| safebus-backend | `feature/passenger-views-and-exit` | `de62788` | test(safetycase): verify requests and emergencies survive the end of a journey | — | 03/11/2026 |
-| safebus-backend | `feature/passenger-views-and-exit` | `0fe1223` | feat(safetycase): give request groups a public reference | — | 03/11/2026 |
-| safebus-backend | `feature/passenger-views-and-exit` | `38f7147` | feat(safetycase): list and read the passenger's own requests | — | 03/11/2026 |
-| safebus-backend | `feature/passenger-views-and-exit` | `1684282` | feat(safetycase): serve the evidence photo to its owner | — | 03/11/2026 |
-| safebus-backend | `feature/passenger-views-and-exit` | `4ca12a8` | feat(safetycase): include request groups in the bus safety history | — | 03/11/2026 |
-| safebus-backend | `feature/occupancy-count` | `f55cae3` | feat(fleet): expose bus capacities in batch through the facade | — | 03/11/2026 |
-| safebus-backend | `feature/occupancy-count` | `0dfaa8d` | feat(trip): add the counting source aggregate with a hashed key | — | 03/11/2026 |
-| safebus-backend | `feature/occupancy-count` | `15d0d1d` | feat(trip): add the bus occupancy aggregate with sequence rules | — | 03/11/2026 |
-| safebus-backend | `feature/occupancy-count` | `07c8421` | feat(shared): authenticate counting sources by key as DEVICE | — | 03/11/2026 |
-| safebus-backend | `feature/occupancy-count` | `3c2441b` | feat(trip): add counting source registration, rotation and revocation | — | 03/11/2026 |
-| safebus-backend | `feature/occupancy-count` | `f7da3b3` | feat(trip): add occupancy initialization and heartbeat endpoints | — | 03/11/2026 |
-| safebus-backend | `feature/occupancy-count` | `12dad93` | feat(trip): add the occupancy event endpoint | — | 03/11/2026 |
-| safebus-backend | `feature/occupancy-count` | `212b23b` | feat(trip): add the supervisor occupancy read endpoint | — | 03/11/2026 |
-| safebus-backend | `feature/occupancy-count` | `940993e` | test(trip): cover concurrent occupancy events | — | 03/11/2026 |
-| safebus-backend | `feature/occupancy-count` | `f9775b4` | feat(trip): expose occupancy through the trip facade | — | 03/11/2026 |
-| safebus-backend | `feature/occupancy-count` | `8a9efa0` | feat(safetycase): expose open request groups through the facade | — | 03/11/2026 |
-| safebus-backend | `feature/occupancy-count` | `07590c7` | feat(fleet): add occupancy and passenger groups to the fleet overview | — | 03/11/2026 |
-| safebus-backend | `feature/occupancy-count` | `1a923d2` | fix(fleet): count only contributors in the group request count | — | 03/11/2026 |
-| safebus-backend | `feature/live-notifications` | `43d8bee` | feat(shared): add a too-many-requests exception | — | 04/11/2026 |
-| safebus-backend | `feature/live-notifications` | `45666e0` | feat(notification): add the subscription registry with caps | — | 04/11/2026 |
-| safebus-backend | `feature/live-notifications` | `726930d` | feat(notification): add bounded delivery with subscriber isolation | — | 04/11/2026 |
-| safebus-backend | `feature/live-notifications` | `dceea20` | feat(notification): add the authenticated supervisor event stream | — | 04/11/2026 |
-| safebus-backend | `feature/live-notifications` | `ed8d9be` | feat(safetycase): expose the group reference in the review queue | — | 04/11/2026 |
-| safebus-backend | `feature/live-notifications` | `39f74a3` | feat(safetycase): notify supervisors of driver emergencies after commit | — | 04/11/2026 |
-| safebus-backend | `feature/live-notifications` | `938d585` | feat(safetycase): notify review required and approved emergencies | — | 04/11/2026 |
-| safebus-backend | `feature/live-notifications` | `4d8c5a0` | test(notification): cover delivery time and recovery over a real server | — | 04/11/2026 |
-| safebus-backend | `develop` | `56a87f1` | Merge pull request #14 from upc-pre-202620-1acc0238-4939-dreamteam/feature/safetycase-passenger-requests | Feature/safetycase passenger requests | 02/11/2026 |
-| safebus-backend | `develop` | `d14b569` | Merge pull request #15 from upc-pre-202620-1acc0238-4939-dreamteam/feature/safetycase-approval | Feature/safetycase approval | 03/11/2026 |
-| safebus-backend | `develop` | `c6eb8e2` | Merge pull request #16 from upc-pre-202620-1acc0238-4939-dreamteam/feature/passenger-views-and-exit | Feature/passenger views and exit | 03/11/2026 |
-| safebus-backend | `develop` | `e73f3ca` | Merge pull request #17 from upc-pre-202620-1acc0238-4939-dreamteam/feature/occupancy-count | Feature/occupancy count | 03/11/2026 |
-| safebus-backend | `develop` | `8e4fe06` | Merge pull request #18 from upc-pre-202620-1acc0238-4939-dreamteam/feature/live-notifications | Feature/live notifications | 04/11/2026 |
+| safebus-api | `feature/safetycase-passenger-requests` | `23271d8` | feat(passenger): expose a passenger's own journey through the facade | — | 02/11/2026 |
+| safebus-api | `feature/safetycase-passenger-requests` | `3020b52` | feat(safetycase): add the passenger request group aggregate and policy | — | 02/11/2026 |
+| safebus-api | `feature/safetycase-passenger-requests` | `f429758` | feat(safetycase): add the passenger request group repository | — | 02/11/2026 |
+| safebus-api | `feature/safetycase-passenger-requests` | `e70cf67` | feat(safetycase): add the passenger request aggregate | — | 02/11/2026 |
+| safebus-api | `feature/safetycase-passenger-requests` | `48829b7` | feat(safetycase): add the passenger request repository | — | 02/11/2026 |
+| safebus-api | `feature/safetycase-passenger-requests` | `62d7b2d` | feat(safetycase): record passenger requests with threshold and late handling | — | 02/11/2026 |
+| safebus-api | `feature/safetycase-passenger-requests` | `624d19d` | feat(safetycase): expire an overdue group lazily before a new request | — | 02/11/2026 |
+| safebus-api | `feature/safetycase-passenger-requests` | `a5e61ce` | feat(safetycase): add the use case that expires overdue groups | — | 02/11/2026 |
+| safebus-api | `feature/safetycase-passenger-requests` | `c9cd30b` | feat(safetycase): add scheduled expiry of overdue groups | — | 02/11/2026 |
+| safebus-api | `feature/safetycase-passenger-requests` | `959e411` | feat(safetycase): add the passenger request endpoint | — | 02/11/2026 |
+| safebus-api | `feature/safetycase-passenger-requests` | `bb568e5` | test(safetycase): cover window, late and attached requests over REST | — | 02/11/2026 |
+| safebus-api | `feature/safetycase-passenger-requests` | `ab209be` | test(safetycase): cover concurrent passenger requests on one shift | — | 02/11/2026 |
+| safebus-api | `feature/safetycase-approval` | `c9fc1fd` | feat(safetycase): add approve, decline and close transitions to the group | — | 03/11/2026 |
+| safebus-api | `feature/safetycase-approval` | `8f4b0a2` | feat(safetycase): add the passenger emergency activated from a group | — | 03/11/2026 |
+| safebus-api | `feature/safetycase-approval` | `6fcbab2` | feat(safetycase): add group approval and decline services | — | 03/11/2026 |
+| safebus-api | `feature/safetycase-approval` | `6d6f4cf` | feat(safetycase): add the group decision endpoints | — | 03/11/2026 |
+| safebus-api | `feature/safetycase-approval` | `b5fa51d` | feat(safetycase): close the group when its emergency closes | — | 03/11/2026 |
+| safebus-api | `feature/safetycase-approval` | `f8ab074` | feat(safetycase): add the prioritized review queue | — | 03/11/2026 |
+| safebus-api | `feature/safetycase-approval` | `c41ec8d` | feat(shared): add image loading to the image storage port | — | 03/11/2026 |
+| safebus-api | `feature/safetycase-approval` | `1432aec` | feat(safetycase): serve group evidence photos to supervisors | — | 03/11/2026 |
+| safebus-api | `feature/safetycase-approval` | `7c308e3` | test(safetycase): cover concurrent group decisions | — | 03/11/2026 |
+| safebus-api | `feature/safetycase-approval` | `ed92c2b` | test(safetycase): cover driver emergencies and closed shifts with open groups | — | 03/11/2026 |
+| safebus-api | `feature/safetycase-approval` | `5aed849` | test(safetycase): cover collecting and approved groups with driver panic and expiry | — | 03/11/2026 |
+| safebus-api | `feature/passenger-views-and-exit` | `faccc94` | refactor(shared): add a shared future-skew policy constant | — | 03/11/2026 |
+| safebus-api | `feature/passenger-views-and-exit` | `af013dc` | feat(passenger): record the automatic separation summary on the journey | — | 03/11/2026 |
+| safebus-api | `feature/passenger-views-and-exit` | `c53448c` | feat(passenger): accept automatic separation and the original end time | — | 03/11/2026 |
+| safebus-api | `feature/passenger-views-and-exit` | `dc69879` | test(passenger): cover concurrent journey ends | — | 03/11/2026 |
+| safebus-api | `feature/passenger-views-and-exit` | `a5db00c` | fix(safetycase): answer a retried request with its original after the journey ends | — | 03/11/2026 |
+| safebus-api | `feature/passenger-views-and-exit` | `de62788` | test(safetycase): verify requests and emergencies survive the end of a journey | — | 03/11/2026 |
+| safebus-api | `feature/passenger-views-and-exit` | `0fe1223` | feat(safetycase): give request groups a public reference | — | 03/11/2026 |
+| safebus-api | `feature/passenger-views-and-exit` | `38f7147` | feat(safetycase): list and read the passenger's own requests | — | 03/11/2026 |
+| safebus-api | `feature/passenger-views-and-exit` | `1684282` | feat(safetycase): serve the evidence photo to its owner | — | 03/11/2026 |
+| safebus-api | `feature/passenger-views-and-exit` | `4ca12a8` | feat(safetycase): include request groups in the bus safety history | — | 03/11/2026 |
+| safebus-api | `feature/occupancy-count` | `f55cae3` | feat(fleet): expose bus capacities in batch through the facade | — | 03/11/2026 |
+| safebus-api | `feature/occupancy-count` | `0dfaa8d` | feat(trip): add the counting source aggregate with a hashed key | — | 03/11/2026 |
+| safebus-api | `feature/occupancy-count` | `15d0d1d` | feat(trip): add the bus occupancy aggregate with sequence rules | — | 03/11/2026 |
+| safebus-api | `feature/occupancy-count` | `07c8421` | feat(shared): authenticate counting sources by key as DEVICE | — | 03/11/2026 |
+| safebus-api | `feature/occupancy-count` | `3c2441b` | feat(trip): add counting source registration, rotation and revocation | — | 03/11/2026 |
+| safebus-api | `feature/occupancy-count` | `f7da3b3` | feat(trip): add occupancy initialization and heartbeat endpoints | — | 03/11/2026 |
+| safebus-api | `feature/occupancy-count` | `12dad93` | feat(trip): add the occupancy event endpoint | — | 03/11/2026 |
+| safebus-api | `feature/occupancy-count` | `212b23b` | feat(trip): add the supervisor occupancy read endpoint | — | 03/11/2026 |
+| safebus-api | `feature/occupancy-count` | `940993e` | test(trip): cover concurrent occupancy events | — | 03/11/2026 |
+| safebus-api | `feature/occupancy-count` | `f9775b4` | feat(trip): expose occupancy through the trip facade | — | 03/11/2026 |
+| safebus-api | `feature/occupancy-count` | `8a9efa0` | feat(safetycase): expose open request groups through the facade | — | 03/11/2026 |
+| safebus-api | `feature/occupancy-count` | `07590c7` | feat(fleet): add occupancy and passenger groups to the fleet overview | — | 03/11/2026 |
+| safebus-api | `feature/occupancy-count` | `1a923d2` | fix(fleet): count only contributors in the group request count | — | 03/11/2026 |
+| safebus-api | `feature/live-notifications` | `43d8bee` | feat(shared): add a too-many-requests exception | — | 04/11/2026 |
+| safebus-api | `feature/live-notifications` | `45666e0` | feat(notification): add the subscription registry with caps | — | 04/11/2026 |
+| safebus-api | `feature/live-notifications` | `726930d` | feat(notification): add bounded delivery with subscriber isolation | — | 04/11/2026 |
+| safebus-api | `feature/live-notifications` | `dceea20` | feat(notification): add the authenticated supervisor event stream | — | 04/11/2026 |
+| safebus-api | `feature/live-notifications` | `ed8d9be` | feat(safetycase): expose the group reference in the review queue | — | 04/11/2026 |
+| safebus-api | `feature/live-notifications` | `39f74a3` | feat(safetycase): notify supervisors of driver emergencies after commit | — | 04/11/2026 |
+| safebus-api | `feature/live-notifications` | `938d585` | feat(safetycase): notify review required and approved emergencies | — | 04/11/2026 |
+| safebus-api | `feature/live-notifications` | `4d8c5a0` | test(notification): cover delivery time and recovery over a real server | — | 04/11/2026 |
+| safebus-api | `develop` | `56a87f1` | Merge pull request #14 from upc-pre-202620-1acc0238-4939-dreamteam/feature/safetycase-passenger-requests | Feature/safetycase passenger requests | 02/11/2026 |
+| safebus-api | `develop` | `d14b569` | Merge pull request #15 from upc-pre-202620-1acc0238-4939-dreamteam/feature/safetycase-approval | Feature/safetycase approval | 03/11/2026 |
+| safebus-api | `develop` | `c6eb8e2` | Merge pull request #16 from upc-pre-202620-1acc0238-4939-dreamteam/feature/passenger-views-and-exit | Feature/passenger views and exit | 03/11/2026 |
+| safebus-api | `develop` | `e73f3ca` | Merge pull request #17 from upc-pre-202620-1acc0238-4939-dreamteam/feature/occupancy-count | Feature/occupancy count | 03/11/2026 |
+| safebus-api | `develop` | `8e4fe06` | Merge pull request #18 from upc-pre-202620-1acc0238-4939-dreamteam/feature/live-notifications | Feature/live notifications | 04/11/2026 |
 
-Los 54 commits de implementación y pruebas de este Sprint fueron escritos con la identidad de Git `ORION-tech-c`; el detalle de la autoría por semana se presenta en la sección 4.2.3.9.
+Los 54 commits de implementación y pruebas de este Sprint fueron escritos con la identidad de Git `ORION-tech-c`; el detalle de la autoría por semana se presenta en la sección 4.4.3.9.
 
-#### 4.2.3.5. Testing Suite Evidence for Sprint Review
+**Web Services: ampliación del Sprint (safebus-api).** Del 11/11/2026 al 29/11/2026 se integraron en `develop` dos Pull Requests con 3 commits. El primero agrega `busId` y `shiftId` a la respuesta de `POST /api/v1/journeys`, que la aplicación Flutter necesita para consultar la ubicación de la unidad (fin automático del viaje) y el historial de seguridad del bus (Alertas del bus). El segundo corrige dos fallas detectadas al probar el registro desde la aplicación: las fotos de rostro mayores de 64 KB se rechazaban porque la columna de imagen se creaba en MySQL como `BLOB`, y cualquier error de integridad se informaba como DNI ya registrado.
 
-El Sprint se verificó con pruebas automatizadas en el repositorio de Web Services (`safebus-backend`), escritas con JUnit 5 y Spring Boot Test. Las pruebas de capa REST usan `MockMvc` sobre una base H2 y, para el flujo de notificaciones, se levanta un servidor real y se consume el stream por HTTP. La ejecución completa se hizo con `./mvnw -B test` sobre una copia limpia de `develop` en el commit `8e4fe06` (merge del PR #18), según la marca de tiempo del log, el 11/11/2026.
+| PR | Rama de origen | Merge Commit Id | Commits | Contenido | Integrado el |
+|---|---|---|:---:|---|---|
+| #20 | `feature/journey-bus-reference` | `b61413f` | 1 | `busId` y `shiftId` en la respuesta de inicio del viaje (US07, US24) | 28/11/2026 |
+| #21 | `fix/stored-image-column-size` | `e2d83c3` | 2 | Columna de imagen `MEDIUMBLOB` en MySQL y respuesta `DNI_ALREADY_REGISTERED` solo ante duplicados reales | 28/11/2026 |
+
+| Repository | Branch | Commit Id | Commit Message | Commit Message Body | Committed on |
+|------------|--------|-----------|----------------|---------------------|--------------|
+| safebus-api | `feature/journey-bus-reference` | `edfaeab` | feat(passenger): include busId and shiftId in the start-journey response | POST /api/v1/journeys (201 and 200) now returns busId and shiftId so the | 28/11/2026 |
+| safebus-api | `fix/stored-image-column-size` | `a15ebab` | fix(shared): map stored image data to MEDIUMBLOB on MySQL | A Lob byte[] without a length became a 64 KiB BLOB in MySQL, so face photos were rejected with 'Data too long'. Declaring the MEDIUMBLOB maximum keeps H2 unc... | 28/11/2026 |
+| safebus-api | `fix/stored-image-column-size` | `c1ae1b3` | fix(passenger): report DNI_ALREADY_REGISTERED only for real duplicates | After the retry, an integrity failure is a conflict only if the DNI or login already exists. Any other integrity error is rethrown and answered as a generic... | 28/11/2026 |
+| safebus-api | `develop` | `b61413f` | Merge pull request #20 from upc-pre-202620-1acc0238-4939-dreamteam/feature/journey-bus-reference | Feature/journey bus reference | 28/11/2026 |
+| safebus-api | `develop` | `e2d83c3` | Merge pull request #21 from upc-pre-202620-1acc0238-4939-dreamteam/fix/stored-image-column-size | Fix/stored image column size | 28/11/2026 |
+
+##### Aplicación móvil Android (safebus-mobile)
+
+La aplicación Android de Supervisor y Conductor dejó de usar las cuentas locales del prototipo y se conectó a los Web Services. Está organizada en los contextos `iam`, `fleet`, `trip`, `safetycase` y `shared`, con capas `domain`, `data` y `ui`, y conserva datos locales cifrados y envíos pendientes para los flujos que admiten reintento. Desde el 20/11/2026 la aplicación es exclusiva del personal de la empresa: el segmento Pasajero corresponde a la aplicación Flutter. Entre el 28/10/2026 y el 29/11/2026 se integraron en `develop` 112 commits sin merge. La mayoría llegó desde ramas `feature/` integradas por avance rápido (*fast-forward*), por lo que no generan commit de merge; las ramas de diagnóstico y de firma de release se integraron mediante los Pull Requests #1 y #2.
+
+| Rama de origen | Commits | Integración en `develop` | Contenido | Autor en Git |
+|---|:---:|---|---|---|
+| `feature/mobile-core-api-integration` | 51 | Avance rápido, 10/11/2026 | Cliente de la API con sesión JWT y red segura, envíos pendientes cifrados, flota y formularios del supervisor (buses, conductores, rutas, asignaciones y capacidad), activación y cierre de turnos, envío de posiciones, emergencias, cola de revisión con evidencia, decisiones y flujo de eventos del supervisor | leodev77 |
+| `feature/mobile-remaining-api-workflows` | 19 | Avance rápido, 10/11/2026 | Fuentes de conteo y contador autorizado con eventos ordenados, formulario de contacto y disponibilidad del servicio, detalle privado de solicitudes y pruebas contra el backend real | leodev77 |
+| `feature/mobile-lint-cleanup` | 8 | Avance rápido, 10/11/2026 | Correcciones de análisis estático, plurales en español, preferencias y URI con APIs de Kotlin, Target API 37 y acceso al backend local | leodev77 |
+| `feature/mobile-final-run-guide` | 1 | Avance rápido, 10/11/2026 | Guía de ejecución con el backend | leodev77 |
+| `feature/mobile-chapter3-redesign` | 8 | Avance rápido, 11/11/2026 | Interfaz alineada al capítulo 3 del informe: paleta, componentes accesibles, registro guiado, filtros de reportes y presentación en inglés y español formal | leodev77 |
+| `feature/mobile-provision-feedback` | 3 | Avance rápido, 11/11/2026 | Progreso visible y diálogos de resultado al guardar recursos, y fechas pegadas en las asignaciones | leodev77 |
+| `feature/mobile-staff-calendar` | 8 | Avance rápido, 20/11/2026 | Selección de fechas con calendario y reloj, formato de la credencial del bus, acceso exclusivo del personal y retiro de los flujos de pasajero | leodev77 |
+| `feature/railway-staff-verification` | 1 | PR #1, 23/11/2026 | Prueba del recorrido del personal con calendario contra Railway | leodev77 |
+| `feature/mobile-account-diagnostics` | 8 | PR #1, 23/11/2026 | Tarjeta de diagnóstico en Cuenta (versión, servidor y envíos pendientes), plantillas de configuración local y patrones de `.gitignore` | Valentino Espinoza |
+| `feat/firebase-distribution` | 3 | PR #2, 23/11/2026 | Firma de release desde `keystore.properties` y exclusión de keystores y configuración de Firebase | ORION-tech-c |
+| `feature/mobile-icon-visual` | 2 | Avance rápido, 29/11/2026 | Ícono adaptativo y versión monocroma para íconos temáticos | mathias |
+
+| Repository | Branch | Commit Id | Commit Message | Commit Message Body | Committed on |
+|------------|--------|-----------|----------------|---------------------|--------------|
+| safebus-mobile | `feature/mobile-core-api-integration` | `b296a34` | feat(shared): define typed results and establish JVM tests | — | 10/11/2026 |
+| safebus-mobile | `feature/mobile-core-api-integration` | `119ed51` | feat(iam): model expiring role-scoped sessions | — | 10/11/2026 |
+| safebus-mobile | `feature/mobile-core-api-integration` | `773e3a3` | feat(shared): encrypt account records with Android Keystore | — | 10/11/2026 |
+| safebus-mobile | `feature/mobile-core-api-integration` | `24a1980` | feat(shared): add authenticated HTTP transport and multipart uploads | — | 10/11/2026 |
+| safebus-mobile | `feature/mobile-core-api-integration` | `bc6b3e1` | feat(iam): map authentication responses to protected sessions | — | 10/11/2026 |
+| safebus-mobile | `feature/mobile-core-api-integration` | `016e141` | feat(iam): authenticate and restore encrypted backend sessions | — | 10/11/2026 |
+| safebus-mobile | `feature/mobile-core-api-integration` | `5e02735` | feat(iam): validate credentials before authentication | — | 10/11/2026 |
+| safebus-mobile | `feature/mobile-core-api-integration` | `171b5da` | feat(shared): expose immutable asynchronous screen state | — | 10/11/2026 |
+| safebus-mobile | `feature/mobile-core-api-integration` | `fa55bb7` | feat(shared): persist idempotent requests for encrypted retry | — | 10/11/2026 |
+| safebus-mobile | `feature/mobile-core-api-integration` | `64b12ba` | feat(shared): bound private photographic attachments | — | 10/11/2026 |
+| safebus-mobile | `feature/mobile-core-api-integration` | `42fb690` | feat(trip): model assignments shifts and trustworthy positions | — | 10/11/2026 |
+| safebus-mobile | `feature/mobile-core-api-integration` | `af2e67a` | feat(trip): connect assignments and persist acknowledged shifts | — | 10/11/2026 |
+| safebus-mobile | `feature/mobile-core-api-integration` | `5fb568b` | feat(passenger): model verified journeys and automatic exit policy | — | 10/11/2026 |
+| safebus-mobile | `feature/mobile-core-api-integration` | `9562598` | feat(passenger): connect registration journeys and durable closure | — | 10/11/2026 |
+| safebus-mobile | `feature/mobile-core-api-integration` | `aabb9f5` | feat(safetycase): define private requests and redacted safety history | — | 10/11/2026 |
+| safebus-mobile | `feature/mobile-core-api-integration` | `a2c6859` | feat(safetycase): connect emergencies evidence and supervisor decisions | — | 10/11/2026 |
+| safebus-mobile | `feature/mobile-core-api-integration` | `71e3b3f` | feat(fleet): validate provisioning and preserve unavailable readings | — | 10/11/2026 |
+| safebus-mobile | `feature/mobile-core-api-integration` | `d6caac2` | feat(fleet): connect monitoring capacity and resource provisioning | — | 10/11/2026 |
+| safebus-mobile | `feature/mobile-core-api-integration` | `cf9d848` | feat(iam): drive authentication screens from session state | — | 10/11/2026 |
+| safebus-mobile | `feature/mobile-core-api-integration` | `1d3ed79` | feat(trip): reflect confirmed shift transitions in immutable UI state | — | 10/11/2026 |
+| safebus-mobile | `feature/mobile-core-api-integration` | `59bfa36` | feat(passenger): present verified travel and pending closure states | — | 10/11/2026 |
+| safebus-mobile | `feature/mobile-core-api-integration` | `3977a2d` | feat(safetycase): drive request review and panic interaction states | — | 10/11/2026 |
+| safebus-mobile | `feature/mobile-core-api-integration` | `1daedf7` | feat(fleet): expose confirmed monitoring and provisioning results | — | 10/11/2026 |
+| safebus-mobile | `feature/mobile-core-api-integration` | `89b7960` | feat(safetycase): reconnect supervisor event stream for reconciliation | — | 10/11/2026 |
+| safebus-mobile | `feature/mobile-core-api-integration` | `9506fb4` | feat(trip): coordinate reliable location and automatic journey closure | — | 10/11/2026 |
+| safebus-mobile | `feature/mobile-core-api-integration` | `b191b2d` | feat(shared): add accessible dark interface and explicit error feedback | — | 10/11/2026 |
+| safebus-mobile | `feature/mobile-core-api-integration` | `22814e2` | feat(shared): validate selected photos before private uploads | — | 10/11/2026 |
+| safebus-mobile | `feature/mobile-core-api-integration` | `45f576b` | feat(shared): accept real QR credentials and private photo selection | — | 10/11/2026 |
+| safebus-mobile | `feature/mobile-core-api-integration` | `9f46dae` | feat(iam): connect credential and passenger registration forms | — | 10/11/2026 |
+| safebus-mobile | `feature/mobile-core-api-integration` | `94be4a4` | feat(trip): connect driver shift controls and tracking feedback | — | 10/11/2026 |
+| safebus-mobile | `feature/mobile-core-api-integration` | `1008dd7` | feat(passenger): connect verified journey controls and manual exit | — | 10/11/2026 |
+| safebus-mobile | `feature/mobile-core-api-integration` | `0763fd4` | feat(safetycase): connect private evidence and supervisor review screens | — | 10/11/2026 |
+| safebus-mobile | `feature/mobile-core-api-integration` | `c3550c3` | feat(fleet): connect live fleet list and supervisor management forms | — | 10/11/2026 |
+| safebus-mobile | `feature/mobile-core-api-integration` | `cd38e6f` | feat(shared): compose account-scoped backend repositories and screens | — | 10/11/2026 |
+| safebus-mobile | `feature/mobile-core-api-integration` | `84d6078` | feat(shared): configure secure networking and foreground location | — | 10/11/2026 |
+| safebus-mobile | `feature/mobile-core-api-integration` | `b134b3c` | feat(shared): expose pending synchronization and rejected delivery states | — | 10/11/2026 |
+| safebus-mobile | `feature/mobile-core-api-integration` | `73af930` | feat(shared): launch connected role flows and authenticated navigation | — | 10/11/2026 |
+| safebus-mobile | `feature/mobile-core-api-integration` | `526fb83` | fix(passenger): preserve closure time across clock skew and retries | — | 10/11/2026 |
+| safebus-mobile | `feature/mobile-core-api-integration` | `1956d17` | test(core): verify complete role lifecycle against the real backend | — | 10/11/2026 |
+| safebus-mobile | `feature/mobile-core-api-integration` | `ffcd60b` | feat(shared): retry encrypted pending operations when network returns | — | 10/11/2026 |
+| safebus-mobile | `feature/mobile-core-api-integration` | `fa6a22b` | fix(trip): preserve sampling cadence during network operations | — | 10/11/2026 |
+| safebus-mobile | `feature/mobile-core-api-integration` | `a7fa05b` | fix(safetycase): discard stale history and unauthorized evidence state | — | 10/11/2026 |
+| safebus-mobile | `feature/mobile-core-api-integration` | `a712fb5` | test(core): exercise connected role navigation through Compose screens | — | 10/11/2026 |
+| safebus-mobile | `feature/mobile-core-api-integration` | `afef1bc` | fix(shared): manage scoped ViewModels through the public provider | — | 10/11/2026 |
+| safebus-mobile | `feature/mobile-core-api-integration` | `c198452` | fix(shared): restrict development cleartext to explicit local hosts | — | 10/11/2026 |
+| safebus-mobile | `feature/mobile-core-api-integration` | `55b6cf7` | fix(core): explain backend rejection reasons in Spanish resources | — | 10/11/2026 |
+| safebus-mobile | `feature/mobile-core-api-integration` | `f68b503` | fix(safetycase): distinguish rejected alerts from pending deliveries | — | 10/11/2026 |
+| safebus-mobile | `feature/mobile-core-api-integration` | `4db8ad0` | feat(safetycase): show durable pending requests and decision timestamps | — | 10/11/2026 |
+| safebus-mobile | `feature/mobile-core-api-integration` | `cdbe564` | feat(fleet): retain freshness timestamps and passenger group counts | — | 10/11/2026 |
+| safebus-mobile | `feature/mobile-core-api-integration` | `5fd3ff1` | feat(safetycase): attach available driver position to panic delivery | — | 10/11/2026 |
+| safebus-mobile | `feature/mobile-core-api-integration` | `529a24c` | fix(passenger): stop collection when bus access is revoked | — | 10/11/2026 |
+| safebus-mobile | `feature/mobile-remaining-api-workflows` | `ee7c904` | feat(trip): model counting sources and ordered device commands | — | 10/11/2026 |
+| safebus-mobile | `feature/mobile-remaining-api-workflows` | `c680025` | feat(shared): isolate counting device authentication from user tokens | — | 10/11/2026 |
+| safebus-mobile | `feature/mobile-remaining-api-workflows` | `e633fd9` | feat(trip): connect source management and individual occupancy queries | — | 10/11/2026 |
+| safebus-mobile | `feature/mobile-remaining-api-workflows` | `c84ac7a` | feat(trip): persist ordered count commands before device delivery | — | 10/11/2026 |
+| safebus-mobile | `feature/mobile-remaining-api-workflows` | `cae2c9e` | feat(trip): deliver initialization heartbeat and sequenced count events | — | 10/11/2026 |
+| safebus-mobile | `feature/mobile-remaining-api-workflows` | `3170ab8` | feat(trip): expose confirmed source changes and pending counter state | — | 10/11/2026 |
+| safebus-mobile | `feature/mobile-remaining-api-workflows` | `e84ab39` | feat(trip): add source administration and authorized counter screens | — | 10/11/2026 |
+| safebus-mobile | `feature/mobile-remaining-api-workflows` | `d660673` | feat(shared): define consented company contact submissions | — | 10/11/2026 |
+| safebus-mobile | `feature/mobile-remaining-api-workflows` | `d479267` | feat(shared): connect service health and durable contact submission | — | 10/11/2026 |
+| safebus-mobile | `feature/mobile-remaining-api-workflows` | `ddafa09` | feat(shared): expose service availability and contact delivery state | — | 10/11/2026 |
+| safebus-mobile | `feature/mobile-remaining-api-workflows` | `efae8ee` | feat(shared): add consented contact form and service availability check | — | 10/11/2026 |
+| safebus-mobile | `feature/mobile-remaining-api-workflows` | `22b98ef` | feat(safetycase): fetch individual owned requests from protected endpoint | — | 10/11/2026 |
+| safebus-mobile | `feature/mobile-remaining-api-workflows` | `7f4b73f` | feat(safetycase): isolate private request detail loading state | — | 10/11/2026 |
+| safebus-mobile | `feature/mobile-remaining-api-workflows` | `81f5bd3` | feat(safetycase): show refreshed private request details | — | 10/11/2026 |
+| safebus-mobile | `feature/mobile-remaining-api-workflows` | `9ae2b4a` | feat(core): wire remaining backend workflows into role navigation | — | 10/11/2026 |
+| safebus-mobile | `feature/mobile-remaining-api-workflows` | `98a2325` | fix(trip): isolate pending count events by registered source | — | 10/11/2026 |
+| safebus-mobile | `feature/mobile-remaining-api-workflows` | `b1b5785` | test(core): exercise remaining API contracts against the real backend | — | 10/11/2026 |
+| safebus-mobile | `feature/mobile-remaining-api-workflows` | `17f50b0` | test(core): verify source management and count delivery through Compose | — | 10/11/2026 |
+| safebus-mobile | `feature/mobile-remaining-api-workflows` | `fd5d030` | fix(trip): discard one-time credentials after leaving source management | — | 10/11/2026 |
+| safebus-mobile | `feature/mobile-lint-cleanup` | `b98cbdb` | fix(shared): clarify Spanish status and registration version text | — | 10/11/2026 |
+| safebus-mobile | `feature/mobile-lint-cleanup` | `6453a32` | fix(fleet): render passenger and safety quantities with plurals | — | 10/11/2026 |
+| safebus-mobile | `feature/mobile-lint-cleanup` | `95ff514` | fix(fleet): use Kotlin URI conversion for map navigation | — | 10/11/2026 |
+| safebus-mobile | `feature/mobile-lint-cleanup` | `c0d8e6e` | fix(shared): save connection settings with Kotlin preferences editor | — | 10/11/2026 |
+| safebus-mobile | `feature/mobile-lint-cleanup` | `a83afc2` | build(android): update existing tools and migrate Compose test APIs | — | 10/11/2026 |
+| safebus-mobile | `feature/mobile-lint-cleanup` | `f2f05e8` | fix(shared): cover the Spanish many plural category | — | 10/11/2026 |
+| safebus-mobile | `feature/mobile-lint-cleanup` | `2f294fb` | feat(shared): identify local servers without resolving public hosts | — | 10/11/2026 |
+| safebus-mobile | `feature/mobile-lint-cleanup` | `bd8ea39` | fix(android): target API 37 and request local backend access | — | 10/11/2026 |
+| safebus-mobile | `feature/mobile-final-run-guide` | `f139d8c` | docs(mobile): document backend setup and final Android execution | — | 10/11/2026 |
+| safebus-mobile | `feature/mobile-chapter3-redesign` | `9c7e342` | feat(ui): restore report palette and accessible visual components | — | 11/11/2026 |
+| safebus-mobile | `feature/mobile-chapter3-redesign` | `cf369af` | feat(iam): restore welcome and guided account registration | — | 11/11/2026 |
+| safebus-mobile | `feature/mobile-chapter3-redesign` | `2464592` | feat(trip): align unit and journey screens with report layouts | — | 11/11/2026 |
+| safebus-mobile | `feature/mobile-chapter3-redesign` | `d42b0a7` | feat(safetycase): add request review and prioritized case layouts | — | 11/11/2026 |
+| safebus-mobile | `feature/mobile-chapter3-redesign` | `7621926` | feat(fleet): add report filters and guided assignment review | — | 11/11/2026 |
+| safebus-mobile | `feature/mobile-chapter3-redesign` | `08fe2f8` | feat(ui): complete English and formal Spanish presentation | — | 11/11/2026 |
+| safebus-mobile | `feature/mobile-chapter3-redesign` | `523056d` | feat(ui): align support screens and verify accessible report layouts | — | 11/11/2026 |
+| safebus-mobile | `feature/mobile-chapter3-redesign` | `9a7e262` | feat(ui): separate scan and case review navigation steps | — | 11/11/2026 |
+| safebus-mobile | `feature/mobile-provision-feedback` | `3dbdff4` | fix(fleet): retain save outcomes across background refreshes | — | 11/11/2026 |
+| safebus-mobile | `feature/mobile-provision-feedback` | `a09b261` | fix(fleet): show visible save progress and result dialogs | — | 11/11/2026 |
+| safebus-mobile | `feature/mobile-provision-feedback` | `6709950` | fix(fleet): trim pasted assignment dates before validation | — | 11/11/2026 |
+| safebus-mobile | `feature/mobile-staff-calendar` | `36bb087` | feat(ui): add calendar and clock selection controls | — | 20/11/2026 |
+| safebus-mobile | `feature/mobile-staff-calendar` | `abfbedb` | feat(iam): restrict Android sessions to company staff | — | 20/11/2026 |
+| safebus-mobile | `feature/mobile-staff-calendar` | `c0359fa` | feat(fleet): select assignment dates with calendar and clock | — | 20/11/2026 |
+| safebus-mobile | `feature/mobile-staff-calendar` | `77a2674` | feat(fleet): own the shared bus credential format | — | 20/11/2026 |
+| safebus-mobile | `feature/mobile-staff-calendar` | `13ec29f` | test(ui): cover calendar day changes through selection | — | 20/11/2026 |
+| safebus-mobile | `feature/mobile-staff-calendar` | `26c22c6` | feat(ui): remove passenger access from the bundled prototype | — | 20/11/2026 |
+| safebus-mobile | `feature/mobile-staff-calendar` | `67e58e2` | feat(mobile): remove passenger workflows and retain staff operations | — | 20/11/2026 |
+| safebus-mobile | `feature/mobile-staff-calendar` | `a424c8a` | docs(mobile): document staff roles and calendar assignments | — | 20/11/2026 |
+| safebus-mobile | `feature/railway-staff-verification` | `a43f21c` | test(mobile): verify staff calendar workflows against Railway | — | 20/11/2026 |
+| safebus-mobile | `feat/firebase-distribution` | `0ce5291` | chore(git): ignore keystores and Firebase config | — | 22/11/2026 |
+| safebus-mobile | `feat/firebase-distribution` | `bdf641b` | build(app): sign release builds from keystore.properties | — | 22/11/2026 |
+| safebus-mobile | `feat/firebase-distribution` | `904afc5` | docs(build): add keystore.properties.example template | — | 22/11/2026 |
+| safebus-mobile | `feature/mobile-account-diagnostics` | `f3ed469` | chore(git): expand gitignore patterns for build caches and android artifacts | — | 23/11/2026 |
+| safebus-mobile | `feature/mobile-account-diagnostics` | `1fdfd4c` | chore(config): provide local properties and environment setup examples | — | 23/11/2026 |
+| safebus-mobile | `feature/mobile-account-diagnostics` | `a05fdff` | feat(iam): define system diagnostics and build information model | — | 23/11/2026 |
+| safebus-mobile | `feature/mobile-account-diagnostics` | `75af2d6` | test(iam): unit test system diagnostics formatting and status validation | — | 23/11/2026 |
+| safebus-mobile | `feature/mobile-account-diagnostics` | `02f6e34` | feat(iam): add localized string resources for system diagnostics | — | 23/11/2026 |
+| safebus-mobile | `feature/mobile-account-diagnostics` | `3099208` | feat(ui): implement DiagnosticsCard composable for account screen | — | 23/11/2026 |
+| safebus-mobile | `feature/mobile-account-diagnostics` | `68c9eb2` | feat(ui): integrate diagnostics and server info in AccountScreen | — | 23/11/2026 |
+| safebus-mobile | `feature/mobile-account-diagnostics` | `5cade55` | docs(iam): document environment configuration and diagnostics screen in README | — | 23/11/2026 |
+| safebus-mobile | `feature/mobile-icon-visual` | `86d95a9` | feat(branding): Adaptive Icon | — | 29/11/2026 |
+| safebus-mobile | `feature/mobile-icon-visual` | `874972a` | feat(branding): icon resources and theme | — | 29/11/2026 |
+| safebus-mobile | `develop` | `3dc79e9` | Merge pull request #1 from upc-pre-202620-1acc0238-4939-dreamteam/feature/mobile-account-diagnostics | Feature/mobile account diagnostics | 23/11/2026 |
+| safebus-mobile | `develop` | `cd9c47c` | Merge pull request #2 from upc-pre-202620-1acc0238-4939-dreamteam/feat/firebase-distribution | Feat/firebase distribution | 23/11/2026 |
+
+##### Aplicación móvil Flutter (safebus-mobile-flutter)
+
+La aplicación Flutter está dirigida solo al segmento Pasajero y abre directamente en su flujo de inicio de sesión y registro. Usa una arquitectura por features (`data`, `domain` y `ui`), inyección con `AppScope` (`InheritedWidget`) y estado con `ChangeNotifier`, un cliente HTTP único que agrega el token Bearer y traduce al español los errores del backend, y una cola local en SQLite (Drift) para las solicitudes de pánico sin conexión. La aplicación arrancó el 10/11/2026 con el proyecto base y el rol conductor; el 28/11/2026, al retirar el selector de rol, se integraron los flujos del pasajero y las pestañas Alertas del bus y Mis solicitudes, cuyos componentes visuales replican los del prototipo nativo del capítulo 3. Entre el 28/10/2026 y el 29/11/2026 se integraron en `develop` 26 commits sin merge mediante 11 Pull Requests; la rama `feature/add-bus-alerts` se integró por avance rápido después de fusionar en ella `develop`.
+
+| PR | Rama de origen | Merge Commit Id | Commits | Contenido | Integrado el |
+|---|---|---|:---:|---|---|
+| #1 | `feature/flutter-driver-and-models` | `2c227fc` | 8 | Modelos de turno y emergencia, pantalla del turno del conductor y sus pruebas | 23/11/2026 |
+| #2 | `feature/flutter-qa-and-visual-polish` | `87ac403` | 4 | Ajustes visuales de los placeholders de rol y pruebas de widgets | 27/11/2026 |
+| #3 | `feature/passenger-api-auth` | `67eeacf` | 1 | Cliente de la API, registro del pasajero y sesión (US23, US16) | 28/11/2026 |
+| #4 | `feature/passenger-journey` | `7ed1b56` | 1 | Inicio del viaje por QR o código manual y recuperación al reabrir (US06) | 28/11/2026 |
+| #5 | `feature/passenger-panic-request` | `93e7236` | 1 | Solicitud de pánico con cola local sin conexión (US08) | 28/11/2026 |
+| #6 | `feature/passenger-auto-exit` | `df011f7` | 2 | Fin automático del viaje al alejarse de la unidad (US24) | 28/11/2026 |
+| #7 | `feature/passenger-outbox-owner` | `a8cc78d` | 1 | Cola de solicitudes aislada por cuenta (US17) | 28/11/2026 |
+| #8 | `feature/passenger-journey-owner` | `2271ea0` | 2 | Viaje activo y fin pendiente aislados por cuenta (US17) | 28/11/2026 |
+| #9 | `fix/bus-qr-format` | `09e13fe` | 1 | Envío solo del código del QR `safebus://bus/{id}?code=` | 28/11/2026 |
+| #10 | `fix/tests-after-bus-alerts` | `5a40e84` | 1 | Carga de Alertas del bus y Mis solicitudes al abrir su pestaña, y pruebas del shell | 29/11/2026 |
+| #11 | `chore/release-1.0.0` | `e9a0dbb` | 1 | Versión 1.0.0+2 para la distribución | 29/11/2026 |
+
+| Repository | Branch | Commit Id | Commit Message | Commit Message Body | Committed on |
+|------------|--------|-----------|----------------|---------------------|--------------|
+| safebus-mobile-flutter | `develop` | `dab6a9e` | Entrega inicial del 30%: base del proyecto + rol Conductor en Flutter | — | 10/11/2026 |
+| safebus-mobile-flutter | `feature/flutter-driver-and-models` | `1bfc17d` | feat(models): add status helpers and route formatting to Shift model | — | 23/11/2026 |
+| safebus-mobile-flutter | `feature/flutter-driver-and-models` | `f6046e8` | test(models): add unit tests for Shift model and copyWith operations | — | 23/11/2026 |
+| safebus-mobile-flutter | `feature/flutter-driver-and-models` | `42c546e` | feat(driver): display shift validation confirmation notice in driver view | — | 23/11/2026 |
+| safebus-mobile-flutter | `feature/flutter-driver-and-models` | `34e4115` | test(driver): add widget tests for DriverShiftScreen components and actions | — | 23/11/2026 |
+| safebus-mobile-flutter | `feature/flutter-driver-and-models` | `82dc820` | feat(models): define EmergencyIncident model with status and priority metadata | — | 23/11/2026 |
+| safebus-mobile-flutter | `feature/flutter-driver-and-models` | `7fe5577` | test(models): add unit tests for EmergencyIncident model and priority attributes | — | 23/11/2026 |
+| safebus-mobile-flutter | `feature/flutter-driver-and-models` | `0771d99` | refactor(driver): polish DriverEmergencySentScreen and clean constructor lints | — | 23/11/2026 |
+| safebus-mobile-flutter | `feature/flutter-driver-and-models` | `4fda0b3` | docs(mobile): document models and test coverage in project README | — | 23/11/2026 |
+| safebus-mobile-flutter | `feature/flutter-qa-and-visual-polish` | `2916716` | style: replace deprecated withOpacity with withValues | — | 27/11/2026 |
+| safebus-mobile-flutter | `feature/flutter-qa-and-visual-polish` | `ebc6aaa` | style(widgets): improve RolePendingBody layout with role icon and item cards | — | 27/11/2026 |
+| safebus-mobile-flutter | `feature/flutter-qa-and-visual-polish` | `81d74d7` | style(passenger): use role icon and color in PassengerPlaceholderScreen | — | 27/11/2026 |
+| safebus-mobile-flutter | `feature/flutter-qa-and-visual-polish` | `4f9d065` | test(passenger): add widget tests for PassengerPlaceholderScreen | — | 27/11/2026 |
+| safebus-mobile-flutter | `feature/passenger-api-auth` | `bb1e127` | feat(passenger): add API client, registration and session for passenger-only app | - Single ApiClient (Bearer, timeouts, multipart, bytes) with backend errors | 28/11/2026 |
+| safebus-mobile-flutter | `feature/passenger-journey` | `2b24b7d` | feat(journey): start a journey by QR or manual code and recover it on reopen | - Mi viaje tab: scan the bus QR (mobile_scanner) or type the code, show | 28/11/2026 |
+| safebus-mobile-flutter | `feature/passenger-panic-request` | `c5c9ba9` | feat(panic-request): send security requests with offline Drift queue (US08) | Passengers can report an incident from an active journey (message + incident | 28/11/2026 |
+| safebus-mobile-flutter | `feature/passenger-auto-exit` | `09236ca` | feat(journey): end journey automatically when passenger leaves the bus (US24) | Pure Dart SeparationDetector (>100 m for 60 s, fresh and accurate samples, | 28/11/2026 |
+| safebus-mobile-flutter | `feature/passenger-auto-exit` | `13b32d4` | docs(readme): list panic_request and location modules in the architecture tree | — | 28/11/2026 |
+| safebus-mobile-flutter | `feature/passenger-outbox-owner` | `02bf621` | fix(panic-request): scope the offline outbox to the owning account | Each queued request now stores the account id (JWT sub). Listing, retrying | 28/11/2026 |
+| safebus-mobile-flutter | `feature/passenger-journey-owner` | `1f474e4` | fix(journey): scope active journey and pending end to the owning account | The active journey and the pending journey ends are stored per account (JWT | 28/11/2026 |
+| safebus-mobile-flutter | `feature/passenger-journey-owner` | `dfd426e` | docs(journey): drop obsolete account-switch limitation | — | 28/11/2026 |
+| safebus-mobile-flutter | `fix/bus-qr-format` | `5a53c7a` | fix(journey): send only the code from safebus://bus/{id}?code= bus QRs | The Supervisor app emits the bus QR as safebus://bus/{id}?code={credential} but | 28/11/2026 |
+| safebus-mobile-flutter | `feature/add-bus-alerts` | `93ac625` | feat: Alertas de bus y otros | — | 28/11/2026 |
+| safebus-mobile-flutter | `feature/add-bus-alerts` | `0db8d9b` | feat: alertas del bus e icono de la app | — | 28/11/2026 |
+| safebus-mobile-flutter | `fix/tests-after-bus-alerts` | `2d9c8b2` | fix(passenger): load alerts and requests only when their tab is opened | PassengerShell built all four tabs at once, so Mis solicitudes called | 29/11/2026 |
+| safebus-mobile-flutter | `chore/release-1.0.0` | `c01c350` | chore(release): bump version to 1.0.0+2 | — | 29/11/2026 |
+| safebus-mobile-flutter | `develop` | `2c227fc` | Merge pull request #1 from upc-pre-202620-1acc0238-4939-dreamteam/feature/flutter-driver-and-models | Feature/flutter driver and models | 23/11/2026 |
+| safebus-mobile-flutter | `develop` | `87ac403` | Merge pull request #2 from upc-pre-202620-1acc0238-4939-dreamteam/feature/flutter-qa-and-visual-polish | Feature/flutter qa and visual polish | 27/11/2026 |
+| safebus-mobile-flutter | `develop` | `67eeacf` | Merge pull request #3 from upc-pre-202620-1acc0238-4939-dreamteam/feature/passenger-api-auth | Feature/passenger api auth | 28/11/2026 |
+| safebus-mobile-flutter | `develop` | `7ed1b56` | Merge pull request #4 from upc-pre-202620-1acc0238-4939-dreamteam/feature/passenger-journey | Feature/passenger journey | 28/11/2026 |
+| safebus-mobile-flutter | `develop` | `93e7236` | Merge pull request #5 from upc-pre-202620-1acc0238-4939-dreamteam/feature/passenger-panic-request | Feature/passenger panic request | 28/11/2026 |
+| safebus-mobile-flutter | `develop` | `df011f7` | Merge pull request #6 from upc-pre-202620-1acc0238-4939-dreamteam/feature/passenger-auto-exit | Feature/passenger auto exit | 28/11/2026 |
+| safebus-mobile-flutter | `develop` | `a8cc78d` | Merge pull request #7 from upc-pre-202620-1acc0238-4939-dreamteam/feature/passenger-outbox-owner | Feature/passenger outbox owner | 28/11/2026 |
+| safebus-mobile-flutter | `develop` | `2271ea0` | Merge pull request #8 from upc-pre-202620-1acc0238-4939-dreamteam/feature/passenger-journey-owner | Feature/passenger journey owner | 28/11/2026 |
+| safebus-mobile-flutter | `develop` | `09e13fe` | Merge pull request #9 from upc-pre-202620-1acc0238-4939-dreamteam/fix/bus-qr-format | Fix/bus qr format | 28/11/2026 |
+| safebus-mobile-flutter | `develop` | `5a40e84` | Merge pull request #10 from upc-pre-202620-1acc0238-4939-dreamteam/fix/tests-after-bus-alerts | Fix/tests after bus alerts | 29/11/2026 |
+| safebus-mobile-flutter | `develop` | `e9a0dbb` | Merge pull request #11 from upc-pre-202620-1acc0238-4939-dreamteam/chore/release-1.0.0 | Chore/release 1.0.0 | 29/11/2026 |
+
+Además de los commits de la tabla, `develop` registra el commit `be81429`, con el que se fusionó `develop` en `feature/add-bus-alerts` antes de integrarla.
+
+##### Landing Page (safebus-landing)
+
+En la Landing Page se agregó la sección del video About-The-Product, se refinó el logo y su tamaño adaptable, se añadió un endpoint de verificación de estado del servidor con su prueba, navegación con desplazamiento suave y botón de regreso al inicio, y mejoras visuales con animaciones que respetan la preferencia de movimiento reducido del sistema. Entre el 28/10/2026 y el 29/11/2026 se integraron en `main` 13 commits sin merge, dos de ellos mediante Pull Requests.
+
+| PR | Rama de origen | Merge Commit Id | Commits | Contenido | Integrado el |
+|---|---|---|:---:|---|---|
+| #1 | `feature/landing-ux-improvements` | `3dc7ab5` | 3 | Desplazamiento suave, botón de regreso al inicio, plantilla de entorno y documentación | 23/11/2026 |
+| #2 | `feature/landing-healthcheck-api` | `50ff2d1` | 2 | Endpoint de verificación de estado y su prueba | 23/11/2026 |
+
+| Repository | Branch | Commit Id | Commit Message | Commit Message Body | Committed on |
+|------------|--------|-----------|----------------|---------------------|--------------|
+| safebus-landing | `main` | `e4ab11f` | feat: add-video-aboutproduct | — | 11/11/2026 |
+| safebus-landing | `main` | `cd84911` | fix(build): restore required landing page source modules | — | 11/11/2026 |
+| safebus-landing | `main` | `abb871a` | feat(brand): refine safebus logo and increase responsive sizing | — | 11/11/2026 |
+| safebus-landing | `main` | `6b00536` | feat(ui): polish landing visuals and accessible motion | — | 28/11/2026 |
+| safebus-landing | `main` | `a85b358` | test(ui): cover motion preferences and progressive enhancement | — | 28/11/2026 |
+| safebus-landing | `main` | `47116df` | feat(ui): animate hero scene and expand fast scroll reveals | — | 28/11/2026 |
+| safebus-landing | `main` | `703fa29` | test(ui): verify hero pause and bilingual animation controls | — | 28/11/2026 |
+| safebus-landing | `main` | `88dc061` | fix(ui): replay noticeable section reveals on every viewport entry | — | 28/11/2026 |
+| safebus-landing | `feature/landing-healthcheck-api` | `0eb73d7` | feat(api): add healthcheck endpoint for service monitoring | — | 23/11/2026 |
+| safebus-landing | `feature/landing-healthcheck-api` | `ed6818a` | test(api): verify healthcheck endpoint response and uptime status | — | 23/11/2026 |
+| safebus-landing | `feature/landing-ux-improvements` | `b8e5440` | feat(ui): add smooth scrolling and back-to-top navigation helper | — | 23/11/2026 |
+| safebus-landing | `feature/landing-ux-improvements` | `8da4352` | chore(config): provide environment template and expand gitignore | — | 23/11/2026 |
+| safebus-landing | `feature/landing-ux-improvements` | `637a052` | docs(landing): document healthcheck endpoint and environment variables in README | — | 23/11/2026 |
+| safebus-landing | `main` | `3dc7ab5` | Merge pull request #1 from upc-pre-202620-1acc0238-4939-dreamteam/feature/landing-ux-improvements | Feature/landing ux improvements | 23/11/2026 |
+| safebus-landing | `main` | `50ff2d1` | Merge pull request #2 from upc-pre-202620-1acc0238-4939-dreamteam/feature/landing-healthcheck-api | Feature/landing healthcheck api | 23/11/2026 |
+
+
+#### 4.4.3.5. Testing Suite Evidence for Sprint Review
+
+El Sprint se verificó con pruebas automatizadas en el repositorio de Web Services (`safebus-api`), escritas con JUnit 5 y Spring Boot Test. Las pruebas de capa REST usan `MockMvc` sobre una base H2 y, para el flujo de notificaciones, se levanta un servidor real y se consume el stream por HTTP. La ejecución completa se hizo con `./mvnw -B test` sobre una copia limpia de `develop` en el commit `8e4fe06` (merge del PR #18), según la marca de tiempo del log, el 11/11/2026.
 
 | Dato de la ejecución | Resultado |
 |---|---|
@@ -1291,22 +1578,99 @@ La cifra de 1302 corresponde a toda la suite del repositorio en ese commit, incl
 
 Las clases de la tabla suman 606 tests de los 1302 ejecutados; el resto corresponde a pruebas de Sprints anteriores o a clases del repositorio que la ventana no tocó.
 
-**Commits de tipo `test:` del Sprint (safebus-backend).**
+**Commits de tipo `test:` del Sprint (safebus-api).**
 
 |------------|--------|-----------|----------------|---------------------|--------------|
-| safebus-backend | `feature/safetycase-passenger-requests` | `bb568e5` | test(safetycase): cover window, late and attached requests over REST | — | 02/11/2026 |
-| safebus-backend | `feature/safetycase-passenger-requests` | `ab209be` | test(safetycase): cover concurrent passenger requests on one shift | — | 02/11/2026 |
-| safebus-backend | `feature/safetycase-approval` | `7c308e3` | test(safetycase): cover concurrent group decisions | — | 03/11/2026 |
-| safebus-backend | `feature/safetycase-approval` | `ed92c2b` | test(safetycase): cover driver emergencies and closed shifts with open groups | — | 03/11/2026 |
-| safebus-backend | `feature/safetycase-approval` | `5aed849` | test(safetycase): cover collecting and approved groups with driver panic and expiry | — | 03/11/2026 |
-| safebus-backend | `feature/passenger-views-and-exit` | `dc69879` | test(passenger): cover concurrent journey ends | — | 03/11/2026 |
-| safebus-backend | `feature/passenger-views-and-exit` | `de62788` | test(safetycase): verify requests and emergencies survive the end of a journey | — | 03/11/2026 |
-| safebus-backend | `feature/occupancy-count` | `940993e` | test(trip): cover concurrent occupancy events | — | 03/11/2026 |
-| safebus-backend | `feature/live-notifications` | `4d8c5a0` | test(notification): cover delivery time and recovery over a real server | — | 04/11/2026 |
+| safebus-api | `feature/safetycase-passenger-requests` | `bb568e5` | test(safetycase): cover window, late and attached requests over REST | — | 02/11/2026 |
+| safebus-api | `feature/safetycase-passenger-requests` | `ab209be` | test(safetycase): cover concurrent passenger requests on one shift | — | 02/11/2026 |
+| safebus-api | `feature/safetycase-approval` | `7c308e3` | test(safetycase): cover concurrent group decisions | — | 03/11/2026 |
+| safebus-api | `feature/safetycase-approval` | `ed92c2b` | test(safetycase): cover driver emergencies and closed shifts with open groups | — | 03/11/2026 |
+| safebus-api | `feature/safetycase-approval` | `5aed849` | test(safetycase): cover collecting and approved groups with driver panic and expiry | — | 03/11/2026 |
+| safebus-api | `feature/passenger-views-and-exit` | `dc69879` | test(passenger): cover concurrent journey ends | — | 03/11/2026 |
+| safebus-api | `feature/passenger-views-and-exit` | `de62788` | test(safetycase): verify requests and emergencies survive the end of a journey | — | 03/11/2026 |
+| safebus-api | `feature/occupancy-count` | `940993e` | test(trip): cover concurrent occupancy events | — | 03/11/2026 |
+| safebus-api | `feature/live-notifications` | `4d8c5a0` | test(notification): cover delivery time and recovery over a real server | — | 04/11/2026 |
 
 Son los 9 commits de tipo `test` entre el 28/10/2026 y el 10/11/2026; el resto de las pruebas de la tabla anterior se integró en los mismos commits `feat:` y `fix:` que el código que verifican.
 
-#### 4.2.3.6. Execution Evidence for Sprint Review
+##### Pruebas de las aplicaciones móviles y de la ampliación del Sprint
+
+En la ampliación del Sprint, los dos Pull Requests de los Web Services añadieron o modificaron pruebas junto con el código que verifican: `StartJourneyWriterTest` y `JourneyControllerTest` (identificador del bus y del turno), `StoredImageSchemaTest` (columna de imagen) y `RegisterPassengerIntegrityErrorTest` y `PassengerIntegrityErrorResponseTest` (errores de integridad en el registro).
+
+**Aplicación Android.** Las pruebas JVM usan JUnit; las pruebas Android usan Compose UI Test e, identificadas como de integración, se ejecutan contra un backend dev de pruebas en `http://10.0.2.2:8080` cuando se pasa el argumento `backend=true`. Según el README del repositorio, la suite tiene 67 pruebas JVM y 77 pruebas Android e integración; el conteo de anotaciones `@Test` en `develop` da 69 y 77, porque las dos pruebas de `DiagnosticsTest` se añadieron el 23/11/2026, después de esa cifra. La tabla lista las clases de prueba añadidas o modificadas entre el 28/10/2026 y el 29/11/2026, con el número de anotaciones `@Test` de cada una.
+
+| Tipo | Contexto | Clases de prueba (`@Test`) | Subtotal |
+|---|---|---|:---:|
+| Android | fleet | `FleetMappingTest` (2)<br>`FleetScreensTest` (11) | 13 |
+| Android | iam | `AccessScreenTest` (3) | 3 |
+| Android | prototipo (`com.safebus.driver`) | `DriverFlowTest` (7)<br>`RoleFlowsTest` (7) | 14 |
+| Android | raíz (flujos conectados) | `AccountScopeTest` (1)<br>`ApplicationConfigurationTest` (2)<br>`BackendIntegrationTest` (2)<br>`ConnectedLaunchTest` (2)<br>`ConnectedRoleFlowTest` (1)<br>`DeployedStaffFlowTest` (1)<br>`RemainingBackendIntegrationTest` (1)<br>`RemainingRoleFlowTest` (1)<br>`SpanishResourcesTest` (3) | 14 |
+| Android | safetycase | `PanicLocationTest` (1)<br>`SafetyMappingTest` (1)<br>`SafetyScreensTest` (1) | 3 |
+| Android | shared | `EncryptedStoreTest` (1)<br>`PendingSyncDeviceTest` (1)<br>`ContactScreenTest` (1)<br>`CoreComponentsTest` (1)<br>`DateTimeFieldTest` (4)<br>`LocalNetworkAccessTest` (2)<br>`MediaInputsTest` (1)<br>`ReportLayoutsTest` (6)<br>`ReportStyleTest` (3) | 20 |
+| Android | trip | `CountingMappingTest` (1)<br>`HttpCounterServiceTest` (1)<br>`CountingScreensTest` (4)<br>`TripScreenTest` (4) | 10 |
+| JVM | fleet | `RemoteFleetRepositoryTest` (1)<br>`BusQrTest` (1)<br>`FleetTest` (2)<br>`FleetViewModelTest` (2) | 6 |
+| JVM | iam | `RemoteAuthRepositoryTest` (5)<br>`SessionDtoTest` (2)<br>`DiagnosticsTest` (2)<br>`SessionTest` (2)<br>`SignInTest` (1)<br>`AuthViewModelTest` (2) | 14 |
+| JVM | raíz (flujos conectados) | `ModelStoreTest` (1) | 1 |
+| JVM | safetycase | `EventParserTest` (1)<br>`RemoteSafetyRepositoryTest` (2)<br>`SafetyCaseTest` (1)<br>`SafetyViewModelTest` (2) | 6 |
+| JVM | shared | `ApiClientTest` (4)<br>`DeviceAuthenticationTest` (1)<br>`DurableContactRepositoryTest` (1)<br>`LocalServerTest` (2)<br>`OutboxTest` (5)<br>`PendingSyncServiceTest` (1)<br>`StoreCipherTest` (2)<br>`DomainResultTest` (2)<br>`PhotoTest` (1)<br>`ServiceContactTest` (1)<br>`TrackingEngineTest` (2)<br>`FailureTextTest` (2)<br>`NavigationTest` (1)<br>`ServiceViewModelTest` (1)<br>`SyncViewModelTest` (1)<br>`TaskViewModelTest` (2) | 29 |
+| JVM | trip | `CounterFailureTest` (1)<br>`DurableCounterRepositoryTest` (1)<br>`RemoteCountingRepositoryTest` (1)<br>`RemoteTripRepositoryTest` (3)<br>`CountingTest` (1)<br>`TripTest` (2)<br>`CountingViewModelTest` (3)<br>`TripViewModelTest` (1) | 13 |
+
+Las clases de la tabla suman 69 pruebas JVM y 77 pruebas Android. Comandos de verificación, desde la raíz de `safebus-mobile`:
+
+```powershell
+./gradlew.bat test --console=plain
+./gradlew.bat lintDebug --console=plain
+./gradlew.bat connectedDebugAndroidTest '-Pandroid.testInstrumentationRunnerArguments.backend=true' --console=plain
+```
+
+| Dato de la ejecución (Android) | Resultado |
+|---|---|
+| Comando | `./gradlew.bat test` |
+| Commit evaluado | `874972a` (`develop`) |
+| Tests ejecutados | [completar con el reporte de Gradle] |
+| Fallos / Omitidos | [completar] |
+| Resultado de Gradle | [completar] |
+
+**Aplicación Flutter.** Las pruebas usan `flutter_test` con `MockClient`, `MemorySecureStore` y SQLite en memoria; no llaman al backend real. El repositorio tiene 20 archivos de prueba con 151 casos de prueba (`test` y `testWidgets`, contados en el código de `develop`):
+
+| Feature | Archivos de prueba (casos) | Historias verificadas | Autor del archivo |
+|---|---|---|---|
+| `core` | `api_client_test` (11)<br>`image_validator_test` (3) | US16, US08 | ORION-tech-c |
+| `auth` | `session_controller_test` (10)<br>`validators_test` (2) | US23, US16 | ORION-tech-c |
+| `journey` | `bus_qr_test` (9)<br>`journey_controller_test` (15)<br>`journey_owner_test` (10)<br>`journey_screen_test` (10) | US06, US17 | ORION-tech-c |
+| `journey` (fin automático) | `separation_detector_test` (15)<br>`auto_exit_test` (13) | US24 | ORION-tech-c |
+| `panic_request` | `panic_request_domain_test` (7)<br>`panic_request_controller_test` (11)<br>`panic_request_screen_test` (5)<br>`outbox_database_test` (4)<br>`outbox_owner_test` (8) | US08, US17 | ORION-tech-c |
+| `passenger` | `passenger_shell_test` (5) | US07, US09 (carga de las pestañas al abrirlas) | ORION-tech-c |
+| `driver` y `models` | `driver_shift_screen_test` (1)<br>`shift_test` (2)<br>`emergency_test` (3) | - | Valentino Espinoza |
+| App | `widget_test` (7) | - | mathias (creado); ampliado por Mathias Acuache |
+
+Las pantallas de Alertas del bus y Mis solicitudes no tienen todavía pruebas propias: su carga se verifica en `passenger_shell_test` y su funcionamiento contra el backend se comprobó en la ejecución de 4.4.3.6. Comandos de verificación, desde la raíz de `safebus-mobile-flutter`:
+
+```bash
+flutter analyze
+flutter test
+```
+
+**Commits de tipo `test:` de la ampliación del Sprint.** Son los 14 commits de tipo `test` de los repositorios de las aplicaciones y la Landing Page entre el 28/10/2026 y el 29/11/2026; el resto de las pruebas se integró en los mismos commits `feat:` y `fix:` que el código que verifican.
+
+| Repository | Branch | Commit Id | Commit Message | Committed on |
+|------------|--------|-----------|----------------|--------------|
+| safebus-mobile | `feature/mobile-core-api-integration` | `1956d17` | test(core): verify complete role lifecycle against the real backend | 10/11/2026 |
+| safebus-mobile | `feature/mobile-core-api-integration` | `a712fb5` | test(core): exercise connected role navigation through Compose screens | 10/11/2026 |
+| safebus-mobile | `feature/mobile-remaining-api-workflows` | `b1b5785` | test(core): exercise remaining API contracts against the real backend | 10/11/2026 |
+| safebus-mobile | `feature/mobile-remaining-api-workflows` | `17f50b0` | test(core): verify source management and count delivery through Compose | 10/11/2026 |
+| safebus-mobile | `feature/mobile-staff-calendar` | `13ec29f` | test(ui): cover calendar day changes through selection | 20/11/2026 |
+| safebus-mobile | `feature/railway-staff-verification` | `a43f21c` | test(mobile): verify staff calendar workflows against Railway | 20/11/2026 |
+| safebus-mobile | `feature/mobile-account-diagnostics` | `75af2d6` | test(iam): unit test system diagnostics formatting and status validation | 23/11/2026 |
+| safebus-mobile-flutter | `feature/flutter-driver-and-models` | `f6046e8` | test(models): add unit tests for Shift model and copyWith operations | 23/11/2026 |
+| safebus-mobile-flutter | `feature/flutter-driver-and-models` | `34e4115` | test(driver): add widget tests for DriverShiftScreen components and actions | 23/11/2026 |
+| safebus-mobile-flutter | `feature/flutter-driver-and-models` | `7fe5577` | test(models): add unit tests for EmergencyIncident model and priority attributes | 23/11/2026 |
+| safebus-mobile-flutter | `feature/flutter-qa-and-visual-polish` | `4f9d065` | test(passenger): add widget tests for PassengerPlaceholderScreen | 27/11/2026 |
+| safebus-landing | `main` | `a85b358` | test(ui): cover motion preferences and progressive enhancement | 28/11/2026 |
+| safebus-landing | `main` | `703fa29` | test(ui): verify hero pause and bilingual animation controls | 28/11/2026 |
+| safebus-landing | `feature/landing-healthcheck-api` | `ed6818a` | test(api): verify healthcheck endpoint response and uptime status | 23/11/2026 |
+
+#### 4.4.3.6. Execution Evidence for Sprint Review
 
 Los Web Services de este Sprint no tienen pantallas: su ejecución se demuestra desde Swagger UI (`/swagger-ui/index.html`), que permite enviar las solicitudes con un token Bearer, y desde el stream de eventos que recibe el supervisor. Al término del Sprint se puede recorrer de extremo a extremo el circuito de seguridad del pasajero: el pasajero envía solicitudes de pánico con evidencia, el sistema las agrupa y avisa a la empresa, el supervisor las revisa y decide, el pasajero consulta el resultado, y el aforo del bus llega desde un dispositivo de conteo hasta la vista de flota.
 
@@ -1316,9 +1680,9 @@ Los Web Services de este Sprint no tienen pantallas: su ejecución se demuestra 
 ./mvnw spring-boot:run -Dspring-boot.run.profiles=dev
 ```
 
-Para preparar esta sección se inició el servicio con ese perfil sobre una copia limpia de `develop` (commit `8e4fe06`): `GET /api/v1/health` respondió `{"status":"UP"}` y `GET /v3/api-docs` entregó la especificación OpenAPI con los endpoints descritos en 4.2.3.7.
+Para preparar esta sección se inició el servicio con ese perfil sobre una copia limpia de `develop` (commit `8e4fe06`): `GET /api/v1/health` respondió `{"status":"UP"}` y `GET /v3/api-docs` entregó la especificación OpenAPI con los endpoints descritos en 4.4.3.7.
 
-**Recorrido de ejecución.** La columna de resultado resume lo que verifican las pruebas automatizadas de 4.2.3.5 para cada paso; no corresponde a una ejecución manual del recorrido.
+**Recorrido de ejecución.** La columna de resultado resume lo que verifican las pruebas automatizadas de 4.4.3.5 para cada paso; no corresponde a una ejecución manual del recorrido.
 
 | # | Paso | Endpoint | Resultado esperado (según las pruebas) | Historia |
 |---|---|---|---|---|
@@ -1341,7 +1705,37 @@ Para preparar esta sección se inició el servicio con ese perfil sobre una copi
 
 **Eventos del stream de notificaciones.** El supervisor recibe dos eventos: `PassengerReviewRequired` cuando un grupo reúne el umbral y espera aprobación, y `EmergencyActivated` cuando se activa una emergencia (prioridad `CRITICAL` para la del conductor y `HIGH` para un grupo aprobado).
 
-#### 4.2.3.7. Services Documentation Evidence for Sprint Review
+##### Ejecución de las aplicaciones móviles
+
+**Aplicación Android.** Con el backend en ejecución (local con el perfil `dev`, o el despliegue de Railway), la aplicación se abre desde Android Studio sobre el módulo `app`, o se instala el APK de depuración. Para el emulador, la URL del backend local se indica al compilar:
+
+```powershell
+./gradlew.bat assembleDebug '-PsafebusApiUrl=http://10.0.2.2:8080'
+```
+
+Con los datos de ejemplo del perfil `dev`, el conductor inicia sesión con `drv-001`, activa su turno con la credencial `DEV-DRIVER-QR-001`, comparte su posición, puede declarar una emergencia y cierra el turno; el supervisor inicia sesión con `sup-001`, consulta la flota con su ubicación y aforo, revisa y aprueba o rechaza los grupos de solicitudes con su foto de evidencia, atiende y cierra emergencias, asigna turnos con calendario y reloj, y administra las fuentes de conteo del bus.
+
+**Aplicación Flutter.** La aplicación usa el backend de Railway por defecto; para el backend local desde el emulador se ejecuta con:
+
+```bash
+flutter run --dart-define=SAFEBUS_API_URL=http://10.0.2.2:8080
+```
+
+El recorrido de la ejecución, con una cuenta de pasajero y los datos de ejemplo del perfil `dev` (unidad `ABC-123` con el código `DEV-BUS-QR-001` y el turno del conductor activo), es el siguiente:
+
+| # | Paso | Endpoint | Resultado observado | Historia |
+|---|---|---|---|---|
+| 1 | El pasajero abre Mi viaje e ingresa el código de la unidad | `POST /api/v1/journeys` | Viaje en curso con la placa, la empresa validada, la ruta, el trayecto, el conductor y la hora de inicio | US06 |
+| 2 | Envía una solicitud de ayuda de seguridad con mensaje y foto | `POST /api/v1/passenger-requests` | Solicitud registrada: el reporte queda reuniendo solicitudes, con 1 de 3 pasajeros | US08 |
+| 3 | Abre Mis solicitudes | `GET /api/v1/passenger-requests/mine` | La solicitud aparece en Vigentes con el estado Agrupándose, la referencia del grupo y la barra de 1 de 3 pasajeros | US09 |
+| 4 | Abre el detalle de la solicitud | `GET /api/v1/passenger-requests/mine/{id}` y `.../photo` | Detalle con el estado, el mensaje del incidente y la foto de evidencia descargada | US09 |
+| 5 | Abre Alertas del bus | `GET /api/v1/vehicles/{busId}/safety-history` | Con un backend anterior al PR #20 (sin `busId` en el viaje), la pestaña informa que las alertas se mostrarán cuando el servicio entregue el identificador de la unidad; desde el PR #20 la respuesta del viaje incluye `busId`, con el que la pestaña consulta el historial público del bus | US07 |
+
+<img src="../docs/insights/sprint3-mobile/flutter-01-inicio-viaje.png" alt="Aplicación Flutter: inicio del viaje por QR o código manual" width="230"> <img src="../docs/insights/sprint3-mobile/flutter-02-viaje-activo.png" alt="Aplicación Flutter: viaje en curso en la unidad ABC-123" width="230"> <img src="../docs/insights/sprint3-mobile/flutter-03-solicitud-registrada.png" alt="Aplicación Flutter: solicitud de seguridad registrada, 1 de 3 pasajeros" width="230">
+
+<img src="../docs/insights/sprint3-mobile/flutter-04-mis-solicitudes.png" alt="Aplicación Flutter: Mis solicitudes con una solicitud agrupándose" width="230"> <img src="../docs/insights/sprint3-mobile/flutter-05-detalle-solicitud.png" alt="Aplicación Flutter: detalle de la solicitud con la foto de evidencia" width="230"> <img src="../docs/insights/sprint3-mobile/flutter-06-alertas-del-bus.png" alt="Aplicación Flutter: Alertas del bus con un backend sin el identificador de la unidad" width="230">
+
+#### 4.4.3.7. Services Documentation Evidence for Sprint Review
 
 La documentación de los Web Services se genera con springdoc-openapi a partir de las anotaciones de los controladores (`@Tag`, `@Operation`, `@ApiResponse`), igual que en el Sprint 1 (4.2.1.7). La tabla siguiente se obtuvo del documento `/v3/api-docs` de la versión del Sprint (commit `8e4fe06` de `develop`), con el servicio iniciado con el perfil `dev` y procesado con el script `openapi_table.py`, que se mantiene fuera de los repositorios. Solo incluye los endpoints añadidos o ampliados en este Sprint; los endpoints de Sprints anteriores se documentan en 4.2.1.7. Las rutas siguen la convención `/api/v1/<recurso-en-plural-kebab-case>` de la sección 4.1.3.
 
@@ -1581,7 +1975,7 @@ URL del repositorio de Web Services: https://github.com/upc-pre-202620-1acc0238-
 
 URL de la documentación desplegada: https://safebus-api-production-cb4d.up.railway.app/swagger-ui/index.html
 
-#### 4.2.3.8. Software Deployment Evidence for Sprint Review
+#### 4.4.3.8. Software Deployment Evidence for Sprint Review
 
 El despliegue del backend sigue el procedimiento de la sección 4.1.4: Railway construye la imagen desde el `Dockerfile` del repositorio de Web Services y la vuelve a desplegar en cada push a la rama enlazada, con una base de datos MySQL administrada. En este Sprint no cambiaron el `Dockerfile`, el `.dockerignore`, el `pom.xml` ni el perfil `prod`: entre el último commit anterior al Sprint (`155baa4`) y el merge del PR #18 (`8e4fe06`) el único archivo de configuración o de empaquetado que se modificó fue `application.properties`, con ocho propiedades nuevas. Todas tienen un valor por defecto en ese archivo, por lo que el servicio de Railway no necesita variables de entorno nuevas respecto de la tabla de 4.1.4.
 
@@ -1611,40 +2005,95 @@ Cualquiera de las propiedades nuevas puede sobrescribirse desde el servicio de R
 
 <img src="../docs/insights/sprint3-railway.png" alt="Deployment activo del servicio safebus-api en Railway" width="750">
 
-#### 4.2.3.9. Team Collaboration Insights during Sprint
+**Web Services: ampliación del Sprint.** Railway despliega el servicio en cada push a `develop` (sección 4.1.4). Los PR #20 y #21 se integraron en `develop` el 28/11/2026, por lo que el deployment que corresponde al cierre del Sprint es el del merge del PR #21 (`e2d83c3`). Ninguno de los dos cambió el `Dockerfile`, el `pom.xml` ni los archivos de `src/main/resources`, por lo que no se requieren variables de entorno nuevas. Con `spring.jpa.hibernate.ddl-auto=update`, Hibernate crea tablas y columnas nuevas pero no cambia el tipo de una columna existente: en una base de datos creada antes del PR #21, la columna de imagen debe ampliarse a `MEDIUMBLOB` manualmente para que se acepten fotos de más de 64 KB.
 
-Los datos de esta sección se calcularon con Git sobre los repositorios disponibles, para el periodo del Sprint (28/10/2026 a 10/11/2026, hora de Lima): `git shortlog -sne --no-merges --all` con el rango de fechas para los commits por autor, y el script `insights.py` (mantenido fuera de los repositorios) para los commits por semana del Sprint, con la semana 1 del 28/10 al 03/11 y la semana 2 del 04/11 al 10/11. Se cuentan los commits sin los de merge, por fecha de commit. Git registra commits, no esfuerzo ni revisiones: la cifra de cada integrante no mide por sí sola su aporte.
+**Aplicaciones móviles: Firebase App Distribution.** Las dos aplicaciones se distribuyen como APK firmado con una clave de release, subido manualmente desde la consola de Firebase App Distribution a un grupo de testers que recibe la invitación por correo; no se usa el SDK de Firebase en las aplicaciones. Los keystores, sus contraseñas y la configuración de Firebase no se versionan.
 
-**safebus-backend** (rama `develop`).
+| Dato | Aplicación Android | Aplicación Flutter |
+|---|---|---|
+| Identificador de la aplicación | `com.dreamteam.safebus` | `com.dreamteam.safebus.flutter` |
+| Versión | `0.1.1` (`versionCode` 1) | `1.0.0+2` (PR #11, `e9a0dbb`) |
+| Firma de release | `keystore.properties` en la raíz, a partir de `keystore.properties.example` (PR #2, `cd9c47c`); la compilación de release falla si falta | `android/keystore.properties`, a partir de `keystore.properties.example`; `flutter build apk --release` falla si falta, y nunca firma con la clave de depuración |
+| Comando de compilación | `./gradlew.bat assembleRelease '-PsafebusApiUrl=https://safebus-api-production-cb4d.up.railway.app'` | `flutter build apk --release --dart-define=SAFEBUS_API_URL=https://safebus-api-production-cb4d.up.railway.app` |
+| Archivo generado | `app/build/outputs/apk/release/app-release.apk` | `build/app/outputs/flutter-apk/app-release.apk` |
 
-| Autor (nombre en git) | Correo | Commits | Semana 1 | Semana 2 |
-|---|---|:---:|:---:|:---:|
-| ORION-tech-c | `asfernandezl.peru@gmail.com` | 54 | 46 | 8 |
-| **Total** | | **54** | **46** | **8** |
+**Procedimiento de distribución.**
 
-Los commits ocurrieron en tres días: 12 el 02/11/2026, 34 el 03/11/2026 y 8 el 04/11/2026; no hay commits el resto del periodo. Además, los cinco commits de merge de los Pull Requests #14 a #18 los registró GitHub con el correo `noreply` de la cuenta `ORION-tech-c`, y no se cuentan en la tabla.
+1. Generar el keystore de release una sola vez con `keytool -genkeypair` y guardarlo junto con sus contraseñas fuera del repositorio.
+2. Copiar `keystore.properties.example` a `keystore.properties` y completar la ruta del keystore, el alias y las contraseñas.
+3. Compilar el APK de release apuntando a la URL de Railway con el comando de la tabla.
+4. En la consola de Firebase, abrir **App Distribution**, elegir la aplicación registrada con su identificador y arrastrar el APK en **Versiones**.
+5. Agregar el grupo de testers, escribir las notas de la versión y pulsar **Distribuir**. Antes de cada nueva subida se incrementa la versión.
 
-**dreamteam-report** (rama `develop`, hasta el 10/11/2026).
+<img src="../docs/insights/firebase-android.png" alt="Versión de la aplicación Android en Firebase App Distribution" width="750">
 
-| Autor (nombre en git) | Correo | Commits | Semana 1 | Semana 2 |
-|---|---|:---:|:---:|:---:|
-| mathias | `mathiasarechaga62@gmail.com` | 3 | 0 | 3 |
-| Valentino Espinoza | `andre.espinoza.orrego@gmail.com` | 1 | 0 | 1 |
-| Mathias Acuache | `u202314898@upc.edu.pe` | 1 | 0 | 1 |
-| **Total** | | **5** | **0** | **5** |
+<img src="../docs/insights/firebase-flutter.png" alt="Versión de la aplicación Flutter en Firebase App Distribution" width="750">
 
-Los cinco commits son del 09/11/2026 (4) y del 10/11/2026 (1). Según sus mensajes, añaden el diseño de entrevistas, el segmento 3 de entrevistas, información de videos y de imágenes del producto, y más información del equipo. La tabla no incluye los commits de esta sección del informe, que se hicieron en una rama aparte y con fecha posterior al periodo.
+**Landing Page.** La Landing Page se publica en Render desde su repositorio (sección 4.1.4). La rama `main` incluye al 28/11/2026 el endpoint de verificación de estado, que permite comprobar que el sitio publicado responde, y las mejoras visuales del Sprint.
+
+#### 4.4.3.9. Team Collaboration Insights during Sprint
+
+Los datos de esta sección se calcularon con Git sobre los repositorios de producto y del informe, para el periodo del Sprint (28/10/2026 a 29/11/2026,): commits sin merge por autor y por semana del Sprint, por fecha de commit, en la rama de integración de cada repositorio (`develop`, o `main` en la Landing Page). Las semanas son: semana 1 del 28/10 al 03/11, semana 2 del 04/11 al 10/11, semana 3 del 11/11 al 17/11, semana 4 del 18/11 al 24/11 y semana 5 del 25/11 al 29/11. Git registra commits, no esfuerzo ni revisiones: la cifra de cada integrante no mide por sí sola su aporte.
+
+**safebus-api** (rama `develop`).
+
+| Autor (nombre en git) | Correo | Commits | Semana 1 | Semana 2 | Semana 3 | Semana 4 | Semana 5 |
+|---|---|:---:|:---:|:---:|:---:|:---:|:---:|
+| ORION-tech-c | `asfernandezl.peru@gmail.com` | 57 | 46 | 8 | 0 | 0 | 3 |
+| **Total** | | **57** | **46** | **8** | **0** | **0** | **3** |
+
+**safebus-mobile**, aplicación Android (rama `develop`).
+
+| Autor (nombre en git) | Correo | Commits | Semana 1 | Semana 2 | Semana 3 | Semana 4 | Semana 5 |
+|---|---|:---:|:---:|:---:|:---:|:---:|:---:|
+| leodev77 | `U202321020@upc.edu.pe` | 99 | 0 | 79 | 11 | 9 | 0 |
+| Valentino Espinoza | `andre.espinoza.orrego@gmail.com` | 8 | 0 | 0 | 0 | 8 | 0 |
+| ORION-tech-c | `asfernandezl.peru@gmail.com` | 3 | 0 | 0 | 0 | 3 | 0 |
+| mathias | `mathiasarechaga62@gmail.com` | 2 | 0 | 0 | 0 | 0 | 2 |
+| **Total** | | **112** | **0** | **79** | **11** | **20** | **2** |
+
+**safebus-mobile-flutter**, aplicación Flutter (rama `develop`).
+
+| Autor (nombre en git) | Correo | Commits | Semana 1 | Semana 2 | Semana 3 | Semana 4 | Semana 5 |
+|---|---|:---:|:---:|:---:|:---:|:---:|:---:|
+| ORION-tech-c | `asfernandezl.peru@gmail.com` | 11 | 0 | 0 | 0 | 0 | 11 |
+| Valentino Espinoza | `andre.espinoza.orrego@gmail.com` | 8 | 0 | 0 | 0 | 8 | 0 |
+| Mathias Acuache | `u202314898@upc.edu.pe` | 4 | 0 | 0 | 0 | 0 | 4 |
+| mathias | `mathiasarechaga62@gmail.com` | 3 | 0 | 1 | 0 | 0 | 5 |
+| **Total** | | **26** | **0** | **1** | **0** | **8** | **20** |
+
+**safebus-landing** (rama `main`).
+
+| Autor (nombre en git) | Correo | Commits | Semana 1 | Semana 2 | Semana 3 | Semana 4 | Semana 5 |
+|---|---|:---:|:---:|:---:|:---:|:---:|:---:|
+| leodev77 | `U202321020@upc.edu.pe` | 7 | 0 | 0 | 2 | 0 | 5 |
+| Valentino Espinoza | `andre.espinoza.orrego@gmail.com` | 5 | 0 | 0 | 0 | 5 | 0 |
+| mathias | `mathiasarechaga62@gmail.com` | 1 | 0 | 0 | 1 | 0 | 1 |
+| **Total** | | **13** | **0** | **0** | **3** | **5** | **6** |
+
+**dreamteam-report** (rama `develop`).
+
+| Autor (nombre en git) | Correo | Commits | Semana 1 | Semana 2 | Semana 3 | Semana 4 | Semana 5 |
+|---|---|:---:|:---:|:---:|:---:|:---:|:---:|
+| ORION-tech-c | `asfernandezl.peru@gmail.com` | 23 | 0 | 0 | 23 | 0 | 0 |
+| mathias | `mathiasarechaga62@gmail.com` | 5 | 0 | 3 | 2 |9| 3 |
+| leodev77 | `U202321020@upc.edu.pe` | 1 | 0 | 0 | 1 | 1 | 0 |
+| Valentino Espinoza | `andre.espinoza.orrego@gmail.com` | 1 | 0 | 1 | 0 | 10 | 1 |
+| Mathias Acuache | `u202314898@upc.edu.pe` | 1 | 0 | 1 | 6 | 0 | 0 |
+| **Total** | | **31** | **0** | **5** | **32** | **20** | **4** |
+
+Correspondencia de identidades de Git: `ORION-tech-c` es Fernández Linares, Alvaro Sebastian; `leodev77`, Delgado Arriola, Leonardo Sebastian; `Valentino Espinoza`, Espinoza Orrego, Valentino Andre; `Mathias Acuache`, Acuache Lucas, Mathias Joaquin; y `mathias`, Arechaga Saavedra, Mathias Augusto (usuario de GitHub `MathZell`). Los commits de merge de los Pull Requests no se cuentan en las tablas.
 
 ##### Análisis e Interpretación de los Datos de Colaboración
 
-1. **Distribución del trabajo.** En el repositorio de Web Services, los 54 commits de implementación y pruebas del Sprint provienen de una sola cuenta, `ORION-tech-c`, que corresponde a Fernández Linares, Alvaro Sebastian. La cuenta `leodev77` (correo `U202321020@upc.edu.pe`, integrante: Delgado Arriola, Leonardo Sebastian) no tiene commits en ese repositorio durante el periodo, aunque registra 17 commits en su historia anterior. Ningún otro integrante tiene commits en el repositorio de Web Services.
-2. **Frecuencia de trabajo.** El 85 % de los commits del backend (46 de 54) cae en la primera semana del Sprint, y todos en tres días, del 02 al 04/11/2026. Hay commits cuyos horarios de commit están a pocos minutos entre sí, por lo que la fecha de commit refleja cuándo se integró el trabajo y no cuánto tiempo tomó.
-3. **Flujo de trabajo GitFlow.** Todo el trabajo del periodo llegó a `develop` mediante cinco Pull Requests desde ramas `feature/`, con el mensaje de merge de GitHub; los commits de implementación no se hicieron directamente sobre `develop`.
-4. **Informe.** En el periodo, los commits del repositorio del informe provienen de tres cuentas distintas a la del backend y se concentran en las dos últimas fechas del Sprint.
+1. **Distribución del trabajo.** Cada repositorio de producto tiene un autor principal que coincide con el líder de su aspecto en 4.4.3.2: `ORION-tech-c` en los Web Services (57 de 57 commits), `leodev77` en la aplicación Android (99 de 112) y en la Landing Page (7 de 13). Las dos aplicaciones móviles reúnen a cuatro autores cada una, y los cinco integrantes tienen commits en las aplicaciones móviles o en la Landing Page durante el Sprint.
+2. **Frecuencia de trabajo.** El trabajo se concentró en pocos días por repositorio: 46 de los 57 commits del backend en la semana 1; 79 de los 112 commits de Android el 10/11/2026; y 13 de los 26 commits de Flutter entre el 28 y el 29/11/2026. La extensión del Sprint permitió que las semanas 4 y 5 concentren el trabajo de las aplicaciones móviles, la Landing Page y la distribución. Como en Sprints anteriores, la fecha de commit refleja cuándo se integró el trabajo y no cuánto tiempo tomó.
+3. **Flujo de trabajo GitFlow.** En los Web Services y en la aplicación Flutter todo el trabajo llegó a `develop` mediante Pull Requests desde ramas `feature/`, `fix/` o `chore/`, salvo la rama `feature/add-bus-alerts`, integrada por avance rápido. En la aplicación Android y en la Landing Page parte del trabajo se integró por avance rápido o directamente en la rama principal, sin Pull Request. Integrar todos los cambios mediante Pull Request dejaría registro de la revisión de cada aporte en los cuatro repositorios.
+4. **Informe.** Los commits del informe del periodo provienen de cinco cuentas y se concentran entre el 09 y el 11/11/2026. Los 23 commits de `ORION-tech-c` del 11/11/2026 corresponden a la redacción inicial de este Sprint 3, centrada en los Web Services; los 8 restantes añaden el diseño de entrevistas, el segmento 3 de entrevistas, la información de los videos y del equipo, y el student outcome. Los commits de la ampliación de esta sección a las aplicaciones móviles se registran al integrarla.
 
-## 4.3. Validation Interviews
+## 4.5. Validation Interviews
 
-### 4.3.1. Diseño de Entrevistas
+### 4.5.1. Diseño de Entrevistas
 
 ### Segmento 1: Operadores y Conductores de Transporte Público
 
@@ -1666,7 +2115,49 @@ Los cinco commits son del 09/11/2026 (4) y del 10/11/2026 (1). Según sus mensaj
 16. De todo lo que probó hoy (validación de turno con código QR, botón de emergencia silencioso en un toque, telemetría automática de ubicación y envío guardado sin conexión), ¿cuál herramienta considera que tendría el impacto más rápido para reducir los riesgos y situaciones de peligro en su ruta diaria?
 17. Si su empresa de transporte o consorcio implementara SafeBus de forma permanente en todas las unidades de su flota, ¿estaría dispuesto a utilizar la aplicación en cada una de sus jornadas diarias? ¿Qué cambio o mejora le sugeriría a SafeBus para que le brinde mayor ayuda y seguridad al conducir en su ruta?
 
+### Segmento 2: Supervisores
+
+1. ¿Cómo consultas actualmente qué conductores, buses y rutas están asignados?
+2. ¿Qué parte te resultó más sencilla y cuál más difícil?
+3. ¿Hubo algún término, campo o botón que no entendiste?
+4. ¿Cómo supiste que el turno quedó guardado?
+5. ¿Qué información te faltó para supervisar la operación?
+6. Del 1 al 5, ¿qué tan fácil fue completar las tareas? ¿Por qué?
+
+Durante la prueba, deje que intente resolver cada tarea antes de orientarlo. Registre si la completó sin ayuda, con ayuda o no pudo completarla, junto con sus comentarios. No necesita ingresar como Conductor ni activar un turno: esas acciones pertenecen al otro segmento.
+
+### Segmento 3: Pasajeros del Transporte Público
+
+1. ¿Qué tan claro y sencillo le resultó el proceso de registro con su DNI y fotografía de rostro en la pantalla de **Registro**, y qué fue lo primero que llamó su atención al ingresar a la pestaña principal de **Mi viaje**?
+2. Al abordar la unidad, ¿qué tan intuitivo le parece iniciar su recorrido mediante el escaneo del **código QR** del bus (o el ingreso manual del código) para verificar la placa, la empresa, la ruta y el conductor asignado?
+3. Durante el trayecto, en la pestaña **Alertas del bus**, ¿la presentación de los avisos vigentes de la ruta le resulta clara y útil para mantenerse informado sobre incidentes o desvíos sin generar alarma innecesaria?
+4. En el formulario de **Solicitar ayuda**, la aplicación le pide describir lo ocurrido y adjuntar una fotografía del incidente indicando expresamente que no utilice su foto de registro. ¿Le resulta evidente la diferencia entre la foto de identidad del registro y la foto de evidencia del incidente?
+5. Al enviar una solicitud de seguridad, la pantalla informa que su reporte aún no constituye una emergencia por sí solo, sino que se agrupa con solicitudes de otros pasajeros de la misma unidad. ¿Comprende cómo funciona este umbral de agrupación antes de que la empresa escale el caso a emergencia?
+6. En la pestaña **Mis solicitudes**, ¿las etiquetas y tarjetas de estado (**Agrupándose**, **En revisión**, **Emergencia activa**, **En atención** y **Cerrada**) le permiten identificar con claridad en qué etapa de evaluación o respuesta se encuentra su reporte?
+7. Al momento de descender del bus, ¿reconoce con facilidad cómo y cuándo finaliza su viaje en la aplicación (ya sea de forma automática mediante la ubicación GPS al alejarse de la unidad o presionando el botón **Finalizar viaje**)?
+8. De todo el flujo que probó hoy (verificación de unidad por QR, consulta de alertas del bus, solicitud de ayuda con evidencia y seguimiento de estados), ¿cuál funcionalidad considera más valiosa para sentirse seguro en sus desplazamientos diarios y qué mejora le sugeriría a SafeBus?
+
 Las sesiones contrastan la comprensión y uso de los flujos de seguridad por rol. Se emplean cuentas y datos de prueba autorizados para el registro y las imágenes; las grabaciones del informe no muestran DNI completos ni fotos privadas de otros participantes.
+
+| Segmento | Tareas a observar | Preguntas de validación |
+|---|---|---|
+| Pasajero | Registro con DNI y rostro, QR, consulta de alertas, envío de mensaje y foto, seguimiento y fin de viaje. | ¿Distingue foto de registro y evidencia? ¿Comprende que una solicitud individual no activa una emergencia? ¿Identifica espera de umbral, aprobación y atención? ¿Reconoce cuándo termina el viaje? |
+| Conductor | Activación directa y seguimiento de emergencia. | ¿Comprende que su alerta tiene prioridad y no necesita evidencia, otras solicitudes ni aprobación? ¿Distingue envío pendiente y emergencia recibida? |
+| Supervisor | Atención prioritaria y revisión de agrupaciones elegibles. | ¿Identifica qué emergencias ya están activas? ¿Puede revisar evidencia y aprobar/rechazar? ¿Distingue cierre de viaje de cierre de caso? |
+
+| Caso de aceptación | Resultado que debe verificarse |
+|---|---|
+| Registro incompleto o DNI repetido | No se crea una segunda cuenta ni una cuenta activa sin foto requerida. |
+| Uno o dos pasajeros; falta de mensaje/foto; reintento del mismo pasajero | No se habilita aprobación antes del umbral y un reintento no suma una persona. |
+| Tercer pasajero en cinco minutos | Se crea una sola revisión pendiente; la emergencia se activa solamente al aprobarla. |
+| Expiración, rechazo o solicitud offline tardía | No se genera una emergencia automática ni se arrastran contribuciones vencidas a otro grupo. |
+| Pánico del conductor con grupos de pasajeros pendientes | La emergencia Critical se activa directamente y recibe prioridad. |
+| Separación a 100 metros, breve, imprecisa o con datos antiguos | No se termina automáticamente el viaje. |
+| Más de 100 metros durante 60 segundos con muestras válidas | Se termina una vez, se detiene la ubicación y se conserva acceso a solicitudes propias. |
+| Salida del pasajero con una revisión pendiente | La evidencia y los aportes ya aceptados se conservan; no se cancela la revisión. |
+| Acceso a alertas del bus y evidencia ajena | Se ven solo resúmenes permitidos; el servidor impide acceso a DNI, rostros y evidencia de otro pasajero. |
+
+ Las sesiones contrastan la comprensión y uso de los flujos de seguridad por rol. Se emplean cuentas y datosde prueba autorizados para el registro y las imágenes; las grabaciones del informe no muestran DNI completos ni fotos privadas de otros participantes.
 
 | Segmento | Tareas a observar | Preguntas de validación |
 |---|---|---|
@@ -1688,7 +2179,245 @@ Las sesiones contrastan la comprensión y uso de los flujos de seguridad por rol
 
 Estos son criterios de la sesión de validación; sus resultados se registran al ejecutar las pruebas.
 
-### 4.3.2. Registro de Entrevistas
+### 4.5.2. Registro de Entrevistas
 
+#### Segmento 1: Operadores y Conductores de Transporte Público
 
-### 4.3.3. Evaluaciones según heurísticas
+##### Entrevista 1: Carlos Garcia
+
+| Campo | Detalle |
+| :--- | :--- |
+| **Entrevistado** | Carlos Garcia |
+| **Imagen** | ![Evidencia Entrevista 1 Carlos Garcia](../assets/CarIosG.png) |
+| **Edad** | 45 |
+| **Ocupación** | Conductor de transporte público |
+| **Link** | [Entrevista 1 Segmento 1](https://upcedupe-my.sharepoint.com/:v:/g/personal/u202410344_upc_edu_pe/IQBaEJgzHxbfRJH80Xyoaf39AXGQMfcEXHYby_HoqNwW6-0?e=455WMM&nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJTdHJlYW1XZWJBcHAiLCJyZWZlcnJhbFZpZXciOiJTaGFyZURpYWxvZy1MaW5rIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXcifX0%3D) |
+| **Resumen** | El entrevistado labora como conductor de transporte público en jornadas extensas (desde las 4:00 a. m. hasta la noche) y validó el flujo completo del rol conductor en SafeBus con credenciales de prueba. Indicó que el inicio de sesión es directo y que en **Mi turno** la tarjeta **Unidad asignada** permite identificar con claridad la placa, ruta, origen, destino y horario antes de salir. Completó sin dificultades el flujo de **Abrir lector QR** y **Validar QR e iniciar turno**, comprendiendo cómo esta verificación protege su responsabilidad frente a choferes no autorizados. Asimismo, valoró positivamente el panel **Ubicación durante el recorrido** como respaldo en zonas rojas y paraderos finales. Al probar el botón rojo **Emergencia**, destacó su accesibilidad con el pulgar, la activación en un solo toque sin formularios ni fotos, su respuesta completamente silenciosa ante agresores y el guardado local ante falta de señal. En **Mis alertas** identificó los filtros **En curso** y **Finalizadas**, verificó que **Cerrar turno** detiene el rastreo de ubicación y aprobó el soporte de Modo Oscuro para conducción nocturna. Como oportunidad de mejora, señaló que etiquetas de estado como `ACTIVE` o `CRITICAL` deberían mostrarse íntegramente en español y sugirió evaluar un botón físico Bluetooth en el timón para emergencias en movimiento. |
+
+##### Entrevista 2: Miguel Torres
+
+| Campo | Detalle |
+| :--- | :--- |
+| **Entrevistado** | Miguel Torres |
+| **Imagen** | ![Evidencia Entrevista 2 Miguel Torres](../assets/MigueIT.png) |
+| **Edad** | 42 |
+| **Ocupación** | Conductor de transporte público |
+| **Link** | [Entrevista 2 Segmento 1](https://upcedupe-my.sharepoint.com/:v:/g/personal/u202410344_upc_edu_pe/IQC9FCvjAeQ1RZ8q5zTOY0kYAV6r-v6TR54tpsqDX0SajP4?nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJTdHJlYW1XZWJBcHAiLCJyZWZlcnJhbFZpZXciOiJTaGFyZURpYWxvZy1MaW5rIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXcifX0%3D&e=m4Csyo) |
+| **Resumen** | El entrevistado cuenta con diez años de experiencia en transporte público y evaluó el flujo del conductor destacando la rapidez del acceso corporativo y la limpieza visual de **Mi turno**. Identificó de inmediato los datos de **Unidad asignada**, completó la validación mediante **Abrir lector QR** y **Validar QR e iniciar turno**, y confirmó que vincular la credencial QR evita confusiones de responsabilidad sobre el bus. En **Ubicación durante el recorrido** revisó el aviso de seguimiento activo junto con la hora de la última captura, valorando no depender de llamadas ni mensajes para reportar su posición. Al presionar **Emergencia**, confirmó que la prioridad directa hacia la central, la ausencia de formularios, el funcionamiento silencioso en asaltos nocturnos y la retención sin conexión le transmiten seguridad real en ruta. En **Mis alertas** comprendió el seguimiento entre **En curso** y **Finalizadas**, y resaltó especialmente el diálogo de **Cerrar turno** por confirmar de forma explícita que se detiene el envío de ubicación al terminar la jornada, condición clave para su privacidad. Como oportunidad de mejora, propuso incorporar un interruptor manual dentro de la propia aplicación para activar el Modo Oscuro sin depender de la configuración del teléfono. |
+
+##### Entrevista 3: Jorge Mendoza
+
+| Campo | Detalle |
+| :--- | :--- |
+| **Entrevistado** | Jorge Mendoza |
+| **Imagen** | ![Evidencia Entrevista 3 Jorge Mendoza](../assets/JorgeM.jpg) |
+| **Edad** | 38 |
+| **Ocupación** | Conductor de transporte público |
+| **Link** | [Entrevista 3 Segmento 1](https://upcedupe-my.sharepoint.com/:v:/g/personal/u202410344_upc_edu_pe/IQCJ7QGQFwHHS6czQP1QifvmAcNbuQJvgnRZ3tG5wtZ9dgM?nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJTdHJlYW1XZWJBcHAiLCJyZWZlcnJhbFZpZXciOiJTaGFyZURpYWxvZy1MaW5rIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXcifX0%3D&e=h6NBLh) |
+| **Resumen** | El entrevistado se desempeña como conductor urbano y validó la aplicación señalando que la pantalla inicial de **Mi turno** y la tarjeta **Unidad asignada** comunican de forma directa el vehículo, la ruta y el horario programado. Ejecutó el paso a paso de **Abrir lector QR** hasta **Validar QR e iniciar turno**, habilitó los permisos desde **Permitir ubicación** y comprobó el estado de seguimiento activo en pantalla. Evaluó el botón rojo **Emergencia**, destacando la rapidez de activación en un solo toque, la discreción al no emitir sonidos ni vibraciones que lo delaten y la visibilidad del aviso de envío pendiente cuando se pierde conexión a internet. Asimismo, recorrió sin inconvenientes la pestaña **Mis alertas** con sus filtros **En curso** y **Finalizadas**, validó el cierre ordenado mediante **Cerrar turno** y consideró adecuados el tamaño amplio de los botones y el contraste visual para manejar al amanecer y al anochecer. Como oportunidad de mejora, sugirió traducir al español todas las etiquetas de estado de los casos y añadir un breve tutorial introductorio la primera vez que el conductor inicia sesión. |
+
+#### Segmento 2: Supervisores
+
+##### Entrevista 4: Carlos Blancas
+
+| Campo | Detalle |
+| :--- | :--- |
+| **Entrevistado** | Carlos Blancas |
+| **Imagen** | ![Evidencia Entrevista 1 - Segmento 2 Carlos Blancas](../assets/ValidationCarlosBlancas.png) |
+| **Edad** | 22 |
+| **Ocupación** | Supervisor de empresa de transportes publicos |
+| **Link** | [Entrevista 1 Segmento 2](https://upcedupe-my.sharepoint.com/:v:/g/personal/u202321020_upc_edu_pe/IQBZcF356bhvRaX_wjal_wAhAbLDdB6bfMdN7JUBAe9RgCs?e=XXmZPC&nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJTdHJlYW1XZWJBcHAiLCJyZWZlcnJhbFZpZXciOiJTaGFyZURpYWxvZy1MaW5rIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXcifX0%3D)|
+| **Resumen** | Durante la evaluación de usabilidad de SafeBus desde el rol de Supervisor, la primera entrevista se realizó con Carlos Blancas en un tiempo aproximado de 9 minutos. Al inicio, comentó que el control habitual de conductores, buses y rutas suele llevarse mediante hojas de cálculo en Excel y mensajes por grupos de WhatsApp, lo cual genera desorden cuando ocurren cambios de última hora. A lo largo del recorrido por la aplicación, Carlos completó sin ayuda el inicio de sesión, reconociendo de inmediato su panel de Supervisor, así como la consulta de la flota, donde ubicó el bus de prueba y comprendió los datos de ubicación y aforo, sugiriendo además visualizar el estado de mantenimiento del vehículo. Al momento de asignar un turno, solicitó una breve aclaración para confirmar si el identificador del conductor correspondía a su DNI o a un código interno del sistema, tras lo cual ingresó los tres identificadores, configuró la fecha y hora mediante el calendario y el reloj sin dificultad y verificó el guardado gracias a la notificación del servidor y la aparición inmediata del registro en el listado. Asimismo, comprendió el propósito de las secciones de Revisiones y Emergencias, señalando que para decidir sobre una solicitud necesitaría ver el motivo detallado y evidencia adjunta, mientras que ante una emergencia diferenciaría los casos pendientes, atendidos y cerrados para contactar al conductor y reasignar otro bus si fuese necesario. Finalmente, calificó la facilidad de uso con un 4 sobre 5, destacando que lo más sencillo fue ingresar y revisar la flota, mientras que lo más difícil fue digitar identificadores numéricos en lugar de contar con selectores por nombre o placa y alertas de cruce de horarios.   |
+
+##### Entrevista 5: Eduardo Velasquez
+
+| Campo | Detalle |
+| :--- | :--- |
+| **Entrevistado** | Eduardo Velasquez |
+| **Imagen** | ![Evidencia Entrevista 2 - Segmento 2 Eduardo Velasquez](../assets/ValidationEduardoVelasquez.png) |
+| **Edad** | 23 |
+| **Ocupación** | Supervisor de empresa de transportes publicos |
+| **Link** | [Entrevista 2 Segmento 2](https://upcedupe-my.sharepoint.com/:v:/g/personal/u202321020_upc_edu_pe/IQBZcF356bhvRaX_wjal_wAhAbLDdB6bfMdN7JUBAe9RgCs?e=XXmZPC&nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJTdHJlYW1XZWJBcHAiLCJyZWZlcnJhbFZpZXciOiJTaGFyZURpYWxvZy1MaW5rIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXcifX0%3D) |
+| **Resumen** | La segunda entrevista se llevó a cabo con Eduardo Velasquez durante 10 minutos, quien explicó que en operaciones tradicionales la consulta de asignaciones depende de cronogramas semanales enviados por chat o de llamadas directas al encargado de despacho. Dentro de SafeBus, Eduardo ingresó rápidamente con la cuenta de Supervisor y distinguió sin ayuda los identificadores numéricos de prueba frente a sus credenciales de acceso, aunque mencionó que en la práctica sería poco práctico recordar esos códigos de memoria. Requirió una orientación mínima al inicio para encontrar el buscador de flota fuera de la vista principal y para confirmar el formato horario de 12 o 24 horas y el paso final de guardado al programar el turno, tras lo cual reconoció sin problemas la confirmación en pantalla. Respecto a Revisiones y Emergencias, entendió la finalidad de ambos apartados, indicando que para evaluar solicitudes necesitaría visualizar la hora exacta del reporte junto con el turno asociado al conductor, y que ante una emergencia filtraría primero los casos pendientes para atenderlos por prioridad y actualizar su estado una vez resueltos. Al cierre, otorgó una puntuación de 4 sobre 5, señalando que revisar solicitudes y emergencias fue lo más sencillo, mientras que ubicar inicialmente el buscador de flota y asegurar el formato horario representó mayor dificultad, por lo que recomendó incorporar indicadores visuales de disponibilidad en tiempo real, como etiquetas de "Disponible" o "En ruta", y dar mayor jerarquía visual al botón de confirmación. |
+
+##### Entrevista 6: Elverth Vasquez
+
+| Campo | Detalle |
+| :--- | :--- |
+| **Entrevistado** | Elverth Vasquez |
+| **Imagen** | <img src="../assets/EntrevistaElverthVasquez.png" alt="Entrevista a Elverth Vasquez"  height="250"/> |
+| **Edad** | 25 |
+| **Ocupación** | Supervisor de empresa de transportes publicos |
+| **Link** | [Entrevista 3 Segmento 2](https://upcedupe-my.sharepoint.com/:v:/g/personal/u202321020_upc_edu_pe/IQBZcF356bhvRaX_wjal_wAhAbLDdB6bfMdN7JUBAe9RgCs?e=XXmZPC&nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJTdHJlYW1XZWJBcHAiLCJyZWZlcnJhbFZpZXciOiJTaGFyZURpYWxvZy1MaW5rIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXcifX0%3D) |
+| **Resumen** | La tercera entrevista se realizó con Elverth Vasquez en una sesión de 8 minutos bajo el rol de Supervisor. Al responder la pregunta inicial, explicó que actualmente la asignación de conductores, buses y rutas suele consultarse mediante partes diarios impresos o tablas compartidas en Excel, complementadas con llamadas telefónicas cuando surge algún retraso en la operación. Durante el recorrido por SafeBus, Elverth completó todas las tareas sin necesidad de ayuda, comenzando por el inicio de sesión, donde identificó de inmediato su perfil de Supervisor y los módulos disponibles, y continuando con la consulta de la flota, donde ubicó el bus de prueba y comprendió sin dificultad su ubicación y aforo disponible, aunque comentó que mostrar la ruta asignada directamente en la vista del vehículo agilizaría la revisión. Al momento de asignar un turno, distinguió correctamente los identificadores numéricos del conductor, el bus y la ruta frente a sus credenciales de acceso, y configuró la fecha y hora de inicio y fin utilizando el calendario y el reloj de forma autónoma, verificando la zona horaria antes de guardar y reconociendo el registro exitoso tanto por el mensaje de confirmación del servidor como por la actualización inmediata en la lista de turnos. Posteriormente, ingresó a Revisiones y comprendió que la sección permite evaluar solicitudes operativas, señalando que para tomar una decisión necesitaría visualizar el motivo detallado de la petición, el turno afectado y la disponibilidad de personal de respaldo, mientras que en el apartado de Emergencias diferenció con claridad los casos pendientes, atendidos y cerrados, indicando que ante una alerta pendiente su protocolo sería comunicarse de inmediato con el conductor, gestionar el apoyo necesario y actualizar el estado conforme avance la atención. En las preguntas finales, señaló que lo más sencillo fue iniciar sesión, consultar el aforo de la flota y revisar emergencias, mientras que lo más tedioso fue digitar manualmente los identificadores numéricos al crear el turno, aunque no encontró ningún botón o término incomprensible más allá de sugerir etiquetas más descriptivas en los campos de ID para evitar confusiones con el DNI o la placa; finalmente, indicó que le gustaría contar con alertas automáticas ante cruces de horarios y calificó la facilidad de uso con un 5 sobre 5, destacando que la interfaz es directa, ordenada y fácil de recorrer desde el primer uso. |
+
+#### Segmento 3: Pasajeros del Transporte Público
+
+##### Entrevista 7: Bruno Elescano
+
+| Campo | Detalle |
+| :--- | :--- |
+| **Entrevistado** | Bruno Elescano |
+| **Imagen** | ![Evidencia Entrevista 1 Segmento 3](../assets/interview-validation-seg3.png) |
+| **Edad** | 20 |
+| **Ocupación** | Estudiante y  Trabajo mall |
+| **Link** | [Entrevista 1 Segmento 3](https://upcedupe-my.sharepoint.com/:v:/g/personal/u202314898_upc_edu_pe/IQB4ywRrjYAqRKxEaCHaV3lwAXIuJMJYvBcwoNCLI9Wl2y0?nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJPbmVEcml2ZUZvckJ1c2luZXNzIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXciLCJyZWZlcnJhbFZpZXciOiJNeUZpbGVzTGlua0NvcHkifX0&e=e4xwv4) |
+| **Resumen** | El entrevistado utiliza el transporte público de manera habitual y validó el flujo del rol pasajero en SafeBus con una cuenta de prueba. Indicó que el registro con DNI y fotografía de rostro resulta directo, y que escanear el código QR de la unidad en **Mi viaje** (o ingresar el código manualmente ante reflejos o movimiento) le permite confirmar con claridad la placa, empresa, ruta y conductor asignado. Asimismo, distinguió correctamente entre la foto de identidad del registro y la foto de evidencia solicitada en **Solicitar ayuda**, y comprendió que una solicitud individual no activa de inmediato una emergencia general, sino que se agrupa con otros reportes de la misma unidad hasta alcanzar el umbral antes de escalar. En **Alertas del bus** y **Mis solicitudes** identificó con facilidad la progresión de estados (*Agrupándose*, *En revisión*, *Emergencia activa*, *En atención* y *Cerrada*), y reconoció que el viaje finaliza automáticamente mediante GPS al alejarse del bus o manualmente con el botón **Finalizar viaje**. Como oportunidad de mejora, señaló que en situaciones de riesgo real dentro de una unidad llena redactar una descripción o tomar una foto puede ser poco discreto, por lo que valoraría opciones de reporte aún más ágiles. *(Nota: en la grabación audiovisual se registró únicamente la pista de audio del entrevistador; las respuestas fueron documentadas inmediatamente al finalizar la sesión).* |
+
+### 4.5.3. Evaluaciones según heurísticas
+
+**UX Heuristics & Principles Evaluation**  
+**Usability – Inclusive Design – Information Architecture**
+
+* **CARRERA:** Ingeniería de Software
+* **CURSO:** 1ACC0238 Aplicaciones para Dispositivos Móviles
+* **NRC:** 4939
+* **PROFESORES:** Quevedo Velasco, David Gerardo
+* **AUDITOR:** DreamTeam (u202314898 — Acuache Lucas, Mathias Joaquin; u202320699 — Arechaga Saavedra, Mathias Augusto; u202321020 — Delgado Arriola, Leonardo Sebastián; u202410344 — Espinoza Orrego, Valentino Andre; u202414928 — Fernández Linares, Alvaro Sebastian)
+* **CLIENTE(S):** Participantes de las sesiones de validación de SafeBus — Segmento 1: Carlos Garcia, Miguel Torres y Jorge Mendoza; Segmento 2: Carlos Blancas, Eduardo Velasquez y Elverth Vasquez; Segmento 3: Bruno Elescano
+
+**SITE o APP A EVALUAR:**  
+SafeBus (Aplicación móvil nativa Android / multiplataforma Flutter y Landing Page)
+
+**TAREAS A EVALUAR:**  
+El alcance de esta evaluación incluye la revisión de usabilidad, diseño inclusivo y arquitectura de la información de las siguientes tareas ejecutadas durante las entrevistas de validación:
+
+1. Inicio de sesión por rol y validación de turno del conductor mediante código QR (User Flow 1: US16, US01, US02).
+2. Activación inmediata y silenciosa de emergencia crítica, envío fuera de línea, consulta en **Mis alertas** y cierre formal de turno (User Flow 2: US04, US05, US18).
+3. Consulta de flota en vivo, revisión de aforo, atención de emergencias/revisiones y asignación de turnos por el supervisor (User Flows 7, 8 y 9: US10, US11, US13).
+4. Registro de pasajero, escaneo de QR del bus, envío de solicitud con evidencia fotográfica, seguimiento de umbral y finalización de viaje (User Flows 3, 4, 5 y 6: US23, US06, US07, US08, US24).
+
+No están incluidas en esta versión de la evaluación las siguientes tareas:
+
+1. Integración con botones físicos de pánico externos vía Bluetooth en cabina.
+2. Despacho automático directo hacia centrales externas de la Policía Nacional del Perú (105) o Serenazgo.
+3. Generación de reportes históricos mensuales de siniestralidad y gestión de mantenimiento vehicular.
+
+**ESCALA DE SEVERIDAD:**  
+Los problemas identificados en las sesiones de validación se puntúan tomando en cuenta la siguiente escala de severidad:
+
+| Nivel | Descripción |
+| :---: | :--- |
+| **1** | **Problema superficial:** Puede ser fácilmente superado por el usuario u ocurre con muy poca frecuencia. No necesita ser corregido a no ser que exista disponibilidad de tiempo. |
+| **2** | **Problema menor:** Puede ocurrir con un poco más de frecuencia o resulta ligeramente difícil de superar para el usuario. Se le debe asignar una prioridad baja para resolverlo de cara a la siguiente entrega. |
+| **3** | **Problema mayor:** Ocurre frecuentemente o los usuarios no son capaces de resolverlo por sí solos. Es importante corregirlo y se le debe asignar una prioridad alta. |
+| **4** | **Problema muy grave:** Un error de gran impacto que impide al usuario continuar con el uso de la aplicación. Es imperativo corregirlo antes del lanzamiento. |
+
+**TABLA RESUMEN:**
+
+| # | Problema | Escala de severidad | Heurística / Principio violado |
+| :---: | :--- | :---: | :--- |
+| **1** | Etiquetas técnicas de estado y prioridad (`ACTIVE`, `CRITICAL`, `IN_PROGRESS`, `CLOSED`) visibles en inglés cuando la interfaz está configurada en español. | 2 | Usability: Consistencia y estándares / Inclusive Design: Provide comparable experience |
+| **2** | Ingreso manual de identificadores numéricos en **Assign shift** sin selectores por nombre o placa ni advertencia temprana ante cruces de horario. | 3 | Usability: Reconocer antes que recordar / Prevención de errores |
+| **3** | Dificultad inicial para localizar el buscador de flota fuera de la vista principal y ambigüedad en el selector de formato horario y botón final de confirmación. | 2 | Information Architecture: Is it findable? / Usability: Visibilidad del estado del sistema |
+| **4** | Ausencia de información contextual inmediata (ruta asignada en la vista del bus, hora exacta/turno en **Revisiones** y etiquetas de disponibilidad en **Flota**). | 2 | Usability: Flexibilidad y eficiencia de uso / Information Architecture: Is it usable? |
+| **5** | Fricción y falta de discreción al exigir descripción escrita y captura fotográfica obligatoria en **Solicitar ayuda** dentro de unidades con alta ocupación. | 3 | Usability: Flexibilidad y eficiencia de uso / Inclusive Design: Consider situation |
+| **6** | Ausencia de un interruptor manual de Modo Oscuro (*Dark Mode*) dentro de la aplicación y falta de una guía rápida inicial en el primer acceso del conductor. | 1 | Usability: Control y libertad del usuario / Ayuda y documentación |
+
+---
+
+**DESCRIPCIÓN DE PROBLEMAS:**
+
+**PROBLEMA #1: Etiquetas técnicas de estado y prioridad mostradas en inglés dentro de la interfaz en español**
+
+* **Severidad:** 2
+* **Heurística / Principio violado:** Usability — Consistencia y estándares / Inclusive Design — Provide comparable experience
+* **Flujo afectado:** User Flow 2 — Activación de emergencia y seguimiento en **Mis alertas** (US04)
+
+<div align="center">
+  <img src="../docs/ux-ui-mobile-design/userflow/Userflow2.png" alt="Flujo de emergencia del conductor y estados de alerta" width="600"/>
+</div>
+
+* **Problema:**  
+  Durante las sesiones de validación con los conductores (Carlos Garcia y Jorge Mendoza), cuando la aplicación estaba configurada en español latinoamericano (`es`), los chips de estado y prioridad en las tarjetas de **Mi turno** y **Mis alertas** mostraron los valores literales del dominio en inglés (`ACTIVE`, `CRITICAL`, `IN_PROGRESS`, `CLOSED`). Esto rompe la consistencia idiomática de la interfaz y ralentiza la interpretación rápida en usuarios no familiarizados con términos técnicos en inglés.
+* **Recomendación:**  
+  Mapear todas las enumeraciones de estado y prioridad a recursos localizados en `strings.xml` (`values-es`), asegurando que las tarjetas presenten etiquetas equivalentes en español (*Activo*, *Crítica*, *En atención*, *Cerrada*) cuando el usuario seleccione dicho idioma.
+
+---
+
+**PROBLEMA #2: Ingreso manual de identificadores numéricos y ausencia de validación preventiva en la asignación de turnos**
+
+* **Severidad:** 3
+* **Heurística / Principio violado:** Usability — Reconocer antes que recordar / Prevención de errores
+* **Flujo afectado:** Flujo de asignación de turno en **Asignaciones** (US13)
+
+<div align="center">
+  <img src="../docs/ux-ui-mobile-design/userflow/Userflow7.png" alt="Flujo de gestión y asignación operativa del supervisor" width="600"/>
+</div>
+
+* **Problema:**  
+  En las tres entrevistas del segmento de Supervisores (Carlos Blancas, Eduardo Velasquez y Elverth Vasquez), los participantes señalaron fricción al programar un turno en **Assign shift**, debido a que el formulario solicita digitar manualmente los identificadores numéricos del conductor, bus y ruta. Esto provocó dudas iniciales sobre si ingresar el DNI o el código interno, obligó a recordar códigos numéricos de memoria y recién notificó los cruces de horario en el paso final al guardar en el servidor.
+* **Recomendación:**  
+  Sustituir los campos de texto numérico libre por selectores desplegables con autocompletado que muestren nombres y placas legibles (por ejemplo, *"Carlos Garcia — ABC-126 — Ruta 107"*), incorporando una validación anticipada en el paso de horario que advierta sobre solapamientos antes de llegar al paso de confirmación.
+
+---
+
+**PROBLEMA #3: Baja visibilidad inicial del buscador de flota y ambigüedad en el formato horario al programar turnos**
+
+* **Severidad:** 2
+* **Heurística / Principio violado:** Information Architecture — Is it findable? / Usability — Visibilidad del estado del sistema
+* **Flujo afectado:** User Flow 7 — Monitoreo de flota (US11) y programación de turnos (US13)
+
+<div align="center">
+  <img src="../docs/ux-ui-mobile-design/mockups-mobile/US11 · Flota en lista.png" alt="Vista de lista de flota del supervisor" width="260"/>
+</div>
+
+* **Problema:**  
+  Durante la validación con supervisores (Eduardo Velasquez), se evidenció dificultad inicial para ubicar el buscador de vehículos dentro de la vista de **Flota**, así como incertidumbre momentánea para confirmar si el selector horario operaba en formato de 12 o 24 horas y para distinguir con claridad el botón final de guardado frente a la acción secundaria de retroceso.
+* **Recomendación:**  
+  Anclar la barra de búsqueda en la cabecera fija de la vista **Flota**, mostrar de forma explícita el indicador AM/PM (o estándar de 24 horas) en el resumen previo de la asignación y reforzar el contraste visual del botón primario **Guardar en el servidor** en el paso final.
+
+---
+
+**PROBLEMA #4: Falta de contexto inmediato en tarjetas de Flota y Revisiones**
+
+* **Severidad:** 2
+* **Heurística / Principio violado:** Usability — Flexibilidad y eficiencia de uso / Information Architecture — Is it usable?
+* **Flujo afectado:** User Flows 7 y 9 — Consulta de flota y revisión de agrupaciones de pasajeros (US10, US11)
+
+<div align="center">
+  <img src="../docs/ux-ui-mobile-design/mockups-mobile/US10 · Revisar grupo.png" alt="Vista de revisión de agrupación de solicitudes" width="260"/>
+</div>
+
+* **Problema:**  
+  Los entrevistados del segmento de Supervisores señalaron que, al auditar la flota o evaluar una solicitud agrupada de pasajeros, necesitan consultar información adicional antes de tomar una decisión operativa: visualizar directamente la ruta asignada y etiquetas de disponibilidad (*Disponible* / *En ruta*) en la vista de cada unidad, así como la hora exacta del reporte y el turno vinculado dentro del detalle de **Revisiones**.
+* **Recomendación:**  
+  Incorporar en las tarjetas de **Flota** una insignia de estado operativo (*En ruta* / *Disponible*) junto al nombre de la ruta activa, y añadir en las tarjetas de **Revisiones** la marca horaria exacta y la referencia del turno en curso.
+
+---
+
+**PROBLEMA #5: Fricción y baja discreción al redactar descripción y capturar foto en unidades con alta ocupación**
+
+* **Severidad:** 3
+* **Heurística / Principio violado:** Usability — Flexibilidad y eficiencia de uso / Inclusive Design — Consider situation
+* **Flujo afectado:** User Flow 6 — Envío de solicitud de pánico con evidencia del pasajero (US08)
+
+<div align="center">
+  <img src="../docs/ux-ui-mobile-design/mockups-mobile/US08 · Enviar solicitud de pánico.png" alt="Formulario de solicitud de seguridad con evidencia fotográfica" width="260"/>
+  &nbsp;&nbsp;&nbsp;&nbsp;
+  <img src="../docs/ux-ui-mobile-design/userflow/Userflow6.png" alt="Flujo de solicitud con evidencia del pasajero" width="520"/>
+</div>
+
+* **Problema:**  
+  Durante la validación del rol de pasajero (Bruno Elescano), el usuario comprendió adecuadamente la diferencia entre la fotografía de registro y la evidencia del incidente, así como la regla de umbral colectivo. Sin embargo, advirtió que en un bus congestionado o frente a un incidente de riesgo real, redactar un texto descriptivo y apuntar con la cámara para tomar una fotografía obligatoria puede resultar lento y poco discreto ante posibles agresores.
+* **Recomendación:**  
+  Mantener el requerimiento de evidencia para evitar falsas alarmas, pero optimizar la interacción incorporando botones de selección rápida de categoría (*Asalto*, *Hostigamiento*, *Emergencia médica*, *Conducción peligrosa*) que autocompleten el texto base, reduciendo el tiempo de escritura y exposición del teléfono en ruta.
+
+---
+
+**PROBLEMA #6: Ausencia de selector manual de Modo Oscuro y guía inicial de primer uso para conductores**
+
+* **Severidad:** 1
+* **Heurística / Principio violado:** Usability — Control y libertad del usuario / Ayuda y documentación
+* **Flujo afectado:** User Flow 1 — Acceso y configuración de cuenta del conductor (US16, US01)
+
+<div align="center">
+  <img src="../docs/ux-ui-mobile-design/mockups-mobile/US04 · Mi turno.png" alt="Vista principal de turno activo y botón de emergencia" width="260"/>
+  &nbsp;&nbsp;&nbsp;&nbsp;
+  <img src="../docs/ux-ui-mobile-design/userflow/Userflow1.png" alt="Flujo de inicio de sesión y validación QR" width="520"/>
+</div>
+
+* **Problema:**  
+  Actualmente, el Modo Oscuro (*Dark Mode*) en `CoreTheme` se adapta únicamente a la configuración global del sistema operativo Android, sin ofrecer un interruptor dentro de la pestaña **Cuenta**. Durante las pruebas (Miguel Torres y Jorge Mendoza), se señaló que los conductores que inician turnos de madrugada prefieren activar manualmente el tema oscuro desde la propia aplicación sin navegar por los ajustes del teléfono, además de contar con una breve orientación visual la primera vez que ingresan.
+* **Recomendación:**  
+  Incorporar en la vista **Cuenta** un selector de apariencia (*Sistema / Claro / Oscuro*) y añadir una tarjeta breve de bienvenida en el primer inicio de sesión que resuma en tres pasos la validación por código QR, el envío automático de ubicación y el funcionamiento silencioso del botón de emergencia.
