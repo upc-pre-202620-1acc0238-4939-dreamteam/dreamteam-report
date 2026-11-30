@@ -94,7 +94,7 @@
 
 ### DreamTeam - Report Repository
 
-  <img src="../docs/insights/report-insights-tb1.png" alt="insights-tb2"/>
+  <img src="../docs/insights/report-tb2.png" alt="insights-tb2"/>
 
 ### DreamTeam - Safebus Landing Page Repository
 
