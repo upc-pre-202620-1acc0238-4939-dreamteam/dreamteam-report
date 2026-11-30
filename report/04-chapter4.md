@@ -2111,6 +2111,17 @@ Correspondencia de identidades de Git: `ORION-tech-c` es Fernández Linares, Alv
 16. De todo lo que probó hoy (validación de turno con código QR, botón de emergencia silencioso en un toque, telemetría automática de ubicación y envío guardado sin conexión), ¿cuál herramienta considera que tendría el impacto más rápido para reducir los riesgos y situaciones de peligro en su ruta diaria?
 17. Si su empresa de transporte o consorcio implementara SafeBus de forma permanente en todas las unidades de su flota, ¿estaría dispuesto a utilizar la aplicación en cada una de sus jornadas diarias? ¿Qué cambio o mejora le sugeriría a SafeBus para que le brinde mayor ayuda y seguridad al conducir en su ruta?
 
+### Segmento 3: Pasajeros del Transporte Público
+
+1. ¿Qué tan claro y sencillo le resultó el proceso de registro con su DNI y fotografía de rostro en la pantalla de **Registro**, y qué fue lo primero que llamó su atención al ingresar a la pestaña principal de **Mi viaje**?
+2. Al abordar la unidad, ¿qué tan intuitivo le parece iniciar su recorrido mediante el escaneo del **código QR** del bus (o el ingreso manual del código) para verificar la placa, la empresa, la ruta y el conductor asignado?
+3. Durante el trayecto, en la pestaña **Alertas del bus**, ¿la presentación de los avisos vigentes de la ruta le resulta clara y útil para mantenerse informado sobre incidentes o desvíos sin generar alarma innecesaria?
+4. En el formulario de **Solicitar ayuda**, la aplicación le pide describir lo ocurrido y adjuntar una fotografía del incidente indicando expresamente que no utilice su foto de registro. ¿Le resulta evidente la diferencia entre la foto de identidad del registro y la foto de evidencia del incidente?
+5. Al enviar una solicitud de seguridad, la pantalla informa que su reporte aún no constituye una emergencia por sí solo, sino que se agrupa con solicitudes de otros pasajeros de la misma unidad. ¿Comprende cómo funciona este umbral de agrupación antes de que la empresa escale el caso a emergencia?
+6. En la pestaña **Mis solicitudes**, ¿las etiquetas y tarjetas de estado (**Agrupándose**, **En revisión**, **Emergencia activa**, **En atención** y **Cerrada**) le permiten identificar con claridad en qué etapa de evaluación o respuesta se encuentra su reporte?
+7. Al momento de descender del bus, ¿reconoce con facilidad cómo y cuándo finaliza su viaje en la aplicación (ya sea de forma automática mediante la ubicación GPS al alejarse de la unidad o presionando el botón **Finalizar viaje**)?
+8. De todo el flujo que probó hoy (verificación de unidad por QR, consulta de alertas del bus, solicitud de ayuda con evidencia y seguimiento de estados), ¿cuál funcionalidad considera más valiosa para sentirse seguro en sus desplazamientos diarios y qué mejora le sugeriría a SafeBus?
+
 Las sesiones contrastan la comprensión y uso de los flujos de seguridad por rol. Se emplean cuentas y datos de prueba autorizados para el registro y las imágenes; las grabaciones del informe no muestran DNI completos ni fotos privadas de otros participantes.
 
 | Segmento | Tareas a observar | Preguntas de validación |
@@ -2155,5 +2166,15 @@ Estos son criterios de la sesión de validación; sus resultados se registran al
 
 ### 4.3.2. Registro de Entrevistas
 
+## Entrevista [N°]: [Nombre y Apellido del Entrevistado]
+
+| Campo | Detalle |
+| :--- | :--- |
+| **Entrevistado** | Bruno Elescano |
+| **Imagen** | ![Evidencia Entrevista [N°]](../assets/interview-validation-seg3.png) |
+| **Edad** | 20 |
+| **Ocupación** | Estudiante y  Trabajo mall |
+| **Link** | [Entrevista [N°] Segmento 3](https://upcedupe-my.sharepoint.com/:v:/g/personal/u202314898_upc_edu_pe/IQB4ywRrjYAqRKxEaCHaV3lwAXIuJMJYvBcwoNCLI9Wl2y0?nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJPbmVEcml2ZUZvckJ1c2luZXNzIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXciLCJyZWZlcnJhbFZpZXciOiJNeUZpbGVzTGlua0NvcHkifX0&e=e4xwv4) |
+| **Resumen** | El entrevistado utiliza el transporte público de manera habitual y validó el flujo del rol pasajero en SafeBus con una cuenta de prueba. Indicó que el registro con DNI y fotografía de rostro resulta directo, y que escanear el código QR de la unidad en **Mi viaje** (o ingresar el código manualmente ante reflejos o movimiento) le permite confirmar con claridad la placa, empresa, ruta y conductor asignado. Asimismo, distinguió correctamente entre la foto de identidad del registro y la foto de evidencia solicitada en **Solicitar ayuda**, y comprendió que una solicitud individual no activa de inmediato una emergencia general, sino que se agrupa con otros reportes de la misma unidad hasta alcanzar el umbral antes de escalar. En **Alertas del bus** y **Mis solicitudes** identificó con facilidad la progresión de estados (*Agrupándose*, *En revisión*, *Emergencia activa*, *En atención* y *Cerrada*), y reconoció que el viaje finaliza automáticamente mediante GPS al alejarse del bus o manualmente con el botón **Finalizar viaje**. Como oportunidad de mejora, señaló que en situaciones de riesgo real dentro de una unidad llena redactar una descripción o tomar una foto puede ser poco discreto, por lo que valoraría opciones de reporte aún más ágiles. *(Nota: en la grabación audiovisual se registró únicamente la pista de audio del entrevistador; las respuestas fueron documentadas inmediatamente al finalizar la sesión).* |
 
 ### 4.3.3. Evaluaciones según heurísticas
