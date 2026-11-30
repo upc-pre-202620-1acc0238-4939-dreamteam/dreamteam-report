@@ -1133,9 +1133,9 @@ El liderazgo de Fernández Linares, Alvaro Sebastian en Web Services se confirma
 
 El Sprint Backlog descompone el trabajo del Sprint en tareas y se lleva en un tablero de Trello. La tabla lista las 87 tarjetas del tablero: las 55 planificadas al inicio del Sprint, de `TSK-08-01` a `TSK-VAL-09`, y las 32 añadidas al extenderlo hasta el 29/11/2026, de `TSK-07-02` a `TSK-VD-05`, que corresponden a la ampliación de los Web Services, las aplicaciones Android (`TSK-AND`) y Flutter (`TSK-FL`), la Landing Page y el video final. Las tareas que implementan una historia del Product Backlog indican su historia, incluidas las de Sprints anteriores integradas en las aplicaciones móviles (US04, US06, US13, US15, US17 y US23); las demás tareas (documentación, despliegue, interfaz, Landing Page, videos y entrevistas de validación) no pertenecen a una historia y llevan «-». Las tareas `TSK-FE-01` a `TSK-FE-08` corresponden a la aplicación Android del supervisor. La columna Assigned To sigue el reparto de aspectos de la sección 4.4.3.2.
 
-> URL público del Board: https://trello.com/b/QeKdsMFe/sprint-backlog-3
+> URL público del Board: https://trello.com/b/xm7y1aeY/sprint-backlog-4
 
-<img src="../docs/insights/sprint3-board-final.png" alt="Board del Sprint 4 de SafeBus" width="750">
+<img src="../docs/insights/sprint4-board-final.png" alt="Board del Sprint 4 de SafeBus" width="750">
 
 | Sprint | US Id | US Title | Work-Item Id | Task Title | Assigned To | Status |
 |--------|-------|----------|--------------|------------|-------------|--------|
@@ -2264,7 +2264,7 @@ Estos son criterios de la sesión de validación; sus resultados se registran al
 | **Link** | [Entrevista 1 Segmento 3](https://upcedupe-my.sharepoint.com/:v:/g/personal/u202314898_upc_edu_pe/IQB4ywRrjYAqRKxEaCHaV3lwAXIuJMJYvBcwoNCLI9Wl2y0?nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJPbmVEcml2ZUZvckJ1c2luZXNzIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXciLCJyZWZlcnJhbFZpZXciOiJNeUZpbGVzTGlua0NvcHkifX0&e=e4xwv4) |
 | **Resumen** | El entrevistado utiliza el transporte público de manera habitual y validó el flujo del rol pasajero en SafeBus con una cuenta de prueba. Indicó que el registro con DNI y fotografía de rostro resulta directo, y que escanear el código QR de la unidad en **Mi viaje** (o ingresar el código manualmente ante reflejos o movimiento) le permite confirmar con claridad la placa, empresa, ruta y conductor asignado. Asimismo, distinguió correctamente entre la foto de identidad del registro y la foto de evidencia solicitada en **Solicitar ayuda**, y comprendió que una solicitud individual no activa de inmediato una emergencia general, sino que se agrupa con otros reportes de la misma unidad hasta alcanzar el umbral antes de escalar. En **Alertas del bus** y **Mis solicitudes** identificó con facilidad la progresión de estados (*Agrupándose*, *En revisión*, *Emergencia activa*, *En atención* y *Cerrada*), y reconoció que el viaje finaliza automáticamente mediante GPS al alejarse del bus o manualmente con el botón **Finalizar viaje**. Como oportunidad de mejora, señaló que en situaciones de riesgo real dentro de una unidad llena redactar una descripción o tomar una foto puede ser poco discreto, por lo que valoraría opciones de reporte aún más ágiles. *(Nota: en la grabación audiovisual se registró únicamente la pista de audio del entrevistador; las respuestas fueron documentadas inmediatamente al finalizar la sesión).* |
 
-### 4.3.3. Evaluaciones según heurísticas
+### 4.5.3. Evaluaciones según heurísticas
 
 **UX Heuristics & Principles Evaluation**  
 **Usability – Inclusive Design – Information Architecture**
