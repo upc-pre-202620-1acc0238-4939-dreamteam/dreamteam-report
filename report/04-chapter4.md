@@ -2264,4 +2264,160 @@ Estos son criterios de la sesión de validación; sus resultados se registran al
 | **Link** | [Entrevista 1 Segmento 3](https://upcedupe-my.sharepoint.com/:v:/g/personal/u202314898_upc_edu_pe/IQB4ywRrjYAqRKxEaCHaV3lwAXIuJMJYvBcwoNCLI9Wl2y0?nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJPbmVEcml2ZUZvckJ1c2luZXNzIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXciLCJyZWZlcnJhbFZpZXciOiJNeUZpbGVzTGlua0NvcHkifX0&e=e4xwv4) |
 | **Resumen** | El entrevistado utiliza el transporte público de manera habitual y validó el flujo del rol pasajero en SafeBus con una cuenta de prueba. Indicó que el registro con DNI y fotografía de rostro resulta directo, y que escanear el código QR de la unidad en **Mi viaje** (o ingresar el código manualmente ante reflejos o movimiento) le permite confirmar con claridad la placa, empresa, ruta y conductor asignado. Asimismo, distinguió correctamente entre la foto de identidad del registro y la foto de evidencia solicitada en **Solicitar ayuda**, y comprendió que una solicitud individual no activa de inmediato una emergencia general, sino que se agrupa con otros reportes de la misma unidad hasta alcanzar el umbral antes de escalar. En **Alertas del bus** y **Mis solicitudes** identificó con facilidad la progresión de estados (*Agrupándose*, *En revisión*, *Emergencia activa*, *En atención* y *Cerrada*), y reconoció que el viaje finaliza automáticamente mediante GPS al alejarse del bus o manualmente con el botón **Finalizar viaje**. Como oportunidad de mejora, señaló que en situaciones de riesgo real dentro de una unidad llena redactar una descripción o tomar una foto puede ser poco discreto, por lo que valoraría opciones de reporte aún más ágiles. *(Nota: en la grabación audiovisual se registró únicamente la pista de audio del entrevistador; las respuestas fueron documentadas inmediatamente al finalizar la sesión).* |
 
-### 4.5.3. Evaluaciones según heurísticas
+### 4.3.3. Evaluaciones según heurísticas
+
+**UX Heuristics & Principles Evaluation**  
+**Usability – Inclusive Design – Information Architecture**
+
+* **CARRERA:** Ingeniería de Software
+* **CURSO:** 1ACC0238 Aplicaciones para Dispositivos Móviles
+* **NRC:** 4939
+* **PROFESORES:** Quevedo Velasco, David Gerardo
+* **AUDITOR:** DreamTeam (u202314898 — Acuache Lucas, Mathias Joaquin; u202320699 — Arechaga Saavedra, Mathias Augusto; u202321020 — Delgado Arriola, Leonardo Sebastián; u202410344 — Espinoza Orrego, Valentino Andre; u202414928 — Fernández Linares, Alvaro Sebastian)
+* **CLIENTE(S):** Participantes de las sesiones de validación de SafeBus — Segmento 1: Carlos Garcia, Miguel Torres y Jorge Mendoza; Segmento 2: Carlos Blancas, Eduardo Velasquez y Elverth Vasquez; Segmento 3: Bruno Elescano
+
+**SITE o APP A EVALUAR:**  
+SafeBus (Aplicación móvil nativa Android / multiplataforma Flutter y Landing Page)
+
+**TAREAS A EVALUAR:**  
+El alcance de esta evaluación incluye la revisión de usabilidad, diseño inclusivo y arquitectura de la información de las siguientes tareas ejecutadas durante las entrevistas de validación:
+
+1. Inicio de sesión por rol y validación de turno del conductor mediante código QR (User Flow 1: US16, US01, US02).
+2. Activación inmediata y silenciosa de emergencia crítica, envío fuera de línea, consulta en **Mis alertas** y cierre formal de turno (User Flow 2: US04, US05, US18).
+3. Consulta de flota en vivo, revisión de aforo, atención de emergencias/revisiones y asignación de turnos por el supervisor (User Flows 7, 8 y 9: US10, US11, US13).
+4. Registro de pasajero, escaneo de QR del bus, envío de solicitud con evidencia fotográfica, seguimiento de umbral y finalización de viaje (User Flows 3, 4, 5 y 6: US23, US06, US07, US08, US24).
+
+No están incluidas en esta versión de la evaluación las siguientes tareas:
+
+1. Integración con botones físicos de pánico externos vía Bluetooth en cabina.
+2. Despacho automático directo hacia centrales externas de la Policía Nacional del Perú (105) o Serenazgo.
+3. Generación de reportes históricos mensuales de siniestralidad y gestión de mantenimiento vehicular.
+
+**ESCALA DE SEVERIDAD:**  
+Los problemas identificados en las sesiones de validación se puntúan tomando en cuenta la siguiente escala de severidad:
+
+| Nivel | Descripción |
+| :---: | :--- |
+| **1** | **Problema superficial:** Puede ser fácilmente superado por el usuario u ocurre con muy poca frecuencia. No necesita ser corregido a no ser que exista disponibilidad de tiempo. |
+| **2** | **Problema menor:** Puede ocurrir con un poco más de frecuencia o resulta ligeramente difícil de superar para el usuario. Se le debe asignar una prioridad baja para resolverlo de cara a la siguiente entrega. |
+| **3** | **Problema mayor:** Ocurre frecuentemente o los usuarios no son capaces de resolverlo por sí solos. Es importante corregirlo y se le debe asignar una prioridad alta. |
+| **4** | **Problema muy grave:** Un error de gran impacto que impide al usuario continuar con el uso de la aplicación. Es imperativo corregirlo antes del lanzamiento. |
+
+**TABLA RESUMEN:**
+
+| # | Problema | Escala de severidad | Heurística / Principio violado |
+| :---: | :--- | :---: | :--- |
+| **1** | Etiquetas técnicas de estado y prioridad (`ACTIVE`, `CRITICAL`, `IN_PROGRESS`, `CLOSED`) visibles en inglés cuando la interfaz está configurada en español. | 2 | Usability: Consistencia y estándares / Inclusive Design: Provide comparable experience |
+| **2** | Ingreso manual de identificadores numéricos en **Assign shift** sin selectores por nombre o placa ni advertencia temprana ante cruces de horario. | 3 | Usability: Reconocer antes que recordar / Prevención de errores |
+| **3** | Dificultad inicial para localizar el buscador de flota fuera de la vista principal y ambigüedad en el selector de formato horario y botón final de confirmación. | 2 | Information Architecture: Is it findable? / Usability: Visibilidad del estado del sistema |
+| **4** | Ausencia de información contextual inmediata (ruta asignada en la vista del bus, hora exacta/turno en **Revisiones** y etiquetas de disponibilidad en **Flota**). | 2 | Usability: Flexibilidad y eficiencia de uso / Information Architecture: Is it usable? |
+| **5** | Fricción y falta de discreción al exigir descripción escrita y captura fotográfica obligatoria en **Solicitar ayuda** dentro de unidades con alta ocupación. | 3 | Usability: Flexibilidad y eficiencia de uso / Inclusive Design: Consider situation |
+| **6** | Ausencia de un interruptor manual de Modo Oscuro (*Dark Mode*) dentro de la aplicación y falta de una guía rápida inicial en el primer acceso del conductor. | 1 | Usability: Control y libertad del usuario / Ayuda y documentación |
+
+---
+
+**DESCRIPCIÓN DE PROBLEMAS:**
+
+**PROBLEMA #1: Etiquetas técnicas de estado y prioridad mostradas en inglés dentro de la interfaz en español**
+
+* **Severidad:** 2
+* **Heurística / Principio violado:** Usability — Consistencia y estándares / Inclusive Design — Provide comparable experience
+* **Flujo afectado:** User Flow 2 — Activación de emergencia y seguimiento en **Mis alertas** (US04)
+
+<div align="center">
+  <img src="../docs/ux-ui-mobile-design/userflow/Userflow2.png" alt="Flujo de emergencia del conductor y estados de alerta" width="600"/>
+</div>
+
+* **Problema:**  
+  Durante las sesiones de validación con los conductores (Carlos Garcia y Jorge Mendoza), cuando la aplicación estaba configurada en español latinoamericano (`es`), los chips de estado y prioridad en las tarjetas de **Mi turno** y **Mis alertas** mostraron los valores literales del dominio en inglés (`ACTIVE`, `CRITICAL`, `IN_PROGRESS`, `CLOSED`). Esto rompe la consistencia idiomática de la interfaz y ralentiza la interpretación rápida en usuarios no familiarizados con términos técnicos en inglés.
+* **Recomendación:**  
+  Mapear todas las enumeraciones de estado y prioridad a recursos localizados en `strings.xml` (`values-es`), asegurando que las tarjetas presenten etiquetas equivalentes en español (*Activo*, *Crítica*, *En atención*, *Cerrada*) cuando el usuario seleccione dicho idioma.
+
+---
+
+**PROBLEMA #2: Ingreso manual de identificadores numéricos y ausencia de validación preventiva en la asignación de turnos**
+
+* **Severidad:** 3
+* **Heurística / Principio violado:** Usability — Reconocer antes que recordar / Prevención de errores
+* **Flujo afectado:** Flujo de asignación de turno en **Asignaciones** (US13)
+
+<div align="center">
+  <img src="../docs/ux-ui-mobile-design/userflow/Userflow7.png" alt="Flujo de gestión y asignación operativa del supervisor" width="600"/>
+</div>
+
+* **Problema:**  
+  En las tres entrevistas del segmento de Supervisores (Carlos Blancas, Eduardo Velasquez y Elverth Vasquez), los participantes señalaron fricción al programar un turno en **Assign shift**, debido a que el formulario solicita digitar manualmente los identificadores numéricos del conductor, bus y ruta. Esto provocó dudas iniciales sobre si ingresar el DNI o el código interno, obligó a recordar códigos numéricos de memoria y recién notificó los cruces de horario en el paso final al guardar en el servidor.
+* **Recomendación:**  
+  Sustituir los campos de texto numérico libre por selectores desplegables con autocompletado que muestren nombres y placas legibles (por ejemplo, *"Carlos Garcia — ABC-126 — Ruta 107"*), incorporando una validación anticipada en el paso de horario que advierta sobre solapamientos antes de llegar al paso de confirmación.
+
+---
+
+**PROBLEMA #3: Baja visibilidad inicial del buscador de flota y ambigüedad en el formato horario al programar turnos**
+
+* **Severidad:** 2
+* **Heurística / Principio violado:** Information Architecture — Is it findable? / Usability — Visibilidad del estado del sistema
+* **Flujo afectado:** User Flow 7 — Monitoreo de flota (US11) y programación de turnos (US13)
+
+<div align="center">
+  <img src="../docs/ux-ui-mobile-design/mockups-mobile/US11 · Flota en lista.png" alt="Vista de lista de flota del supervisor" width="260"/>
+</div>
+
+* **Problema:**  
+  Durante la validación con supervisores (Eduardo Velasquez), se evidenció dificultad inicial para ubicar el buscador de vehículos dentro de la vista de **Flota**, así como incertidumbre momentánea para confirmar si el selector horario operaba en formato de 12 o 24 horas y para distinguir con claridad el botón final de guardado frente a la acción secundaria de retroceso.
+* **Recomendación:**  
+  Anclar la barra de búsqueda en la cabecera fija de la vista **Flota**, mostrar de forma explícita el indicador AM/PM (o estándar de 24 horas) en el resumen previo de la asignación y reforzar el contraste visual del botón primario **Guardar en el servidor** en el paso final.
+
+---
+
+**PROBLEMA #4: Falta de contexto inmediato en tarjetas de Flota y Revisiones**
+
+* **Severidad:** 2
+* **Heurística / Principio violado:** Usability — Flexibilidad y eficiencia de uso / Information Architecture — Is it usable?
+* **Flujo afectado:** User Flows 7 y 9 — Consulta de flota y revisión de agrupaciones de pasajeros (US10, US11)
+
+<div align="center">
+  <img src="../docs/ux-ui-mobile-design/mockups-mobile/US10 · Revisar grupo.png" alt="Vista de revisión de agrupación de solicitudes" width="260"/>
+</div>
+
+* **Problema:**  
+  Los entrevistados del segmento de Supervisores señalaron que, al auditar la flota o evaluar una solicitud agrupada de pasajeros, necesitan consultar información adicional antes de tomar una decisión operativa: visualizar directamente la ruta asignada y etiquetas de disponibilidad (*Disponible* / *En ruta*) en la vista de cada unidad, así como la hora exacta del reporte y el turno vinculado dentro del detalle de **Revisiones**.
+* **Recomendación:**  
+  Incorporar en las tarjetas de **Flota** una insignia de estado operativo (*En ruta* / *Disponible*) junto al nombre de la ruta activa, y añadir en las tarjetas de **Revisiones** la marca horaria exacta y la referencia del turno en curso.
+
+---
+
+**PROBLEMA #5: Fricción y baja discreción al redactar descripción y capturar foto en unidades con alta ocupación**
+
+* **Severidad:** 3
+* **Heurística / Principio violado:** Usability — Flexibilidad y eficiencia de uso / Inclusive Design — Consider situation
+* **Flujo afectado:** User Flow 6 — Envío de solicitud de pánico con evidencia del pasajero (US08)
+
+<div align="center">
+  <img src="../docs/ux-ui-mobile-design/mockups-mobile/US08 · Enviar solicitud de pánico.png" alt="Formulario de solicitud de seguridad con evidencia fotográfica" width="260"/>
+  &nbsp;&nbsp;&nbsp;&nbsp;
+  <img src="../docs/ux-ui-mobile-design/userflow/Userflow6.png" alt="Flujo de solicitud con evidencia del pasajero" width="520"/>
+</div>
+
+* **Problema:**  
+  Durante la validación del rol de pasajero (Bruno Elescano), el usuario comprendió adecuadamente la diferencia entre la fotografía de registro y la evidencia del incidente, así como la regla de umbral colectivo. Sin embargo, advirtió que en un bus congestionado o frente a un incidente de riesgo real, redactar un texto descriptivo y apuntar con la cámara para tomar una fotografía obligatoria puede resultar lento y poco discreto ante posibles agresores.
+* **Recomendación:**  
+  Mantener el requerimiento de evidencia para evitar falsas alarmas, pero optimizar la interacción incorporando botones de selección rápida de categoría (*Asalto*, *Hostigamiento*, *Emergencia médica*, *Conducción peligrosa*) que autocompleten el texto base, reduciendo el tiempo de escritura y exposición del teléfono en ruta.
+
+---
+
+**PROBLEMA #6: Ausencia de selector manual de Modo Oscuro y guía inicial de primer uso para conductores**
+
+* **Severidad:** 1
+* **Heurística / Principio violado:** Usability — Control y libertad del usuario / Ayuda y documentación
+* **Flujo afectado:** User Flow 1 — Acceso y configuración de cuenta del conductor (US16, US01)
+
+<div align="center">
+  <img src="../docs/ux-ui-mobile-design/mockups-mobile/US04 · Mi turno.png" alt="Vista principal de turno activo y botón de emergencia" width="260"/>
+  &nbsp;&nbsp;&nbsp;&nbsp;
+  <img src="../docs/ux-ui-mobile-design/userflow/Userflow1.png" alt="Flujo de inicio de sesión y validación QR" width="520"/>
+</div>
+
+* **Problema:**  
+  Actualmente, el Modo Oscuro (*Dark Mode*) en `CoreTheme` se adapta únicamente a la configuración global del sistema operativo Android, sin ofrecer un interruptor dentro de la pestaña **Cuenta**. Durante las pruebas (Miguel Torres y Jorge Mendoza), se señaló que los conductores que inician turnos de madrugada prefieren activar manualmente el tema oscuro desde la propia aplicación sin navegar por los ajustes del teléfono, además de contar con una breve orientación visual la primera vez que ingresan.
+* **Recomendación:**  
+  Incorporar en la vista **Cuenta** un selector de apariencia (*Sistema / Claro / Oscuro*) y añadir una tarjeta breve de bienvenida en el primer inicio de sesión que resuma en tres pasos la validación por código QR, el envío automático de ubicación y el funcionamiento silencioso del botón de emergencia.
